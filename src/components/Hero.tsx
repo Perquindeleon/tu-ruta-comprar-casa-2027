@@ -98,7 +98,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartDiagnostic, onGoToCalculator,
             </div>
             <div className="flex items-center space-x-2">
               <ShieldCheck className="w-4 h-4 text-[#C7E7A4]" />
-              <span>{isEn ? 'Your Financial Data Is Never Stored' : 'Tus Datos Financieros No Se Guardan'}</span>
+              <span>{isEn ? '100% Private: Stored Only on Your Device' : '100% Privado: Se Guarda Solo en tu Dispositivo'}</span>
             </div>
             <div className="flex items-center space-x-2">
               <Sparkles className="w-4 h-4 text-[#C7E7A4]" />

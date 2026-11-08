@@ -47,12 +47,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
             isEn ? (
               <>
                 <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
-                  <strong>Core Privacy Commitment:</strong> Your financial information (income, savings, debt amounts, or home price) is NEVER stored in databases, sent to permanent servers, or shared with banks or commercial brokers.
+                  <strong>Core Privacy Commitment:</strong> Your financial information (income, savings, debt amounts, or home price) is stored ONLY on your device, is NEVER sent to server databases, and is NEVER shared with banks or brokers.
                 </div>
 
-                <h4 className="font-bold text-[#102C46] text-base">1. Ephemeral In-Browser Processing</h4>
+                <h4 className="font-bold text-[#102C46] text-base">1. Local Device Storage (Never Sent to Servers)</h4>
                 <p>
-                  All calculations in the calculator, interactive checklist, and readiness assessment are processed locally inside your web browser’s temporary memory. When you refresh or close the page, those values are cleared. We do not use permanent local storage (localStorage or sessionStorage) for confidential financial figures.
+                  All calculations, checklist items, and readiness responses are saved strictly inside your web browser’s local storage (localStorage on your phone or computer) so you don't lose your progress if you refresh or return later. This data never leaves your device and is never uploaded to any remote server or external database. You can completely purge all saved data at any moment by clicking "New Simulation" in the navigation bar.
                 </p>
 
                 <h4 className="font-bold text-[#102C46] text-base">2. Client-Side PDF Generation</h4>
@@ -81,12 +81,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
             ) : (
               <>
                 <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
-                  <strong>Compromiso Fundamental de Privacidad:</strong> Tu información financiera (ingresos, ahorros, montos de deuda o precio de vivienda) NUNCA se almacena en bases de datos, no se envía a servidores permanentes ni se comparte con agencias bancarias o comerciales.
+                  <strong>Compromiso Fundamental de Privacidad:</strong> Tu información financiera (ingresos, ahorros, deudas o precio de vivienda) se guarda ÚNICAMENTE en tu propio dispositivo, NUNCA se almacena en bases de datos externas, no se envía a servidores permanentes ni se comparte con agencias bancarias o comerciales.
                 </div>
 
-                <h4 className="font-bold text-[#102C46] text-base">1. Tratamiento Efímero en Navegador</h4>
+                <h4 className="font-bold text-[#102C46] text-base">1. Almacenamiento Local en tu Propio Dispositivo</h4>
                 <p>
-                  Todos los cálculos de la calculadora, el checklist interactivo y el diagnóstico se procesan localmente en la memoria volátil de tu propio navegador web. Si recargas o cierras la página, esos valores desaparecen por completo. No utilizamos almacenamiento local permanente (localStorage ni sessionStorage) para variables financieras confidenciales.
+                  Todos los cálculos de la calculadora, el checklist interactivo y el diagnóstico se procesan y resguardan localmente en el almacenamiento de tu navegador (localStorage en tu teléfono o computadora). De este modo no pierdes tu avance si recargas la página o sales temporalmente. Esta información NUNCA sale de tu celular o computadora ni viaja por internet a servidores externos. En cualquier momento puedes pulsar el botón «Nueva Simulación» en el menú superior para borrar por completo todos los datos guardados en tu dispositivo.
                 </p>
 
                 <h4 className="font-bold text-[#102C46] text-base">2. Generación Local del PDF</h4>

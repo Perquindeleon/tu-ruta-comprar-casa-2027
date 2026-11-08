@@ -41,10 +41,22 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
   const isEn = lang === 'en';
 
   const outputs: CalculatorOutputs = calculateRealMortgage(inputs);
+
+  // Helper to compute realistic Florida / Conforming PMI when down payment is under 20%
+  const computeAutoPMI = (loan: number, downPct: number): number => {
+    if (downPct >= 20 || loan <= 0) return 0;
+    // Standard Florida / Conforming PMI tiered rates:
+    // < 5% down: ~0.75% annual
+    // 5% to < 10% down: ~0.65% annual
+    // 10% to < 15% down: ~0.45% annual
+    // 15% to < 20% down: ~0.30% annual
+    const rateAnnual = downPct < 5 ? 0.0075 : downPct < 10 ? 0.0065 : downPct < 15 ? 0.0045 : 0.0030;
+    return Math.round((loan * rateAnnual) / 12);
+  };
   
   // Real-time calculated rate scenarios based on active comparison rates
   // Guarantee fallback positive rates if user hasn't set them or if 0 was passed
-  const safeBaseRate = inputs.annualInterestRate > 0 ? inputs.annualInterestRate : 7.0;
+  const safeBaseRate = inputs.annualInterestRate > 0 ? inputs.annualInterestRate : 6.75;
   const effectiveComparisonRates: [number, number, number] = [
     comparisonRates[0] > 0 ? comparisonRates[0] : Math.max(0.5, Number((safeBaseRate - 1).toFixed(2))),
     comparisonRates[1] > 0 ? comparisonRates[1] : Number(safeBaseRate.toFixed(2)),
@@ -60,32 +72,58 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
   const handlePriceChange = (val: number) => {
     const price = Math.max(0, val);
     let newDownDollar = inputs.downPaymentDollar;
+    let downPct = inputs.downPaymentPercent;
     if (inputs.downPaymentMode === 'percent') {
-      newDownDollar = (price * inputs.downPaymentPercent) / 100;
+      newDownDollar = (price * downPct) / 100;
+    } else if (price > 0) {
+      downPct = (newDownDollar / price) * 100;
     }
-    onUpdateInputs({
+    const loan = Math.max(0, price - newDownDollar);
+
+    const updates: Partial<CalculatorInputs> = {
       purchasePrice: price,
       downPaymentDollar: newDownDollar,
-    });
+    };
+
+    if (price > 0) {
+      // Auto-scale Florida property taxes (~1.2%) if at 0 or previously tracked
+      if (inputs.annualPropertyTax === 0 || Math.abs(inputs.annualPropertyTax - Math.round(inputs.purchasePrice * 0.012)) <= 150) {
+        updates.annualPropertyTax = Math.round(price * 0.012);
+      }
+      // Auto-scale Florida insurance (~0.66% or min $2,400) if at 0 or previously tracked
+      if (inputs.annualHomeInsurance === 0 || Math.abs(inputs.annualHomeInsurance - Math.round(Math.max(2400, inputs.purchasePrice * 0.0066))) <= 150) {
+        updates.annualHomeInsurance = Math.round(Math.max(2400, price * 0.0066));
+      }
+      // Auto-scale PMI if down payment is under 20%
+      updates.monthlyPMI = computeAutoPMI(loan, downPct);
+    }
+
+    onUpdateInputs(updates);
   };
 
   const handleDownPercentChange = (pct: number) => {
     const validPct = Math.max(0, Math.min(100, pct));
     const dollar = (inputs.purchasePrice * validPct) / 100;
+    const loan = Math.max(0, inputs.purchasePrice - dollar);
+    const autoPMI = computeAutoPMI(loan, validPct);
     onUpdateInputs({
       downPaymentMode: 'percent',
       downPaymentPercent: validPct,
       downPaymentDollar: dollar,
+      monthlyPMI: autoPMI,
     });
   };
 
   const handleDownDollarChange = (dollar: number) => {
     const validDollar = Math.max(0, inputs.purchasePrice > 0 ? Math.min(inputs.purchasePrice, dollar) : dollar);
     const pct = inputs.purchasePrice > 0 ? (validDollar / inputs.purchasePrice) * 100 : 0;
+    const loan = Math.max(0, inputs.purchasePrice - validDollar);
+    const autoPMI = computeAutoPMI(loan, pct);
     onUpdateInputs({
       downPaymentMode: 'dollar',
       downPaymentDollar: validDollar,
       downPaymentPercent: pct,
+      monthlyPMI: autoPMI,
     });
   };
 
@@ -109,24 +147,39 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
     });
   };
 
-  const handleApplyLoanPreset = (type: 'fha' | 'conv5' | 'conv20' | 'va') => {
+  const handleApplyLoanPreset = (type: 'fha' | 'conv3' | 'conv5' | 'conv20' | 'va') => {
+    const price = inputs.purchasePrice > 0 ? inputs.purchasePrice : 400000;
     if (type === 'fha') {
       const downPct = 3.5;
-      const downDollar = (inputs.purchasePrice * downPct) / 100;
-      const loan = Math.max(0, inputs.purchasePrice - downDollar);
+      const downDollar = (price * downPct) / 100;
+      const loan = Math.max(0, price - downDollar);
       const mip = Math.round((loan * 0.0055) / 12);
       onUpdateInputs({
+        purchasePrice: price,
         downPaymentMode: 'percent',
         downPaymentPercent: downPct,
         downPaymentDollar: downDollar,
         monthlyPMI: mip,
       });
+    } else if (type === 'conv3') {
+      const downPct = 3.0;
+      const downDollar = (price * downPct) / 100;
+      const loan = Math.max(0, price - downDollar);
+      const pmi = Math.round((loan * 0.0075) / 12);
+      onUpdateInputs({
+        purchasePrice: price,
+        downPaymentMode: 'percent',
+        downPaymentPercent: downPct,
+        downPaymentDollar: downDollar,
+        monthlyPMI: pmi,
+      });
     } else if (type === 'conv5') {
       const downPct = 5.0;
-      const downDollar = (inputs.purchasePrice * downPct) / 100;
-      const loan = Math.max(0, inputs.purchasePrice - downDollar);
-      const pmi = Math.round((loan * 0.006) / 12);
+      const downDollar = (price * downPct) / 100;
+      const loan = Math.max(0, price - downDollar);
+      const pmi = Math.round((loan * 0.0065) / 12);
       onUpdateInputs({
+        purchasePrice: price,
         downPaymentMode: 'percent',
         downPaymentPercent: downPct,
         downPaymentDollar: downDollar,
@@ -134,8 +187,9 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
       });
     } else if (type === 'conv20') {
       const downPct = 20.0;
-      const downDollar = (inputs.purchasePrice * downPct) / 100;
+      const downDollar = (price * downPct) / 100;
       onUpdateInputs({
+        purchasePrice: price,
         downPaymentMode: 'percent',
         downPaymentPercent: downPct,
         downPaymentDollar: downDollar,
@@ -143,12 +197,71 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
       });
     } else if (type === 'va') {
       onUpdateInputs({
+        purchasePrice: price,
         downPaymentMode: 'percent',
         downPaymentPercent: 0,
         downPaymentDollar: 0,
         monthlyPMI: 0,
       });
     }
+  };
+
+  const handleLoadFloridaDefaults = () => {
+    const price = inputs.purchasePrice > 0 ? inputs.purchasePrice : 400000;
+    const downPct = 5.0;
+    const downDollar = (price * downPct) / 100;
+    const loan = Math.max(0, price - downDollar);
+    const taxes = Math.round(price * 0.012); // ~1.2% Florida average
+    const insurance = Math.round(Math.max(2640, price * 0.0066)); // FL insurance
+    const pmi = computeAutoPMI(loan, downPct);
+    const hoa = 120;
+    onUpdateInputs({
+      purchasePrice: price,
+      downPaymentMode: 'percent',
+      downPaymentPercent: downPct,
+      downPaymentDollar: downDollar,
+      annualInterestRate: inputs.annualInterestRate > 0 ? inputs.annualInterestRate : 6.75,
+      loanTermYears: 30,
+      annualPropertyTax: taxes,
+      annualHomeInsurance: insurance,
+      monthlyPMI: pmi,
+      monthlyHOA: hoa,
+      monthlyFloodInsurance: 0,
+      otherMonthlyExpenses: 0,
+      closingCostsMode: 'percent',
+      closingCostsPercent: 3.0,
+      closingCostsDollar: Math.round(price * 0.03),
+      inspectionCost: 450,
+      appraisalCost: 550,
+      movingCost: 1200,
+      initialRepairsCost: 1500,
+      emergencyReserveCost: 5000,
+    });
+  };
+
+  const handleClearCalculatorToZero = () => {
+    onUpdateInputs({
+      purchasePrice: 0,
+      downPaymentMode: 'percent',
+      downPaymentPercent: 0,
+      downPaymentDollar: 0,
+      annualInterestRate: 0,
+      loanTermYears: 30,
+      annualPropertyTax: 0,
+      annualHomeInsurance: 0,
+      monthlyPMI: 0,
+      monthlyHOA: 0,
+      monthlyFloodInsurance: 0,
+      otherMonthlyExpenses: 0,
+      closingCostsMode: 'percent',
+      closingCostsPercent: 3.0,
+      closingCostsDollar: 0,
+      inspectionCost: 0,
+      appraisalCost: 0,
+      movingCost: 0,
+      initialRepairsCost: 0,
+      emergencyReserveCost: 0,
+    });
   };
 
   const handleLoadTypicalUpfrontCosts = () => {
@@ -199,6 +312,41 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
             ? 'Many buyers only calculate principal and interest. Here we break down property taxes, insurance, HOA fees, closing costs, and emergency reserves so you know the true total cost before committing your money.'
             : 'Muchos compradores solo calculan el capital y los intereses. Aquí desglosamos impuestos, seguros, cuotas de HOA, costos de cierre y fondos de reserva para que conozcas el costo total antes de comprometer tu dinero.'}
         </p>
+      </div>
+
+      {/* Florida Real Cost Toolbar */}
+      <div className="mb-8 p-4 bg-gradient-to-r from-emerald-50 via-white to-blue-50 border border-emerald-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <div className="flex items-center space-x-2.5 text-xs text-slate-700">
+          <span className="text-xl">🌴</span>
+          <div>
+            <span className="font-extrabold text-slate-900 block sm:inline">
+              {isEn ? 'Florida True Cost Baseline:' : 'Estimados Reales para Florida:'}
+            </span>
+            <span className="text-slate-600 sm:ml-1.5 text-[11px] block sm:inline">
+              {isEn ? 'PITI + PMI + HOA + closing costs loaded upfront.' : 'PITI + PMI + HOA y gastos de cierre calculados de una vez.'}
+            </span>
+          </div>
+        </div>
+        <div className="flex items-center space-x-2 w-full sm:w-auto justify-end">
+          <button
+            type="button"
+            onClick={handleLoadFloridaDefaults}
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#2B7A55] hover:bg-[#36986A] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            title={isEn ? 'Load Florida standard estimates ($400k, 5% down, taxes, insurance, PMI, HOA)' : 'Cargar estimados de Florida ($400k, 5% pronto, taxes, seguro, PMI, HOA)'}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#C7E7A4]" />
+            <span>{isEn ? 'Load Florida Estimates' : '🌴 Cargar Estimados Florida'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleClearCalculatorToZero}
+            className="inline-flex items-center space-x-1 px-3 py-2 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-300 rounded-xl text-xs font-semibold transition-all cursor-pointer"
+            title={isEn ? 'Clear all calculator fields to $0' : 'Limpiar todos los campos a $0'}
+          >
+            <RotateCcw className="w-3 h-3 text-slate-400" />
+            <span>{isEn ? 'Clear to $0' : 'Limpiar a $0'}</span>
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -294,11 +442,22 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                     {isEn ? 'Auto-sets down payment & PMI' : 'Ajusta pronto y PMI'}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => handleApplyLoanPreset('conv3')}
+                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center cursor-pointer ${
+                      inputs.downPaymentMode === 'percent' && inputs.downPaymentPercent === 3.0
+                        ? 'border-[#2B7A55] bg-[#2B7A55] text-white shadow-xs'
+                        : 'border-slate-300 bg-white hover:border-[#2B7A55] text-slate-700 hover:text-[#2B7A55]'
+                    }`}
+                  >
+                    <span>{isEn ? 'Conv 3%' : 'Conv. (3%)'}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleApplyLoanPreset('fha')}
-                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center ${
+                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center cursor-pointer ${
                       inputs.downPaymentMode === 'percent' && inputs.downPaymentPercent === 3.5
                         ? 'border-[#2B7A55] bg-[#2B7A55] text-white shadow-xs'
                         : 'border-slate-300 bg-white hover:border-[#2B7A55] text-slate-700 hover:text-[#2B7A55]'
@@ -309,7 +468,7 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                   <button
                     type="button"
                     onClick={() => handleApplyLoanPreset('conv5')}
-                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center ${
+                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center cursor-pointer ${
                       inputs.downPaymentMode === 'percent' && inputs.downPaymentPercent === 5.0
                         ? 'border-[#2B7A55] bg-[#2B7A55] text-white shadow-xs'
                         : 'border-slate-300 bg-white hover:border-[#2B7A55] text-slate-700 hover:text-[#2B7A55]'
@@ -320,7 +479,7 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                   <button
                     type="button"
                     onClick={() => handleApplyLoanPreset('conv20')}
-                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center ${
+                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center cursor-pointer ${
                       inputs.downPaymentMode === 'percent' && inputs.downPaymentPercent === 20.0
                         ? 'border-[#2B7A55] bg-[#2B7A55] text-white shadow-xs'
                         : 'border-slate-300 bg-white hover:border-[#2B7A55] text-slate-700 hover:text-[#2B7A55]'
@@ -331,7 +490,7 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                   <button
                     type="button"
                     onClick={() => handleApplyLoanPreset('va')}
-                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center ${
+                    className={`px-2 py-1.5 rounded-lg border text-xs font-bold transition-all text-center cursor-pointer ${
                       inputs.downPaymentMode === 'percent' && inputs.downPaymentPercent === 0
                         ? 'border-[#2B7A55] bg-[#2B7A55] text-white shadow-xs'
                         : 'border-slate-300 bg-white hover:border-[#2B7A55] text-slate-700 hover:text-[#2B7A55]'
@@ -504,6 +663,15 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                 <span className="text-[11px] text-slate-600 font-medium block mt-1">
                   {isEn ? `Approx: ${formatCurrency(outputs.monthlyPropertyTax)} / month` : `Aprox: ${formatCurrency(outputs.monthlyPropertyTax)} al mes`}
                 </span>
+                {inputs.annualPropertyTax === 0 && inputs.purchasePrice > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onUpdateInputs({ annualPropertyTax: Math.round(inputs.purchasePrice * 0.012) })}
+                    className="mt-1 text-[11px] font-bold text-[#2B7A55] hover:underline flex items-center space-x-1 cursor-pointer"
+                  >
+                    <span>🌴 {isEn ? `Autofill Florida ~1.2% (${formatCurrency(Math.round(inputs.purchasePrice * 0.012))}/yr)` : `Cargar estimado FL ~1.2% (${formatCurrency(Math.round(inputs.purchasePrice * 0.012))}/año)`}</span>
+                  </button>
+                )}
               </div>
 
               {/* Annual Home Insurance */}
@@ -526,6 +694,15 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                 <span className="text-[11px] text-slate-600 font-medium block mt-1">
                   {isEn ? `Approx: ${formatCurrency(outputs.monthlyHomeInsurance)} / month` : `Aprox: ${formatCurrency(outputs.monthlyHomeInsurance)} al mes`}
                 </span>
+                {inputs.annualHomeInsurance === 0 && inputs.purchasePrice > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onUpdateInputs({ annualHomeInsurance: Math.round(Math.max(2400, inputs.purchasePrice * 0.0066)) })}
+                    className="mt-1 text-[11px] font-bold text-[#2B7A55] hover:underline flex items-center space-x-1 cursor-pointer"
+                  >
+                    <span>🌴 {isEn ? `Autofill Florida typical (${formatCurrency(Math.round(Math.max(2400, inputs.purchasePrice * 0.0066)))}/yr)` : `Cargar seguro FL típico (${formatCurrency(Math.round(Math.max(2400, inputs.purchasePrice * 0.0066)))}/año)`}</span>
+                  </button>
+                )}
               </div>
 
               {/* Monthly PMI */}
@@ -548,8 +725,24 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                   />
                 </div>
                 <span className="text-[11px] text-slate-600 font-medium block mt-1">
-                  {isEn ? 'Generally applies if down payment is under 20%.' : 'Aplica generalmente si el pronto es menor al 20%.'}
+                  {outputs.downPaymentPercentActual < 20
+                    ? (isEn ? 'Required by lenders for down payment under 20%.' : 'Exigido por prestamistas con pronto menor al 20%.')
+                    : (isEn ? 'No PMI required (20%+ down payment).' : 'Sin PMI requerido (20%+ de pronto).')}
                 </span>
+                {outputs.downPaymentPercentActual < 20 && inputs.monthlyPMI === 0 && inputs.purchasePrice > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const loan = outputs.loanAmount;
+                      const autoPMI = computeAutoPMI(loan, outputs.downPaymentPercentActual);
+                      onUpdateInputs({ monthlyPMI: autoPMI });
+                    }}
+                    className="mt-1.5 p-2 bg-amber-50 border border-amber-300 rounded-lg text-[11px] font-bold text-amber-900 hover:bg-amber-100 flex items-center space-x-1 cursor-pointer transition-colors"
+                  >
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span>{isEn ? `Add realistic PMI: ~$${Math.round((outputs.loanAmount * 0.0065) / 12)}/mo` : `Calcular PMI requerido: ~$${Math.round((outputs.loanAmount * 0.0065) / 12)}/mes`}</span>
+                  </button>
+                )}
 
                 {/* Smart detection if user enters an annual PMI figure (e.g. $1,250) instead of monthly */}
                 {inputs.monthlyPMI > 400 && (
@@ -596,6 +789,15 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
                 <span className="text-[11px] text-slate-600 font-medium block mt-1">
                   {isEn ? 'Condos, townhomes, or HOA communities.' : 'Condominios o urbanizaciones con asociación.'}
                 </span>
+                {inputs.monthlyHOA === 0 && inputs.purchasePrice > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onUpdateInputs({ monthlyHOA: 120 })}
+                    className="mt-1 text-[11px] font-bold text-[#2B7A55] hover:underline flex items-center space-x-1 cursor-pointer"
+                  >
+                    <span>🌴 {isEn ? 'Fill $120 typical FL HOA' : 'Cargar $120 cuota HOA promedio en FL'}</span>
+                  </button>
+                )}
               </div>
 
               {/* Monthly Flood Insurance */}

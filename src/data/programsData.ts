@@ -13,8 +13,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'counseling',
     targetAudience: 'all',
     officialUrl: 'https://www.hud.gov/states',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   },
   {
@@ -29,8 +29,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'counseling',
     targetAudience: 'all',
     officialUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   },
   {
@@ -45,8 +45,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'loan',
     targetAudience: 'all',
     officialUrl: 'https://yourhome.fanniemae.com/',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   },
   {
@@ -61,8 +61,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'loan',
     targetAudience: 'all',
     officialUrl: 'https://www.freddiemac.com/',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   },
   {
@@ -77,8 +77,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'loan',
     targetAudience: 'all',
     officialUrl: 'https://www.hud.gov/buying/loans',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   },
   {
@@ -93,8 +93,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'loan',
     targetAudience: 'veteran',
     officialUrl: 'https://www.va.gov/housing-assistance/home-loans/',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   },
   {
@@ -109,8 +109,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'loan',
     targetAudience: 'rural',
     officialUrl: 'https://www.rd.usda.gov/',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   },
   {
@@ -125,8 +125,8 @@ export const NATIONAL_PROGRAMS: AssistanceProgram[] = [
     type: 'counseling',
     targetAudience: 'all',
     officialUrl: 'https://www.hud.gov/counseling',
-    lastVerified: 'Octubre 2024',
-    lastVerifiedEn: 'October 2024',
+    lastVerified: 'Noviembre 2026',
+    lastVerifiedEn: 'November 2026',
     status: 'verified'
   }
 ];
@@ -145,8 +145,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'first_time',
       officialUrl: 'https://www.calhfa.ca.gov/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -163,8 +163,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'first_time',
       officialUrl: 'https://www.tdhca.state.tx.us/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     },
     {
@@ -179,8 +179,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'all',
       officialUrl: 'https://www.tsahc.org/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -197,8 +197,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'all',
       officialUrl: 'https://www.floridahousing.org/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -215,8 +215,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'first_time',
       officialUrl: 'https://hcr.ny.gov/sonyma',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -233,8 +233,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'all',
       officialUrl: 'https://www.ihda.org/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -251,8 +251,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'first_time',
       officialUrl: 'https://www.dca.ga.gov/safe-affordable-housing/homeownership/georgia-dream',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -269,8 +269,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'all',
       officialUrl: 'https://www.nchfa.com/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -287,8 +287,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'first_time',
       officialUrl: 'https://www.nj.gov/dca/hmfa/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -305,8 +305,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'all',
       officialUrl: 'https://www.phfa.org/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ],
@@ -323,8 +323,8 @@ export const STATE_HFA_PROGRAMS: Record<string, AssistanceProgram[]> = {
       type: 'dpa',
       targetAudience: 'all',
       officialUrl: 'https://housing.az.gov/',
-      lastVerified: 'Octubre 2024',
-      lastVerifiedEn: 'October 2024',
+      lastVerified: 'Noviembre 2026',
+      lastVerifiedEn: 'November 2026',
       status: 'verified'
     }
   ]

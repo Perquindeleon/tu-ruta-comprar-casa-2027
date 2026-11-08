@@ -10,8 +10,10 @@ import { PdfExportModule } from './components/PdfExportModule';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
+import { ResetModal } from './components/ResetModal';
 import { AssistantChatbot } from './components/AssistantChatbot';
 import { FloridaIncentivesPage } from './components/FloridaIncentivesPage';
+import { CheckCircle2 } from 'lucide-react';
 
 import { DiagnosticAnswers, CalculatorInputs } from './types';
 import { evaluateDiagnostic } from './data/questions';
@@ -19,6 +21,53 @@ import { calculateRealMortgage, calculateRateComparisons } from './utils/calcula
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 
 const STORAGE_KEY = 'tu_ruta_2027_data';
+
+// Standard realistic Florida starter baseline (prevents deceptive $0 estimates)
+export const FLORIDA_DEFAULTS_CALCULATOR: CalculatorInputs = {
+  purchasePrice: 400000,
+  downPaymentMode: 'percent',
+  downPaymentPercent: 5.0,
+  downPaymentDollar: 20000,
+  annualInterestRate: 6.75,
+  loanTermYears: 30,
+  annualPropertyTax: 4800, // 1.2% Florida average
+  annualHomeInsurance: 2640, // ~$220/mo Florida average
+  monthlyPMI: 206, // ~0.65% annual on $380,000 loan
+  monthlyHOA: 120, // Typical Florida community fee
+  monthlyFloodInsurance: 0,
+  otherMonthlyExpenses: 0,
+  closingCostsMode: 'percent',
+  closingCostsPercent: 3.0,
+  closingCostsDollar: 12000,
+  inspectionCost: 450,
+  appraisalCost: 550,
+  movingCost: 1200,
+  initialRepairsCost: 1500,
+  emergencyReserveCost: 5000,
+};
+
+export const BLANK_CALCULATOR_INPUTS: CalculatorInputs = {
+  purchasePrice: 0,
+  downPaymentMode: 'percent',
+  downPaymentPercent: 0,
+  downPaymentDollar: 0,
+  annualInterestRate: 0,
+  loanTermYears: 30,
+  annualPropertyTax: 0,
+  annualHomeInsurance: 0,
+  monthlyPMI: 0,
+  monthlyHOA: 0,
+  monthlyFloodInsurance: 0,
+  otherMonthlyExpenses: 0,
+  closingCostsMode: 'percent',
+  closingCostsPercent: 3.0,
+  closingCostsDollar: 0,
+  inspectionCost: 0,
+  appraisalCost: 0,
+  movingCost: 0,
+  initialRepairsCost: 0,
+  emergencyReserveCost: 0,
+};
 
 interface AppSavedState {
   diagnosticAnswers?: DiagnosticAnswers;
@@ -58,31 +107,13 @@ const AppContent: React.FC = () => {
     }
   );
 
-  // 2. Calculator state (persisted locally)
-  const [calculatorInputs, setCalculatorInputs] = useState<CalculatorInputs>(
-    initialSaved.calculatorInputs || {
-      purchasePrice: 0,
-      downPaymentMode: 'percent',
-      downPaymentPercent: 0,
-      downPaymentDollar: 0,
-      annualInterestRate: 0,
-      loanTermYears: 30,
-      annualPropertyTax: 0,
-      annualHomeInsurance: 0,
-      monthlyPMI: 0,
-      monthlyHOA: 0,
-      monthlyFloodInsurance: 0,
-      otherMonthlyExpenses: 0,
-      closingCostsMode: 'percent',
-      closingCostsPercent: 0,
-      closingCostsDollar: 0,
-      inspectionCost: 0,
-      appraisalCost: 0,
-      movingCost: 0,
-      initialRepairsCost: 0,
-      emergencyReserveCost: 0,
+  // 2. Calculator state (persisted locally with Florida defaults)
+  const [calculatorInputs, setCalculatorInputs] = useState<CalculatorInputs>(() => {
+    if (initialSaved.calculatorInputs && initialSaved.calculatorInputs.purchasePrice > 0) {
+      return initialSaved.calculatorInputs;
     }
-  );
+    return FLORIDA_DEFAULTS_CALCULATOR;
+  });
 
   // 3. Checklist state (persisted locally)
   const [completedChecklistIds, setCompletedChecklistIds] = useState<string[]>(
@@ -97,7 +128,7 @@ const AppContent: React.FC = () => {
     }
     const base = initialSaved.calculatorInputs?.annualInterestRate && initialSaved.calculatorInputs.annualInterestRate > 0
       ? initialSaved.calculatorInputs.annualInterestRate
-      : 7.0;
+      : 6.75;
     return [
       Math.max(0.5, Number((base - 1).toFixed(2))),
       Number(base.toFixed(2)),
@@ -107,6 +138,17 @@ const AppContent: React.FC = () => {
   const [ratesUserModified, setRatesUserModified] = useState<boolean>(
     initialSaved.ratesUserModified || false
   );
+
+  // Modal & Toast States
+  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [resetToastMessage, setResetToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setResetToastMessage(msg);
+    setTimeout(() => {
+      setResetToastMessage(null);
+    }, 4000);
+  };
 
   // Routing state for Florida New Construction Incentives (/incentivos-florida)
   const [currentRoute, setCurrentRoute] = useState<'main' | 'florida'>(() => {
@@ -214,7 +256,7 @@ const AppContent: React.FC = () => {
     setDiagnosticAnswers((prev) => ({ ...prev, ...updated }));
   };
 
-  const handleResetDiagnostic = () => {
+  const handleResetDiagnostic = (notify = false) => {
     setDiagnosticAnswers({
       timeframe: undefined,
       creditReviewed: undefined,
@@ -226,6 +268,13 @@ const AppContent: React.FC = () => {
       state: '',
       countyOrCity: '',
     });
+    if (notify) {
+      showToast(
+        isEn
+          ? '✓ Assessment questionnaire answers reset.'
+          : '✓ Cuestionario de diagnóstico reiniciado a pendientes.'
+      );
+    }
   };
 
   const handleUpdateCalculator = (updated: Partial<CalculatorInputs>) => {
@@ -239,57 +288,65 @@ const AppContent: React.FC = () => {
   };
 
   const handleResetChecklist = () => {
-    const confirmMsg = isEn
-      ? 'Do you want to reset all your checklist items back to pending?'
-      : '¿Deseas reiniciar todas las casillas de tu checklist a pendientes?';
-    if (window.confirm(confirmMsg)) {
-      setCompletedChecklistIds([]);
-    }
+    setCompletedChecklistIds([]);
+    showToast(
+      isEn
+        ? '✓ Checklist checkboxes reset to pending.'
+        : '✓ Casillas del checklist reiniciadas a pendientes.'
+    );
   };
 
-  const handleResetEntireSession = () => {
-    const msg = isEn
-      ? 'Do you want to reset all your answers, calculator inputs, and checklist to start fresh?'
-      : '¿Deseas reiniciar toda la información, calculadora y checklist a valores en blanco?';
-    if (window.confirm(msg)) {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore
-      }
-      handleResetDiagnostic();
-      setCalculatorInputs({
-        purchasePrice: 0,
-        downPaymentMode: 'percent',
-        downPaymentPercent: 0,
-        downPaymentDollar: 0,
-        annualInterestRate: 0,
-        loanTermYears: 30,
-        annualPropertyTax: 0,
-        annualHomeInsurance: 0,
-        monthlyPMI: 0,
-        monthlyHOA: 0,
-        monthlyFloodInsurance: 0,
-        otherMonthlyExpenses: 0,
-        closingCostsMode: 'percent',
-        closingCostsPercent: 0,
-        closingCostsDollar: 0,
-        inspectionCost: 0,
-        appraisalCost: 0,
-        movingCost: 0,
-        initialRepairsCost: 0,
-        emergencyReserveCost: 0,
-      });
-      setCompletedChecklistIds([]);
-      setComparisonRates([6.0, 7.0, 8.0]);
-      setRatesUserModified(false);
-
-      if (currentRoute !== 'main') {
-        handleBackToMain();
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+  const handleResetWithFloridaDefaults = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
     }
+    handleResetDiagnostic(false);
+    setCalculatorInputs(FLORIDA_DEFAULTS_CALCULATOR);
+    setCompletedChecklistIds([]);
+    setComparisonRates([5.75, 6.75, 7.75]);
+    setRatesUserModified(false);
+    setSelectedState('FL');
+    setIsResetModalOpen(false);
+
+    if (currentRoute !== 'main') {
+      handleBackToMain();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    showToast(
+      isEn
+        ? '✓ Clean simulation loaded with Florida typical estimates ($400k home, 5% down, PITI + HOA).'
+        : '✓ Simulación limpia cargada con estimados típicos de Florida ($400k, 5% pronto, PITI + HOA).'
+    );
+  };
+
+  const handleResetToBlank = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+    handleResetDiagnostic(false);
+    setCalculatorInputs(BLANK_CALCULATOR_INPUTS);
+    setCompletedChecklistIds([]);
+    setComparisonRates([5.75, 6.75, 7.75]);
+    setRatesUserModified(false);
+    setIsResetModalOpen(false);
+
+    if (currentRoute !== 'main') {
+      handleBackToMain();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    showToast(
+      isEn
+        ? '✓ All data cleared to $0. Local device memory reset.'
+        : '✓ Todos los datos han sido borrados a $0 de tu dispositivo.'
+    );
   };
 
   const scrollToSection = (id: string) => {
@@ -341,7 +398,8 @@ const AppContent: React.FC = () => {
       <Navbar
         onNavigate={scrollToSection}
         onOpenPdf={() => scrollToSection('mi-pdf')}
-        onResetSession={handleResetEntireSession}
+        onOpenResetModal={() => setIsResetModalOpen(true)}
+        onResetSession={() => setIsResetModalOpen(true)}
         onGoToFloridaIncentives={handleGoToFloridaIncentives}
         currentRoute={currentRoute}
       />
@@ -362,7 +420,7 @@ const AppContent: React.FC = () => {
           <DiagnosticModule
             answers={diagnosticAnswers}
             onUpdateAnswers={handleUpdateDiagnostic}
-            onReset={handleResetDiagnostic}
+            onReset={() => handleResetDiagnostic(true)}
             onContinueToCalculator={() => scrollToSection('calculadora')}
           />
 
@@ -429,6 +487,26 @@ const AppContent: React.FC = () => {
         type={legalModalType}
         onClose={() => setLegalModalType(null)}
       />
+
+      {/* Reset Simulation Modal (1-Click for Realtors & Users) */}
+      <ResetModal
+        isOpen={isResetModalOpen}
+        onClose={() => setIsResetModalOpen(false)}
+        onResetWithFloridaDefaults={handleResetWithFloridaDefaults}
+        onResetToBlank={handleResetToBlank}
+      />
+
+      {/* Floating Notification Toast */}
+      {resetToastMessage && (
+        <div 
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-[#102C46] text-white px-5 py-3 rounded-2xl shadow-2xl border border-[#C7E7A4]/50 flex items-center space-x-3 text-xs sm:text-sm font-bold animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-md text-center"
+        >
+          <CheckCircle2 className="w-5 h-5 text-[#C7E7A4] shrink-0" />
+          <span>{resetToastMessage}</span>
+        </div>
+      )}
 
       {/* Floating 2027 Virtual Assistant */}
       <AssistantChatbot onNavigateToSection={scrollToSection} />

@@ -21,7 +21,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Cómo influye el crédito en tu hipoteca',
     officialSourceUrl: 'https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'pronto-down-payment',
@@ -43,7 +43,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Opciones para el pago inicial',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'costos-de-cierre',
@@ -65,7 +65,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Desglose de costos de cierre',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/closing-disclosure/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'prestamos-fha',
@@ -87,7 +87,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'HUD - Requisitos de préstamos FHA',
     officialSourceUrl: 'https://www.hud.gov/buying/loans',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'prestamos-va',
@@ -109,7 +109,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'U.S. Department of Veterans Affairs - VA Home Loans',
     officialSourceUrl: 'https://www.va.gov/housing-assistance/home-loans/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'prestamos-usda',
@@ -131,7 +131,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'USDA Rural Development - Single Family Housing',
     officialSourceUrl: 'https://www.rd.usda.gov/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'prestamos-convencionales',
@@ -153,7 +153,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'Fannie Mae - Recursos para compradores',
     officialSourceUrl: 'https://yourhome.fanniemae.com/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'seguro-hipotecario-pmi',
@@ -175,7 +175,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Qué es el PMI y cómo funciona',
     officialSourceUrl: 'https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'impuestos-de-propiedad',
@@ -197,7 +197,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Comprensión de impuestos y cuenta de custodia',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/loan-estimate/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'seguro-de-vivienda',
@@ -219,7 +219,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'NAIC - Guía para el seguro de propietarios de vivienda',
     officialSourceUrl: 'https://content.naic.org/consumer/homeowner-insurance.htm',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'asociaciones-hoa',
@@ -241,7 +241,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Qué considerar al comprar en una comunidad con HOA',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'inspecciones-de-propiedad',
@@ -263,7 +263,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'HUD - Por qué debes contratar una inspección de vivienda',
     officialSourceUrl: 'https://www.hud.gov/program_offices/housing/sfh/insp/inspfaq',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'tasaciones-appraisals',
@@ -285,7 +285,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Guía sobre la tasación de la propiedad',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'negociacion-vendedor',
@@ -307,7 +307,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Negociación y términos del préstamo',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'loan-estimate',
@@ -329,7 +329,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Explorador interactivo del Loan Estimate',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/loan-estimate/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'closing-disclosure',
@@ -351,7 +351,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Explorador del Closing Disclosure',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/closing-disclosure/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'casas-nuevas-constructores',
@@ -373,7 +373,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'FTC - Consejos para comprar viviendas de obra nueva',
     officialSourceUrl: 'https://consumer.ftc.gov/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   },
   {
     id: 'errores-comunes-compradores',
@@ -395,7 +395,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Lista de verificación para el comprador',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'Octubre 2024'
+    lastUpdated: 'Noviembre 2026'
   }
 ];
 
@@ -420,7 +420,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Credit Reports and Scores',
     officialSourceUrl: 'https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'pronto-down-payment',
@@ -442,7 +442,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Down Payment Options',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'costos-de-cierre',
@@ -464,7 +464,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Closing Costs Breakdown',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/closing-disclosure/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'prestamos-fha',
@@ -486,7 +486,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'HUD - FHA Loan Requirements',
     officialSourceUrl: 'https://www.hud.gov/buying/loans',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'prestamos-va',
@@ -508,7 +508,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'U.S. Department of Veterans Affairs - VA Home Loans',
     officialSourceUrl: 'https://www.va.gov/housing-assistance/home-loans/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'prestamos-usda',
@@ -530,7 +530,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'USDA Rural Development - Single Family Housing',
     officialSourceUrl: 'https://www.rd.usda.gov/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'prestamos-convencionales',
@@ -552,7 +552,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'Fannie Mae - Homebuyer Resources',
     officialSourceUrl: 'https://yourhome.fanniemae.com/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'seguro-hipotecario-pmi',
@@ -574,7 +574,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - What is Private Mortgage Insurance?',
     officialSourceUrl: 'https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'impuestos-de-propiedad',
@@ -596,7 +596,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Property Taxes and Escrow',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/loan-estimate/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'seguro-de-vivienda',
@@ -618,7 +618,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'NAIC - Consumers Guide to Home Insurance',
     officialSourceUrl: 'https://content.naic.org/consumer/homeowner-insurance.htm',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'asociaciones-hoa',
@@ -640,7 +640,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Buying in an HOA Community',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'inspecciones-de-propiedad',
@@ -662,7 +662,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'HUD - Ten Important Questions to Ask Your Home Inspector',
     officialSourceUrl: 'https://www.hud.gov/program_offices/housing/sfh/insp/inspfaq',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'tasaciones-appraisals',
@@ -684,7 +684,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Home Appraisal Guide',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'negociacion-vendedor',
@@ -706,7 +706,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Negotiating Loan and Purchase Terms',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'loan-estimate',
@@ -728,7 +728,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Interactive Loan Estimate Explorer',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/loan-estimate/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'closing-disclosure',
@@ -750,7 +750,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Closing Disclosure Explorer',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/closing-disclosure/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'casas-nuevas-constructores',
@@ -772,7 +772,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'FTC - Consumer Advice on Home Buying',
     officialSourceUrl: 'https://consumer.ftc.gov/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   },
   {
     id: 'errores-comunes-compradores',
@@ -794,7 +794,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     ],
     officialSourceLabel: 'CFPB - Homebuyer Checklist & Resources',
     officialSourceUrl: 'https://www.consumerfinance.gov/owning-a-home/',
-    lastUpdated: 'October 2024'
+    lastUpdated: 'November 2026'
   }
 ];
 

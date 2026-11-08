@@ -7,6 +7,7 @@ interface NavbarProps {
   onNavigate: (sectionId: string) => void;
   onOpenPdf: () => void;
   onResetSession?: () => void;
+  onOpenResetModal?: () => void;
   onGoToFloridaIncentives?: () => void;
   currentRoute?: 'main' | 'florida';
 }
@@ -15,12 +16,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate, 
   onOpenPdf, 
   onResetSession,
+  onOpenResetModal,
   onGoToFloridaIncentives,
   currentRoute = 'main'
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang } = useLanguage();
   const isEn = lang === 'en';
+
+  const handleResetTrigger = onOpenResetModal || onResetSession;
 
   const navItems = [
     { id: 'inicio', label: isEn ? 'Home' : 'Inicio' },
@@ -122,15 +126,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
-            {onResetSession && (
+            {handleResetTrigger && (
               <button
                 type="button"
-                onClick={onResetSession}
-                className="p-2 text-slate-300 hover:text-[#C7E7A4] hover:bg-[#1C4368] rounded-lg transition-colors"
-                title={isEn ? 'Start new simulation (clear saved data)' : 'Nueva simulación (borrar datos guardados)'}
+                onClick={handleResetTrigger}
+                className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 bg-[#0B1E30] hover:bg-[#1C4368] text-[#C7E7A4] hover:text-white border border-[#1C4368] hover:border-[#C7E7A4]/50 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                title={isEn ? 'Start new simulation (clear/reset data)' : 'Nueva simulación (borrar/reiniciar datos)'}
                 aria-label={isEn ? 'Start new simulation' : 'Nueva simulación'}
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#C7E7A4]" />
+                <span className="hidden md:inline">{isEn ? 'New Simulation' : 'Nueva Simulación'}</span>
               </button>
             )}
 
@@ -144,7 +149,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile Language Toggle & Menu Button */}
-          <div className="flex items-center space-x-2 sm:hidden">
+          <div className="flex items-center space-x-1.5 sm:hidden">
+            {handleResetTrigger && (
+              <button
+                type="button"
+                onClick={handleResetTrigger}
+                title={isEn ? 'New simulation' : 'Nueva simulación'}
+                aria-label={isEn ? 'Start new simulation' : 'Nueva simulación'}
+                className="p-1.5 bg-[#0B1E30] border border-[#1C4368] text-[#C7E7A4] rounded-lg cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setLang(isEn ? 'es' : 'en')}
@@ -230,13 +247,29 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </button>
           )}
-          <div className="pt-2">
+          {handleResetTrigger && (
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleResetTrigger();
+                }}
+                className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-red-950/70 to-red-900/70 hover:bg-red-800 text-red-200 border border-red-500/40 px-4 py-2.5 rounded-lg text-sm font-bold shadow-xs transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4 text-red-300" />
+                <span>{isEn ? 'New Simulation (Clear Data)' : 'Nueva Simulación (Borrar y Empezar)'}</span>
+              </button>
+            </div>
+          )}
+
+          <div className="pt-1">
             <button
               onClick={() => {
                 onOpenPdf();
                 setMobileMenuOpen(false);
               }}
-              className="w-full flex items-center justify-center space-x-2 bg-[#2B7A55] hover:bg-[#36986A] text-white px-4 py-3 rounded-lg text-base font-semibold shadow"
+              className="w-full flex items-center justify-center space-x-2 bg-[#2B7A55] hover:bg-[#36986A] text-white px-4 py-3 rounded-lg text-base font-semibold shadow cursor-pointer"
             >
               <Download className="w-5 h-5 text-[#C7E7A4]" />
               <span>{isEn ? 'Generate My PDF Plan' : 'Generar mi Plan en PDF'}</span>

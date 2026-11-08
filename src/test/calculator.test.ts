@@ -126,4 +126,41 @@ describe('Calculator Mortgage Formula & Real Costs', () => {
     // Annual difference = monthly * 12
     expect(scenarios[1].annualDifferenceVsBase).toBeCloseTo(scenarios[1].monthlyDifferenceVsBase * 12, 1);
   });
+
+  it('calculates full Florida PITI + HOA payment accurately (never showing only P&I)', () => {
+    const floridaInputs: CalculatorInputs = {
+      purchasePrice: 400000,
+      downPaymentMode: 'percent',
+      downPaymentPercent: 5.0,
+      downPaymentDollar: 20000,
+      annualInterestRate: 6.75,
+      loanTermYears: 30,
+      annualPropertyTax: 4800, // $400/mo (1.2%)
+      annualHomeInsurance: 2640, // $220/mo
+      monthlyPMI: 206, // ~0.65%
+      monthlyHOA: 120,
+      monthlyFloodInsurance: 0,
+      otherMonthlyExpenses: 0,
+      closingCostsMode: 'percent',
+      closingCostsPercent: 3.0,
+      closingCostsDollar: 12000,
+      inspectionCost: 450,
+      appraisalCost: 550,
+      movingCost: 1200,
+      initialRepairsCost: 1500,
+      emergencyReserveCost: 5000,
+    };
+
+    const res = calculateRealMortgage(floridaInputs);
+    expect(res.loanAmount).toBe(380000);
+    // P&I only is ~$2464.71
+    expect(res.monthlyPrincipalAndInterest).toBeCloseTo(2464.71, 1);
+
+    // Full PITI + HOA = 2464.71 + 400 (taxes) + 220 (insurance) + 206 (PMI) + 120 (HOA) = 3410.71
+    expect(res.monthlyTotalPayment).toBeCloseTo(3410.71, 1);
+    expect(res.monthlyTotalPayment).toBeGreaterThan(res.monthlyPrincipalAndInterest);
+
+    // Cash needed = $20,000 (down) + $12,000 (closing) + $450 + $550 + $1200 + $1500 + $5000 = $40,700
+    expect(res.totalCashNeeded).toBe(40700);
+  });
 });

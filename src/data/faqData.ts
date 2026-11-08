@@ -12,7 +12,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: '¿Esta aplicación guarda mi información financiera o crediticia?',
-    answer: 'No. La herramienta opera bajo una estricta política de privacidad sin almacenamiento de datos personales. Todos los cálculos se realizan localmente en tu propio navegador web. Nada se envía a bases de datos ni se comparte con bancos o agencias inmobiliarias. Al cerrar o recargar la página, tus datos se borran de la memoria.'
+    answer: 'Tus datos se guardan de forma 100% privada y exclusiva en tu propio teléfono o computadora (en tu navegador local) para que no pierdas tu avance si recargas la página o sales temporalmente. Tu información NUNCA sale de tu dispositivo: no se envía a servidores, no se guarda en bases de datos y no se comparte con bancos ni agentes inmobiliarios. Si deseas borrar todo en cualquier momento (por ejemplo, para realizar una nueva simulación o frente a un cliente), solo pulsa el botón «Nueva Simulación» en el menú superior.'
   },
   {
     question: '¿Necesito pagar o registrarme para descargar mi plan en PDF?',
@@ -39,7 +39,7 @@ export const FAQS_EN: FaqItem[] = [
   },
   {
     question: 'Does this app store my financial or credit information?',
-    answer: 'No. This tool operates under a strict zero-storage privacy policy. All calculations run locally in your own web browser. Nothing is saved to databases or shared with banks or real estate agencies. When you close or refresh the page, your inputs are cleared from memory.'
+    answer: 'Your information is stored 100% privately on your own phone or computer (inside your browser local storage) so you do not lose your progress if you refresh or switch apps. Your data NEVER leaves your device: it is not uploaded to servers, not saved in databases, and never shared with lenders or brokers. If you want to wipe everything clean at any time (e.g., to start fresh or demonstrate the tool to a client), just click the "New Simulation" button in the navigation bar.'
   },
   {
     question: 'Do I have to pay or sign up to download my PDF plan?',

@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={onOpenPrivacy}
                 className="block text-left text-slate-100 hover:text-[#C7E7A4] hover:underline transition-colors"
               >
-                {isEn ? 'Privacy Policy (Zero Data Storage)' : 'Política de Privacidad (Cero Almacenamiento)'}
+                {isEn ? 'Privacy Policy (Device Only)' : 'Política de Privacidad (Solo en tu Dispositivo)'}
               </button>
 
               <button
