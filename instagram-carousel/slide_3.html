@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #163654 0%, #102C46 60%, #0B1E30 100%);
+      color: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 90px 70px 70px 70px;
+    }
+    
+    /* Top Header Strip */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(199, 231, 164, 0.3);
+      padding: 10px 22px;
+      border-radius: 40px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #2B7A55;
+      color: #C7E7A4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .brand-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+    }
+    .slide-counter {
+      font-size: 22px;
+      font-weight: 800;
+      color: #C7E7A4;
+      background: rgba(43, 122, 85, 0.3);
+      border: 1px solid #2B7A55;
+      padding: 8px 18px;
+      border-radius: 30px;
+    }
+
+    /* Main Center Content */
+    .slide-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      max-width: 940px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .category-badge {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #D5AD57;
+      background: rgba(213, 173, 87, 0.15);
+      border: 1px solid rgba(213, 173, 87, 0.4);
+      padding: 8px 24px;
+      border-radius: 30px;
+    }
+    .headline {
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: #FFFFFF;
+    }
+    .subtext {
+      font-size: 28px;
+      color: #CBD5E1;
+      line-height: 1.35;
+      font-weight: 400;
+      max-width: 860px;
+    }
+    .card-container {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+    }
+    .handle-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: 0.5px;
+    }
+    .swipe-text {
+      font-size: 22px;
+      font-weight: 800;
+      color: #C7E7A4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="slide-header">
+    <div class="brand-pill">
+      <div class="brand-logo">PL</div>
+      <div class="brand-text">Tu Ruta Casa 2027</div>
+    </div>
+    <div class="slide-counter">3 / 8</div>
+  </div>
+
+  <div class="slide-body">
+    <span class="category-badge">MÓDULO 1</span>
+    <h1 class="headline">Diagnóstico Exprés de 2 Minutos</h1>
+    <p class="subtext">8 preguntas estratégicas para evaluar tu nivel de preparación financiera.</p>
+    <div class="card-container">
+      
+      <div style="background: rgba(22, 54, 84, 0.75); border: 2px solid rgba(199, 231, 164, 0.3); border-radius: 28px; padding: 44px; text-align: left;">
+        <div style="font-size: 22px; color: #C7E7A4; font-weight: 700; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px;">Resultado instantáneo</div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="background: #0B1E30; border-radius: 18px; padding: 24px; border-left: 8px solid #10B981; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 26px; font-weight: 800; color: #FFFFFF;">Perfil Verde (Listo)</div>
+              <div style="font-size: 20px; color: #94A3B8;">Ahorros e historial en rango óptimo para pre-aprobación.</div>
+            </div>
+            <span style="font-size: 32px;">🟢</span>
+          </div>
+          <div style="background: #0B1E30; border-radius: 18px; padding: 24px; border-left: 8px solid #F59E0B; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 26px; font-weight: 800; color: #FFFFFF;">Perfil Amarillo (Ajustes)</div>
+              <div style="font-size: 20px; color: #94A3B8;">Puntos específicos a mejorar: deudas DTI o fondo de cierre.</div>
+            </div>
+            <span style="font-size: 32px;">🟡</span>
+          </div>
+          <div style="background: #0B1E30; border-radius: 18px; padding: 24px; border-left: 8px solid #EF4444; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 26px; font-weight: 800; color: #FFFFFF;">Perfil Rojo (Plan 2027)</div>
+              <div style="font-size: 20px; color: #94A3B8;">Estrategia de 12 a 24 meses para reconstruir crédito y capital.</div>
+            </div>
+            <span style="font-size: 32px;">🔴</span>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="handle-text">@perquindeleon • Tu Ruta 2027</div>
+    <div class="swipe-text">Siguiente: Calculadora Real ➔</div>
+  </div>
+
+</body>
+</html>

@@ -8,13 +8,15 @@ interface NavbarProps {
   onOpenPdf: () => void;
   onResetSession?: () => void;
   onGoToFloridaIncentives?: () => void;
+  currentRoute?: 'main' | 'florida';
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ 
   onNavigate, 
   onOpenPdf, 
   onResetSession,
-  onGoToFloridaIncentives 
+  onGoToFloridaIncentives,
+  currentRoute = 'main'
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang } = useLanguage();
@@ -72,7 +74,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onGoToFloridaIncentives}
-                className="ml-2 inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-[#2B7A55] text-white hover:brightness-110 text-xs font-bold shadow-xs transition-all border border-emerald-400/40"
+                className={`ml-2 inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-[#2B7A55] text-white hover:brightness-110 text-xs font-bold shadow-xs transition-all border cursor-pointer ${
+                  currentRoute === 'florida'
+                    ? 'border-[#C7E7A4] ring-2 ring-[#C7E7A4]/50 shadow-md'
+                    : 'border-emerald-400/40'
+                }`}
+                title={isEn ? 'View Florida Builders Directory' : 'Ver Directorio de Constructoras en Florida'}
               >
                 <span>🏡 {isEn ? 'Florida New Homes' : 'Incentivos Florida'}</span>
                 <span className="bg-[#C7E7A4] text-emerald-950 text-[9px] px-1.5 py-0.5 rounded-full font-black uppercase">
@@ -208,7 +215,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onGoToFloridaIncentives();
                 setMobileMenuOpen(false);
               }}
-              className="w-full text-left flex items-center justify-between px-3 py-3 rounded-lg bg-gradient-to-r from-emerald-700 to-[#2B7A55] text-white font-bold text-sm"
+              className={`w-full text-left flex items-center justify-between px-3 py-3 rounded-lg bg-gradient-to-r from-emerald-700 to-[#2B7A55] text-white font-bold text-sm border ${
+                currentRoute === 'florida'
+                  ? 'border-[#C7E7A4] ring-2 ring-[#C7E7A4]/50'
+                  : 'border-transparent'
+              }`}
             >
               <span className="flex items-center space-x-2">
                 <span>🏡</span>

@@ -142,6 +142,10 @@ const AppContent: React.FC = () => {
   }, []);
 
   const handleGoToFloridaIncentives = () => {
+    if (currentRoute === 'florida') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setCurrentRoute('florida');
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', '/incentivos-florida');
@@ -279,10 +283,44 @@ const AppContent: React.FC = () => {
       setCompletedChecklistIds([]);
       setComparisonRates([6.0, 7.0, 8.0]);
       setRatesUserModified(false);
+
+      if (currentRoute !== 'main') {
+        handleBackToMain();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
   const scrollToSection = (id: string) => {
+    if (currentRoute !== 'main') {
+      setCurrentRoute('main');
+      if (typeof window !== 'undefined') {
+        window.history.pushState(null, '', '/');
+      }
+
+      if (id === 'inicio') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Allow the DOM to mount the main landing view before scrolling
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 70);
+      return;
+    }
+
+    if (id === 'inicio') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -305,6 +343,7 @@ const AppContent: React.FC = () => {
         onOpenPdf={() => scrollToSection('mi-pdf')}
         onResetSession={handleResetEntireSession}
         onGoToFloridaIncentives={handleGoToFloridaIncentives}
+        currentRoute={currentRoute}
       />
 
       {currentRoute === 'florida' ? (
