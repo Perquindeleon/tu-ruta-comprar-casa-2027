@@ -6,8 +6,8 @@ export const APP_CONFIG = {
   slogan: 'No compres solamente porque el banco te apruebe. Compra porque los números tienen sentido para ti.',
   subSlogan: 'Aprende a ser financieramente libre.',
   targetYear: 2027,
-  lastUpdated: 'Noviembre 2026 / Proyección 2027',
-  ratesLastChecked: 'Noviembre 2026',
+  lastUpdated: '8 de Noviembre de 2026 / Proyección 2027',
+  ratesLastChecked: '8 de Noviembre de 2026 (Freddie Mac PMMS: ~6.79%)',
   pmmsUrl: 'https://www.freddiemac.com/pmms',
   social: {
     facebook: 'https://www.facebook.com/perquindeleon',
@@ -23,8 +23,8 @@ export const APP_CONFIG_EN = {
   slogan: "Don't buy just because the bank approves you. Buy because the numbers make sense for you.",
   subSlogan: 'Learn to be financially free.',
   targetYear: 2027,
-  lastUpdated: 'November 2026 / 2027 Projection',
-  ratesLastChecked: 'November 2026',
+  lastUpdated: 'November 8, 2026 / 2027 Projection',
+  ratesLastChecked: 'November 8, 2026 (Freddie Mac PMMS: ~6.79%)',
   pmmsUrl: 'https://www.freddiemac.com/pmms',
   social: {
     facebook: 'https://www.facebook.com/perquindeleon',

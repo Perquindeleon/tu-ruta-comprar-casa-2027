@@ -73,7 +73,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     title: 'Préstamos Respaldados por la FHA',
     subtitle: 'Financiamiento accesible para compradores con puntajes desde 580.',
     summary: 'Asegurados por la Administración Federal de la Vivienda, permiten un pronto desde 3.5% y toleran relaciones de deuda más altas.',
-    explanation: 'Los préstamos FHA están diseñados para facilitar el acceso a la vivienda a personas con historial crediticio moderado o ahorros limitados. A cambio de esta flexibilidad, exigen una prima de seguro hipotecario inicial (UFMIP de 1.75%) y una prima mensual (MIP) que generalmente permanece durante toda la vida del préstamo si pones menos del 10% de pronto.',
+    explanation: 'Los préstamos FHA están diseñados para facilitar el acceso a la vivienda a personas con historial crediticio moderado o ahorros limitados. A cambio de esta flexibilidad, exigen una prima de seguro hipotecario inicial (UFMIP de 1.75%) y una prima mensual (MIP) que generalmente permanece durante toda la vida del préstamo si pones menos del 10% de pronto. En 2026/2027, el límite base de préstamo FHA en Florida es de $524,225 en condados estándar y supera los $600,000 en zonas metropolitanas (hasta $1,209,742 en condados de alto costo como Monroe).',
     whyItMatters: 'Es una de las vías más populares para el primer hogar, pero el seguro MIP vitalicio puede hacer que a largo plazo sea más costoso que un préstamo convencional si no refinancias posteriormente.',
     questionsToAsk: [
       '¿Cuál es el límite máximo de préstamo FHA en mi condado específico?',
@@ -139,7 +139,7 @@ export const EDUCATIONAL_ARTICLES: EducationalArticle[] = [
     title: 'Préstamos Convencionales Conformes',
     subtitle: 'La opción predilecta para compradores con buen crédito y estabilidad.',
     summary: 'Hipotecas no aseguradas directamente por el gobierno que siguen los lineamientos de Fannie Mae y Freddie Mac.',
-    explanation: 'Los préstamos convencionales requieren generalmente un puntaje crediticio mínimo de 620 (idealmente 720+ para mejores tasas). Permiten pagos iniciales desde el 3% para compradores primerizos calificados (programas HomeReady o Home Possible). El seguro hipotecario privado (PMI) se cancela automáticamente al alcanzar el 78% de equidad.',
+    explanation: 'Los préstamos convencionales requieren generalmente un puntaje crediticio mínimo de 620 (idealmente 720+ para mejores tasas). Permiten pagos iniciales desde el 3% para compradores primerizos calificados (programas HomeReady o Home Possible). En 2026/2027, el límite base de préstamo conforme (Conforming Loan Limit) fijado por la FHFA es de $806,495 para viviendas unifamiliares en Florida y todo el país. El seguro hipotecario privado (PMI) se cancela automáticamente al alcanzar el 78% de equidad.',
     whyItMatters: 'A diferencia de los préstamos FHA, el seguro PMI no es permanente. En cuanto pagas el saldo hasta el 80% o la casa sube de valor, puedes solicitar su eliminación, reduciendo drásticamente tu cuota.',
     questionsToAsk: [
       '¿Cumplo con los requisitos de crédito e ingresos para acceder a un pronto del 3% o 5%?',
@@ -472,7 +472,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     title: 'FHA-Insured Loans',
     subtitle: 'Accessible financing for buyers with credit scores starting at 580.',
     summary: 'Insured by the Federal Housing Administration, allowing a 3.5% down payment and more flexible debt-to-income ratios.',
-    explanation: 'FHA loans help buyers with moderate credit scores or limited savings qualify for a home. In exchange, they require an Upfront Mortgage Insurance Premium (UFMIP of 1.75%) and a monthly Mortgage Insurance Premium (MIP) that typically lasts for the life of the loan if you put less than 10% down.',
+    explanation: 'FHA loans help buyers with moderate credit scores or limited savings qualify for a home. In exchange, they require an Upfront Mortgage Insurance Premium (UFMIP of 1.75%) and a monthly Mortgage Insurance Premium (MIP) that typically lasts for the life of the loan if you put less than 10% down. For 2026/2027, the standard FHA baseline loan limit in Florida is $524,225 in typical counties, reaching over $600,000 in metro areas and up to $1,209,742 in high-cost areas like Monroe County.',
     whyItMatters: 'It is one of the most popular entry paths for first-time buyers, but lifetime MIP can make it more expensive long-term than a conventional loan unless you refinance later.',
     questionsToAsk: [
       'What is the maximum FHA loan limit in my specific county?',
@@ -538,7 +538,7 @@ export const EDUCATIONAL_ARTICLES_EN: EducationalArticle[] = [
     title: 'Conforming Conventional Loans',
     subtitle: 'The go-to option for buyers with strong credit and stable income.',
     summary: 'Mortgages not directly backed by a government agency that follow Fannie Mae and Freddie Mac guidelines.',
-    explanation: 'Conventional loans typically require a minimum 620 credit score (720+ for best pricing). They allow down payments as low as 3% for qualified first-time buyers (HomeReady or Home Possible). Private Mortgage Insurance (PMI) automatically cancels once your loan balance reaches 78% of the original value.',
+    explanation: 'Conventional loans typically require a minimum 620 credit score (720+ for best pricing). They allow down payments as low as 3% for qualified first-time buyers (HomeReady or Home Possible). For 2026/2027, the baseline Conforming Loan Limit established by FHFA is $806,495 for single-family homes across Florida and nationwide. Private Mortgage Insurance (PMI) automatically cancels once your loan balance reaches 78% of the original value.',
     whyItMatters: 'Unlike FHA loans, PMI on a conventional loan is temporary. Once you reach 20% equity, you can remove PMI and permanently lower your monthly payment.',
     questionsToAsk: [
       'Do I meet the credit and income requirements for 3% or 5% down conventional programs?',
