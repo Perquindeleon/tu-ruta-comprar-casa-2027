@@ -21,10 +21,16 @@ build/
 .env.local
 .env.*.local
 *.env
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 
 # Testing & Coverage
 coverage/
+test-results/
+playwright-report/
 .system_generated/
+.agents/
 
 # Editor directories and OS files
 .vscode/*

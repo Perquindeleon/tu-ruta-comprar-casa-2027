@@ -6,9 +6,15 @@ interface LegalModalProps {
   isOpen: boolean;
   type: 'privacy' | 'terms' | null;
   onClose: () => void;
+  onGoToPrivacyPage?: () => void;
 }
 
-export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose }) => {
+export const LegalModal: React.FC<LegalModalProps> = ({
+  isOpen,
+  type,
+  onClose,
+  onGoToPrivacyPage,
+}) => {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
 
@@ -16,7 +22,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="legal-modal-title"
+        className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden"
+      >
         
         {/* Modal Header */}
         <div className="bg-[#102C46] text-white p-5 sm:p-6 flex items-center justify-between">
@@ -26,7 +37,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
             ) : (
               <Scale className="w-5 h-5 text-[#D5AD57]" />
             )}
-            <h3 className="text-lg font-bold text-white">
+            <h3 id="legal-modal-title" className="text-lg font-bold text-white">
               {type === 'privacy'
                 ? (isEn ? 'Privacy & Data Protection Policy' : 'Política de Privacidad y Protección de Datos')
                 : (isEn ? 'Terms of Use & Legal Disclaimer' : 'Condiciones de Uso y Exención de Responsabilidad')}
@@ -34,7 +45,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
           </div>
 
           <button
+            type="button"
             onClick={onClose}
+            aria-label={isEn ? 'Close dialog' : 'Cerrar aviso legal'}
             className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-700 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -47,7 +60,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
             isEn ? (
               <>
                 <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
-                  <strong>Core Privacy Commitment:</strong> Your financial information (income, savings, debt amounts, or home price) is stored ONLY on your device, is NEVER sent to server databases, and is NEVER shared with banks or brokers.
+                  <strong>Core Privacy Commitment:</strong> In the educational homebuyer guide, your financial information (income, savings, debt amounts, or home price) is stored ONLY on your device, is NEVER sent to server databases, and is NEVER shared with banks or brokers. If you choose to use the separate professional realtor portal (<code>/formulario</code>), the responses you enter there are transmitted to Perquin to prepare your proposal.
                 </div>
 
                 <h4 className="font-bold text-[#102C46] text-base">1. Local Device Storage (Never Sent to Servers)</h4>
@@ -77,11 +90,29 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
                 <p>
                   Requesting your PDF plan by email does not automatically subscribe you to marketing lists. The checkbox to receive future educational tips from Perquin de León is 100% optional and unchecked by default.
                 </p>
+
+                <h4 className="font-bold text-[#102C46] text-base">6. Professional Realtor Portal (/formulario &amp; /propuesta/[token])</h4>
+                <p>
+                  Unlike the local buyer guide on your device, if you voluntarily use the professional realtor questionnaire at <code>/formulario</code>, the contact details and operational answers you submit are transmitted to <strong>Perquin</strong> («Perquin — Web y Contenido» on Cloudflare Pages / D1) to prepare your proposal and record versioned reviews at <code>/propuesta/[token]</code>. No simulation data from the buyer guide on your device is ever transferred to <code>/formulario</code>. Read full details at{' '}
+                  <a
+                    href="/privacidad"
+                    onClick={(e) => {
+                      if (onGoToPrivacyPage) {
+                        e.preventDefault();
+                        onClose();
+                        onGoToPrivacyPage();
+                      }
+                    }}
+                    className="font-bold text-[#2B7A55] underline hover:text-[#102C46]"
+                  >
+                    /privacidad
+                  </a>.
+                </p>
               </>
             ) : (
               <>
                 <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
-                  <strong>Compromiso Fundamental de Privacidad:</strong> Tu información financiera (ingresos, ahorros, deudas o precio de vivienda) se guarda ÚNICAMENTE en tu propio dispositivo, NUNCA se almacena en bases de datos externas, no se envía a servidores permanentes ni se comparte con agencias bancarias o comerciales.
+                  <strong>Compromiso Fundamental de Privacidad:</strong> En la guía educativa para compradores, tu información financiera (ingresos, ahorros, deudas o precio de vivienda) se guarda ÚNICAMENTE en tu propio dispositivo, NUNCA se almacena en bases de datos externas ni se comparte con agencias bancarias o comerciales. Si utilizas el portal profesional para realtors (<code>/formulario</code>), las respuestas que envías expresamente se remiten a Perquin para preparar tu propuesta.
                 </div>
 
                 <h4 className="font-bold text-[#102C46] text-base">1. Almacenamiento Local en tu Propio Dispositivo</h4>
@@ -110,6 +141,24 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
                 <h4 className="font-bold text-[#102C46] text-base">5. Boletines Comerciales Separados</h4>
                 <p>
                   Solicitar el envío de tu plan en PDF no te suscribe automáticamente a listas de mercadeo. La casilla de suscripción voluntaria para recibir consejos de Perquin de León es 100% opcional, está desmarcada por defecto y permite cancelar la suscripción en cualquier momento.
+                </p>
+
+                <h4 className="font-bold text-[#102C46] text-base">6. Portal Profesional para Realtors (/formulario y /propuesta/[token])</h4>
+                <p>
+                  A diferencia de la guía educativa local en tu dispositivo, si completas voluntariamente el cuestionario profesional en <code>/formulario</code>, los datos de contacto y las respuestas que introduces se envían y almacenan en los servidores de <strong>Perquin</strong> («Perquin — Web y Contenido» en Cloudflare Pages / D1) con el fin de elaborar tu propuesta y registrar comentarios o aprobaciones por versión en <code>/propuesta/[token]</code>. Ningún dato guardado en tu dispositivo por la herramienta de compradores se transfiere a <code>/formulario</code>. Consulta los detalles completos en{' '}
+                  <a
+                    href="/privacidad"
+                    onClick={(e) => {
+                      if (onGoToPrivacyPage) {
+                        e.preventDefault();
+                        onClose();
+                        onGoToPrivacyPage();
+                      }
+                    }}
+                    className="font-bold text-[#2B7A55] underline hover:text-[#102C46]"
+                  >
+                    /privacidad
+                  </a>.
                 </p>
               </>
             )
@@ -146,6 +195,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
                   <li>An independent licensed home inspector.</li>
                   <li>A real estate attorney in your jurisdiction when applicable.</li>
                 </ul>
+
+                <h4 className="font-bold text-[#102C46] text-base">5. Professional Portal for Realtors (/formulario)</h4>
+                <p>
+                  The professional web &amp; content intake at <code>/formulario</code> is a separate service offered by <strong>Perquin</strong> («Perquin — Web y Contenido»). Proposals shared at <code>/propuesta/[token]</code> require explicit approval of the active version before production begins and follow the disclosure at <code>/privacidad</code>.
+                </p>
               </>
             ) : (
               <>
@@ -179,6 +233,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, type, onClose })
                   <li>Un inspector de viviendas profesional independiente.</li>
                   <li>Un abogado especialista en bienes raíces en tu estado cuando corresponda.</li>
                 </ul>
+
+                <h4 className="font-bold text-[#102C46] text-base">5. Portal Profesional para Realtors (/formulario)</h4>
+                <p>
+                  El servicio profesional de web y contenido accesible desde <code>/formulario</code> es gestionado por <strong>Perquin</strong> («Perquin — Web y Contenido») de manera independiente a la guía gratuita de compradores. Las propuestas en <code>/propuesta/[token]</code> requieren aprobación explícita de la versión vigente antes de iniciar producción y se rigen por la política publicada en <code>/privacidad</code>.
+                </p>
               </>
             )
           )}

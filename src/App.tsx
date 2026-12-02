@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { DiagnosticModule } from './components/DiagnosticModule';
@@ -19,6 +19,29 @@ import { DiagnosticAnswers, CalculatorInputs } from './types';
 import { evaluateDiagnostic } from './data/questions';
 import { calculateRealMortgage, calculateRateComparisons } from './utils/calculator';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import {
+  extractProposalToken,
+  resolveAppRoute,
+  type AppRoute,
+} from './portal/utils/routing';
+
+const IntakeFormPage = lazy(() => import('./portal/pages/IntakeFormPage'));
+const PrivacyPage = lazy(() => import('./portal/pages/PrivacyPage'));
+const AdminPanelPage = lazy(() => import('./portal/pages/AdminPanelPage'));
+const ClientProposalPage = lazy(
+  () => import('./portal/pages/ClientProposalPage')
+);
+
+const PortalLoadingFallback: React.FC = () => (
+  <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
+    <div className="text-center space-y-2">
+      <div className="w-10 h-10 mx-auto rounded-lg bg-[#102C46] border border-[#C7E7A4]/40 flex items-center justify-center font-bold text-[#C7E7A4]">
+        PL
+      </div>
+      <p className="text-sm font-medium text-slate-600">Cargando portal...</p>
+    </div>
+  </div>
+);
 
 const STORAGE_KEY = 'tu_ruta_2027_data';
 
@@ -87,7 +110,11 @@ function loadSavedState(): AppSavedState {
   return {};
 }
 
-const AppContent: React.FC = () => {
+interface AppContentProps {
+  onNavigateToPortal: (path: '/formulario' | '/privacidad') => void;
+}
+
+const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
   const initialSaved = React.useMemo(() => loadSavedState(), []);
@@ -401,6 +428,7 @@ const AppContent: React.FC = () => {
         onOpenResetModal={() => setIsResetModalOpen(true)}
         onResetSession={() => setIsResetModalOpen(true)}
         onGoToFloridaIncentives={handleGoToFloridaIncentives}
+        onGoToRealtorPortal={() => onNavigateToPortal('/formulario')}
         currentRoute={currentRoute}
       />
 
@@ -470,7 +498,7 @@ const AppContent: React.FC = () => {
           />
 
           {/* SECCIÓN PREGUNTAS FRECUENTES (FAQ) */}
-          <FaqSection />
+          <FaqSection onGoToRealtorPortal={() => onNavigateToPortal('/formulario')} />
         </main>
       )}
 
@@ -479,6 +507,8 @@ const AppContent: React.FC = () => {
         onOpenPrivacy={() => setLegalModalType('privacy')}
         onOpenTerms={() => setLegalModalType('terms')}
         onScrollToTop={() => scrollToSection('inicio')}
+        onGoToRealtorPortal={() => onNavigateToPortal('/formulario')}
+        onGoToPrivacyPage={() => onNavigateToPortal('/privacidad')}
       />
 
       {/* Legal Modals */}
@@ -486,6 +516,7 @@ const AppContent: React.FC = () => {
         isOpen={legalModalType !== null}
         type={legalModalType}
         onClose={() => setLegalModalType(null)}
+        onGoToPrivacyPage={() => onNavigateToPortal('/privacidad')}
       />
 
       {/* Reset Simulation Modal (1-Click for Realtors & Users) */}
@@ -514,12 +545,81 @@ const AppContent: React.FC = () => {
   );
 };
 
-export const App: React.FC = () => {
-  return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+const AppRouter: React.FC = () => {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
+
+  const route: AppRoute = resolveAppRoute(pathname);
+  const proposalToken =
+    route === 'propuesta' ? (extractProposalToken(pathname) ?? '') : '';
+
+  useEffect(() => {
+    if (typeof document !== 'undefined' && route !== 'buyer') {
+      document.documentElement.lang = 'es';
+    }
+  }, [route]);
+
+  if (route === 'formulario') {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <IntakeFormPage />
+      </Suspense>
+    );
+  }
+
+  if (route === 'privacidad') {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <PrivacyPage />
+      </Suspense>
+    );
+  }
+
+  if (route === 'panel') {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <AdminPanelPage />
+      </Suspense>
+    );
+  }
+
+  if (route === 'propuesta') {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <ClientProposalPage token={proposalToken} />
+      </Suspense>
+    );
+  }
+
+  const navigateToPortalPath = (targetPath: '/formulario' | '/privacidad') => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', targetPath);
+      setPathname(window.location.pathname);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      setPathname(targetPath);
+    }
+  };
+
+  return <AppContent onNavigateToPortal={navigateToPortalPath} />;
 };
+
+export const App: React.FC = () => (
+  <LanguageProvider>
+    <AppRouter />
+  </LanguageProvider>
+);
 
 export default App;

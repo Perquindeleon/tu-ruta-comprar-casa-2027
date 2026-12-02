@@ -1,0 +1,46 @@
+export type AppRoute =
+  | 'formulario'
+  | 'privacidad'
+  | 'panel'
+  | 'propuesta'
+  | 'buyer';
+
+export function normalizePathname(pathname: string): string {
+  const cleaned = pathname.trim().toLowerCase();
+  if (!cleaned) return '/';
+  const withLeadingSlash = cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+  const withoutTrailing = withLeadingSlash.replace(/\/+$/, '');
+  return withoutTrailing === '' ? '/' : withoutTrailing;
+}
+
+/**
+ * Extracts the proposal token from `/propuesta/<token>` while preserving
+ * exact token casing (Base64URL tokens are case-sensitive in SQLite/D1).
+ */
+export function extractProposalToken(pathname: string): string | null {
+  const trimmed = pathname.trim();
+  if (!trimmed) return null;
+  const withLeadingSlash = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  const withoutTrailing = withLeadingSlash.replace(/\/+$/, '');
+  const match = /^\/propuesta\/([^/]+)$/i.exec(withoutTrailing);
+  if (!match) return null;
+  const rawToken = match[1];
+  try {
+    const decoded = decodeURIComponent(rawToken).trim();
+    return decoded.length > 0 ? decoded : null;
+  } catch {
+    const fallback = rawToken.trim();
+    return fallback.length > 0 ? fallback : null;
+  }
+}
+
+export function resolveAppRoute(pathname: string): AppRoute {
+  const normalized = normalizePathname(pathname);
+  if (normalized === '/formulario') return 'formulario';
+  if (normalized === '/privacidad') return 'privacidad';
+  if (normalized === '/panel') return 'panel';
+  if (normalized === '/propuesta') return 'propuesta';
+  if (extractProposalToken(pathname) !== null) return 'propuesta';
+  if (/^\/propuesta\/[^/]+$/i.test(normalized)) return 'propuesta';
+  return 'buyer';
+}

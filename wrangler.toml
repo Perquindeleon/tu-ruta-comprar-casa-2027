@@ -1,3 +1,9 @@
 name = "casa-2027-landing"
 pages_build_output_dir = "dist"
 compatibility_date = "2024-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "casa-2027-portal-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
