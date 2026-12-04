@@ -123,6 +123,7 @@ export function createInMemoryD1(): { db: D1Database; sqlite: DatabaseSync } {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec('PRAGMA foreign_keys = ON;');
   sqlite.exec(MIGRATION_SQL);
+  sqlite.exec(readFileSync(resolve(process.cwd(),'migrations/0002_admin_login_limits.sql'),'utf8'));
 
   const d1 = {
     prepare(query: string): D1PreparedStatement {

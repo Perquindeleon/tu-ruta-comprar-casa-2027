@@ -3,7 +3,9 @@ import {
   createAdminSessionToken,
   getAuthSecrets,
   verifyAdminPassword,
+  isAllowedAdminOrigin,
 } from '../../lib/auth.ts';
+import {admitAdminLogin} from '../../lib/loginLimits.ts';
 import {
   errorResponse,
   jsonResponse,
@@ -19,6 +21,15 @@ export const onRequestPost: PagesFunction<PortalEnv> = async (context) => {
       503,
       'Autenticación de administrador no configurada en el servidor.'
     );
+  }
+
+  if (!isAllowedAdminOrigin(context.request)) return errorResponse(403, 'Origen no permitido.');
+  try {
+    const admission=await admitAdminLogin(context.env.DB,context.request,secrets.sessionSecret);
+    if(!admission.allowed)return errorResponse(429,'Demasiados intentos. Espera antes de volver a intentarlo.',undefined,
+      {'Retry-After':String(admission.retryAfter)});
+  } catch {
+    return errorResponse(503,'Inicio de sesión temporalmente no disponible.',undefined,{'Retry-After':'60'});
   }
 
   const bodyResult = await readJsonBody(context.request);

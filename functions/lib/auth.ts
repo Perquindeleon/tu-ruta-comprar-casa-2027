@@ -205,6 +205,9 @@ export async function requireAdminAuth(
   request: Request,
   env: PortalEnv
 ): Promise<{ ok: true } | { ok: false; response: Response }> {
+  if (!['GET','HEAD','OPTIONS'].includes(request.method) && !isAllowedAdminOrigin(request)) {
+    return {ok:false,response:errorResponse(403,'Origen no permitido.')};
+  }
   const status = await isAdminAuthenticated(request, env);
   if (!status.configured) {
     return {
@@ -222,4 +225,11 @@ export async function requireAdminAuth(
     };
   }
   return { ok: true };
+}
+
+export function isAllowedAdminOrigin(request:Request):boolean {
+  if(request.headers.get('Sec-Fetch-Site')==='cross-site')return false;
+  const origin=request.headers.get('Origin');
+  if(origin===null)return true; // Non-browser API clients still require a valid session.
+  return origin===new URL(request.url).origin;
 }
