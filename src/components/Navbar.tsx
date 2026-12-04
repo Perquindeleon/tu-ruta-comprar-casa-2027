@@ -9,6 +9,7 @@ interface NavbarProps {
   onResetSession?: () => void;
   onOpenResetModal?: () => void;
   onGoToFloridaIncentives?: () => void;
+  onGoToRealtorPortal?: () => void;
   currentRoute?: 'main' | 'florida';
 }
 
@@ -18,10 +19,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   onResetSession,
   onOpenResetModal,
   onGoToFloridaIncentives,
+  onGoToRealtorPortal,
   currentRoute = 'main'
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, r5 } = useLanguage();
   const isEn = lang === 'en';
 
   const handleResetTrigger = onOpenResetModal || onResetSession;
@@ -42,33 +44,33 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <nav className="sticky top-0 z-50 bg-[#102C46] text-white shadow-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
+        <div className="flex items-center justify-between gap-2 min-h-[4.5rem] py-1.5">
           {/* Brand Logo & Name */}
           <div 
             onClick={() => handleNavClick('inicio')}
-            className="flex items-center space-x-3 cursor-pointer py-2 focus:outline-none focus:ring-2 focus:ring-[#C7E7A4] rounded-lg px-2"
+            className="flex items-center space-x-2.5 shrink-0 cursor-pointer py-1.5 focus:outline-none focus:ring-2 focus:ring-[#C7E7A4] rounded-lg px-1.5"
           >
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#2B7A55] to-[#102C46] border border-[#C7E7A4]/30 flex items-center justify-center font-bold text-lg text-[#C7E7A4] shadow-sm">
+            <div className="w-9 h-9 xl:w-10 xl:h-10 shrink-0 rounded-lg bg-gradient-to-br from-[#2B7A55] to-[#102C46] border border-[#C7E7A4]/30 flex items-center justify-center font-bold text-base xl:text-lg text-[#C7E7A4] shadow-sm">
               PL
             </div>
             <div>
-              <span className="font-extrabold tracking-wide text-base sm:text-lg block text-white leading-tight">
+              <span className="font-extrabold tracking-wide text-sm xl:text-base block text-white leading-tight whitespace-nowrap">
                 {APP_CONFIG.brandName}
               </span>
-              <span className="text-xs text-[#C7E7A4] font-medium block">
+              <span className="text-[11px] xl:text-xs text-[#C7E7A4] font-medium block whitespace-nowrap">
                 {isEn ? 'Your 2027 Roadmap' : 'Tu Ruta 2027'}
               </span>
             </div>
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <div className="hidden lg:flex flex-wrap items-center justify-center gap-x-1 gap-y-1 xl:gap-x-1.5 min-w-0">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className="px-3 py-2 text-sm font-medium text-slate-200 hover:text-white hover:bg-[#1C4368] rounded-md transition-colors"
+                className="px-2 py-1.5 text-xs xl:text-[13px] font-medium text-slate-200 hover:text-white hover:bg-[#1C4368] rounded-md transition-colors leading-tight text-center"
               >
                 {item.label}
               </button>
@@ -78,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onGoToFloridaIncentives}
-                className={`ml-2 inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-[#2B7A55] text-white hover:brightness-110 text-xs font-bold shadow-xs transition-all border cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-[#2B7A55] text-white hover:brightness-110 text-xs font-bold shadow-xs transition-all border cursor-pointer ${
                   currentRoute === 'florida'
                     ? 'border-[#C7E7A4] ring-2 ring-[#C7E7A4]/50 shadow-md'
                     : 'border-emerald-400/40'
@@ -91,91 +93,112 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </span>
               </button>
             )}
+
+            <a
+              href="/formulario"
+              onClick={(e) => {
+                if (onGoToRealtorPortal) {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  onGoToRealtorPortal();
+                }
+              }}
+              title={r5.navRealtorsTitle}
+              className="whitespace-nowrap shrink-0 inline-flex items-center px-2.5 py-1.5 rounded-lg border border-[#C7E7A4]/45 bg-[#0B1E30]/75 hover:bg-[#1C4368] text-[#C7E7A4] hover:text-white text-xs font-bold transition-colors"
+            >
+              {r5.navRealtorsLabel}
+            </a>
           </div>
 
-          {/* Header Actions: Language Switcher & Generate PDF */}
-          <div className="hidden sm:flex items-center space-x-2.5">
-            {/* Language Switcher Pill */}
-            <div
-              role="group"
-              aria-label={isEn ? 'Change language' : 'Cambiar idioma'}
-              className="inline-flex items-center bg-[#0B1E30] border border-[#1C4368] rounded-lg p-1 text-xs font-bold"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#C7E7A4] ml-1.5 mr-1" />
-              <button
-                type="button"
-                onClick={() => setLang('es')}
-                className={`px-2 py-1 rounded-md transition-colors ${
-                  !isEn
-                    ? 'bg-[#2B7A55] text-white shadow-xs'
-                    : 'text-slate-300 hover:text-white'
-                }`}
+          {/* Header Actions & Mobile/Tablet Menu Toggle */}
+          <div className="flex items-center space-x-1.5 xl:space-x-2 shrink-0">
+            {/* Tablet & Desktop Actions: Language Switcher & Generate PDF */}
+            <div className="hidden sm:flex items-center space-x-1.5 xl:space-x-2 shrink-0">
+              {/* Language Switcher Pill */}
+              <div
+                role="group"
+                aria-label={isEn ? 'Change language' : 'Cambiar idioma'}
+                className="inline-flex items-center bg-[#0B1E30] border border-[#1C4368] rounded-lg p-1 text-xs font-bold"
               >
-                ES
-              </button>
+                <Globe className="w-3.5 h-3.5 text-[#C7E7A4] ml-1.5 mr-1" />
+                <button
+                  type="button"
+                  onClick={() => setLang('es')}
+                  className={`px-2 py-1 rounded-md transition-colors ${
+                    !isEn
+                      ? 'bg-[#2B7A55] text-white shadow-xs'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  ES
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang('en')}
+                  className={`px-2 py-1 rounded-md transition-colors ${
+                    isEn
+                      ? 'bg-[#2B7A55] text-white shadow-xs'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+
+              {handleResetTrigger && (
+                <button
+                  type="button"
+                  onClick={handleResetTrigger}
+                  className="whitespace-nowrap shrink-0 inline-flex items-center space-x-1.5 px-2.5 py-1.5 bg-[#0B1E30] hover:bg-[#1C4368] text-[#C7E7A4] hover:text-white border border-[#1C4368] hover:border-[#C7E7A4]/50 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                  title={isEn ? 'Start new simulation (clear/reset data)' : 'Nueva simulación (borrar/reiniciar datos)'}
+                  aria-label={isEn ? 'Start new simulation' : 'Nueva simulación'}
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-[#C7E7A4]" />
+                  <span className="hidden 2xl:inline">{isEn ? 'New Simulation' : 'Nueva Simulación'}</span>
+                </button>
+              )}
+
               <button
-                type="button"
-                onClick={() => setLang('en')}
-                className={`px-2 py-1 rounded-md transition-colors ${
-                  isEn
-                    ? 'bg-[#2B7A55] text-white shadow-xs'
-                    : 'text-slate-300 hover:text-white'
-                }`}
+                onClick={onOpenPdf}
+                className="whitespace-nowrap shrink-0 inline-flex items-center space-x-1.5 bg-[#2B7A55] hover:bg-[#36986A] text-white px-3 xl:px-3.5 py-2 rounded-lg text-xs xl:text-sm font-semibold shadow-sm transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#C7E7A4]"
               >
-                EN
+                <Download className="w-4 h-4 text-[#C7E7A4]" />
+                <span>{isEn ? 'My PDF' : 'Mi PDF'}</span>
               </button>
             </div>
 
-            {handleResetTrigger && (
+            {/* Compact Mobile Actions (< 640px): Reset & Language Toggle */}
+            <div className="flex items-center space-x-1.5 sm:hidden">
+              {handleResetTrigger && (
+                <button
+                  type="button"
+                  onClick={handleResetTrigger}
+                  title={isEn ? 'New simulation' : 'Nueva simulación'}
+                  aria-label={isEn ? 'Start new simulation' : 'Nueva simulación'}
+                  className="p-1.5 bg-[#0B1E30] border border-[#1C4368] text-[#C7E7A4] rounded-lg cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={handleResetTrigger}
-                className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 bg-[#0B1E30] hover:bg-[#1C4368] text-[#C7E7A4] hover:text-white border border-[#1C4368] hover:border-[#C7E7A4]/50 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-2xs"
-                title={isEn ? 'Start new simulation (clear/reset data)' : 'Nueva simulación (borrar/reiniciar datos)'}
-                aria-label={isEn ? 'Start new simulation' : 'Nueva simulación'}
+                onClick={() => setLang(isEn ? 'es' : 'en')}
+                aria-label={isEn ? 'Switch to Spanish' : 'Cambiar a Inglés'}
+                className="inline-flex items-center space-x-1 bg-[#0B1E30] border border-[#C7E7A4]/40 text-[#C7E7A4] px-2.5 py-1.5 rounded-lg text-xs font-bold"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-[#C7E7A4]" />
-                <span className="hidden md:inline">{isEn ? 'New Simulation' : 'Nueva Simulación'}</span>
+                <Globe className="w-3.5 h-3.5" />
+                <span>{isEn ? 'ES' : 'EN'}</span>
               </button>
-            )}
+            </div>
 
-            <button
-              onClick={onOpenPdf}
-              className="inline-flex items-center space-x-2 bg-[#2B7A55] hover:bg-[#36986A] text-white px-4 py-2.5 rounded-lg text-sm font-semibold shadow-sm transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#C7E7A4]"
-            >
-              <Download className="w-4 h-4 text-[#C7E7A4]" />
-              <span>{isEn ? 'My PDF' : 'Mi PDF'}</span>
-            </button>
-          </div>
-
-          {/* Mobile Language Toggle & Menu Button */}
-          <div className="flex items-center space-x-1.5 sm:hidden">
-            {handleResetTrigger && (
-              <button
-                type="button"
-                onClick={handleResetTrigger}
-                title={isEn ? 'New simulation' : 'Nueva simulación'}
-                aria-label={isEn ? 'Start new simulation' : 'Nueva simulación'}
-                className="p-1.5 bg-[#0B1E30] border border-[#1C4368] text-[#C7E7A4] rounded-lg cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-              </button>
-            )}
-
+            {/* Single Mobile & Tablet Menu Toggle (< 1024px) */}
             <button
               type="button"
-              onClick={() => setLang(isEn ? 'es' : 'en')}
-              aria-label={isEn ? 'Switch to Spanish' : 'Cambiar a Inglés'}
-              className="inline-flex items-center space-x-1 bg-[#0B1E30] border border-[#C7E7A4]/40 text-[#C7E7A4] px-2.5 py-1.5 rounded-lg text-xs font-bold"
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>{isEn ? 'ES' : 'EN'}</span>
-            </button>
-
-            <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={isEn ? 'Open navigation menu' : 'Abrir menú de navegación'}
-              className="p-2 rounded-md text-slate-300 hover:text-white hover:bg-[#1C4368] focus:outline-none focus:ring-2 focus:ring-[#C7E7A4]"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-[#1C4368] focus:outline-none focus:ring-2 focus:ring-[#C7E7A4]"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -247,6 +270,21 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </button>
           )}
+
+          <a
+            href="/formulario"
+            onClick={(e) => {
+              if (onGoToRealtorPortal) {
+                e.preventDefault();
+              }
+              setMobileMenuOpen(false);
+              onGoToRealtorPortal?.();
+            }}
+            className="w-full text-left flex items-center justify-between px-3 py-3 rounded-lg bg-[#102C46] hover:bg-[#1C4368] text-[#C7E7A4] font-bold text-sm border border-[#C7E7A4]/40 transition-colors"
+          >
+            <span>{r5.navRealtorsLabel}</span>
+            <span className="text-[10px] uppercase tracking-wider text-slate-300">Perquin</span>
+          </a>
           {handleResetTrigger && (
             <div className="pt-2">
               <button

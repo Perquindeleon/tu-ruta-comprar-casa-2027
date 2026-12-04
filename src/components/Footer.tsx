@@ -7,14 +7,18 @@ interface FooterProps {
   onOpenPrivacy: () => void;
   onOpenTerms: () => void;
   onScrollToTop: () => void;
+  onGoToRealtorPortal?: () => void;
+  onGoToPrivacyPage?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenPrivacy,
   onOpenTerms,
   onScrollToTop,
+  onGoToRealtorPortal,
+  onGoToPrivacyPage,
 }) => {
-  const { lang } = useLanguage();
+  const { lang, r5 } = useLanguage();
   const isEn = lang === 'en';
   const appConfig = getAppConfig(lang);
 
@@ -96,13 +100,39 @@ export const Footer: React.FC<FooterProps> = ({
               {isEn ? 'Transparency & Legal' : 'Transparencia y Legal'}
             </h4>
             <div className="space-y-2 text-sm">
+              <a
+                href="/formulario"
+                onClick={(e) => {
+                  if (onGoToRealtorPortal) {
+                    e.preventDefault();
+                    onGoToRealtorPortal();
+                  }
+                }}
+                className="block text-left font-semibold text-[#C7E7A4] hover:text-white hover:underline transition-colors"
+              >
+                {r5.footerRealtorsLink}
+              </a>
+
               <button
                 type="button"
                 onClick={onOpenPrivacy}
                 className="block text-left text-slate-100 hover:text-[#C7E7A4] hover:underline transition-colors"
               >
-                {isEn ? 'Privacy Policy (Device Only)' : 'Política de Privacidad (Solo en tu Dispositivo)'}
+                {r5.footerPrivacyModalLabel}
               </button>
+
+              <a
+                href="/privacidad"
+                onClick={(e) => {
+                  if (onGoToPrivacyPage) {
+                    e.preventDefault();
+                    onGoToPrivacyPage();
+                  }
+                }}
+                className="block text-left text-xs text-slate-300 hover:text-[#C7E7A4] hover:underline transition-colors"
+              >
+                {r5.footerPortalPrivacyLink}
+              </a>
 
               <button
                 type="button"

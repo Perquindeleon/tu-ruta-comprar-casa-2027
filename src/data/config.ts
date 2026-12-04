@@ -38,6 +38,48 @@ export function getAppConfig(lang: Language = 'es') {
   return lang === 'en' ? APP_CONFIG_EN : APP_CONFIG;
 }
 
+export interface R5Copy {
+  navRealtorsLabel: string;
+  navRealtorsTitle: string;
+  preFaqBadge: string;
+  preFaqHeading: string;
+  preFaqSubtext: string;
+  preFaqCta: string;
+  footerRealtorsLink: string;
+  footerPrivacyModalLabel: string;
+  footerPortalPrivacyLink: string;
+}
+
+export const R5_COPY_ES: R5Copy = {
+  navRealtorsLabel: 'Para Realtors',
+  navRealtorsTitle: 'Perquin — Web y Contenido para Realtors',
+  preFaqBadge: 'Perquin — Web y Contenido',
+  preFaqHeading: '¿Eres realtor y quieres una página o contenido para tus redes?',
+  preFaqSubtext:
+    'Completa nuestro cuestionario profesional de 4 pasos y recibe una propuesta clara con miniweb, plan de reels, calendario y costos separados de tu presupuesto.',
+  preFaqCta: 'Solicitar mi propuesta',
+  footerRealtorsLink: 'Web y contenido para realtors',
+  footerPrivacyModalLabel: 'Política de Privacidad (Guía y Portal)',
+  footerPortalPrivacyLink: 'Política de privacidad del portal (/privacidad)',
+};
+
+export const R5_COPY_EN: R5Copy = {
+  navRealtorsLabel: 'For Realtors',
+  navRealtorsTitle: 'Perquin — Web & Content for Realtors',
+  preFaqBadge: 'Perquin — Web & Content',
+  preFaqHeading: 'Are you a realtor looking for a landing page or social media content?',
+  preFaqSubtext:
+    'Complete our 4-step professional intake form and receive a clear proposal with a mini-site outline, reels plan, schedule, and transparent fees.',
+  preFaqCta: 'Request my proposal',
+  footerRealtorsLink: 'Web & content for realtors',
+  footerPrivacyModalLabel: 'Privacy Policy (Guide & Portal)',
+  footerPortalPrivacyLink: 'Portal privacy policy (/privacidad)',
+};
+
+export function getR5Copy(lang: Language = 'es'): R5Copy {
+  return lang === 'en' ? R5_COPY_EN : R5_COPY_ES;
+}
+
 export const US_STATES = [
   { code: 'AL', name: 'Alabama' },
   { code: 'AK', name: 'Alaska' },

@@ -1,0 +1,13 @@
+# ===================================================================
+# PERQUIN — WEB Y CONTENIDO (VARIABLES LOCALES WRANGLER PAGES DEV)
+# Copia este archivo a .dev.vars para desarrollo/pruebas locales.
+# NUNCA subas .dev.vars al repositorio.
+# ===================================================================
+
+# Credenciales de administración del portal (/panel)
+ADMIN_PASSWORD=cambia_esta_clave_admin_local
+ADMIN_SESSION_SECRET=cambia_este_secreto_hmac_de_32_caracteres_minimo
+
+# Envío de correo (opcional para pruebas locales sin envío real)
+RESEND_API_KEY=re_tu_clave_secreta_aqui
+EMAIL_FROM="Perquin de León <onboarding@resend.dev>"
