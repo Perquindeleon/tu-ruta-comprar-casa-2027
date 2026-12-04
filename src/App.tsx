@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
+import { FreeToolsHub } from './components/FreeToolsHub';
 import { Hero } from './components/Hero';
 import { DiagnosticModule } from './components/DiagnosticModule';
 import { CalculatorModule } from './components/CalculatorModule';
@@ -30,6 +31,9 @@ const PrivacyPage = lazy(() => import('./portal/pages/PrivacyPage'));
 const AdminPanelPage = lazy(() => import('./portal/pages/AdminPanelPage'));
 const ClientProposalPage = lazy(
   () => import('./portal/pages/ClientProposalPage')
+);
+const SurvivalPage = lazy(
+  () => import('./survival50/components/SurvivalPage')
 );
 
 const PortalLoadingFallback: React.FC = () => (
@@ -111,7 +115,7 @@ function loadSavedState(): AppSavedState {
 }
 
 interface AppContentProps {
-  onNavigateToPortal: (path: '/formulario' | '/privacidad') => void;
+  onNavigateToPortal: (path: '/formulario' | '/privacidad' | '/plan-financiero-50') => void;
 }
 
 const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
@@ -437,6 +441,13 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
       ) : (
         /* Main Body */
         <main id="inicio" className="flex-1">
+          {/* Hub Principal: 3 Herramientas / Servicios */}
+          <FreeToolsHub
+            onSelectCasa2027={() => scrollToSection('diagnostico')}
+            onSelectRealtors={() => onNavigateToPortal('/formulario')}
+            onSelectPlan50={() => onNavigateToPortal('/plan-financiero-50')}
+          />
+
           {/* Hero Section */}
           <Hero
             onStartDiagnostic={() => scrollToSection('diagnostico')}
@@ -566,10 +577,22 @@ const AppRouter: React.FC = () => {
     route === 'propuesta' ? (extractProposalToken(pathname) ?? '') : '';
 
   useEffect(() => {
-    if (typeof document !== 'undefined' && route !== 'buyer') {
+    if (typeof document !== 'undefined' && route !== 'buyer' && route !== 'plan50') {
       document.documentElement.lang = 'es';
     }
   }, [route]);
+
+  const navigateToPortalPath = (
+    targetPath: '/' | '/formulario' | '/privacidad' | '/plan-financiero-50'
+  ) => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', targetPath);
+      setPathname(window.location.pathname);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      setPathname(targetPath);
+    }
+  };
 
   if (route === 'formulario') {
     return (
@@ -603,15 +626,13 @@ const AppRouter: React.FC = () => {
     );
   }
 
-  const navigateToPortalPath = (targetPath: '/formulario' | '/privacidad') => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', targetPath);
-      setPathname(window.location.pathname);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      setPathname(targetPath);
-    }
-  };
+  if (route === 'plan50') {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <SurvivalPage onBackToHome={() => navigateToPortalPath('/')} />
+      </Suspense>
+    );
+  }
 
   return <AppContent onNavigateToPortal={navigateToPortalPath} />;
 };

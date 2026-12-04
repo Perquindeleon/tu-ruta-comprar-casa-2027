@@ -3,6 +3,7 @@ export type AppRoute =
   | 'privacidad'
   | 'panel'
   | 'propuesta'
+  | 'plan50'
   | 'buyer';
 
 export function normalizePathname(pathname: string): string {
@@ -40,6 +41,7 @@ export function resolveAppRoute(pathname: string): AppRoute {
   if (normalized === '/privacidad') return 'privacidad';
   if (normalized === '/panel') return 'panel';
   if (normalized === '/propuesta') return 'propuesta';
+  if (normalized === '/plan-financiero-50') return 'plan50';
   if (extractProposalToken(pathname) !== null) return 'propuesta';
   if (/^\/propuesta\/[^/]+$/i.test(normalized)) return 'propuesta';
   return 'buyer';

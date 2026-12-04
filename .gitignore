@@ -26,6 +26,7 @@ build/
 !.dev.vars.example
 
 # Testing & Coverage
+output/
 coverage/
 test-results/
 playwright-report/

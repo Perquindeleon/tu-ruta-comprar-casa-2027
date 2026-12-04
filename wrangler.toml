@@ -7,3 +7,11 @@ binding = "DB"
 database_name = "casa-2027-portal-db"
 database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "migrations"
+
+# Preview only. Keep the local/production binding above unchanged.
+# Pages project is selected explicitly with --project-name on deployment.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "realtors-portal-preview"
+database_id = "c1328bce-ee91-41fb-be70-a39bbca44f08"
+migrations_dir = "migrations"
