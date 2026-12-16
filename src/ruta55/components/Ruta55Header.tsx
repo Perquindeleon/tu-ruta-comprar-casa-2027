@@ -1,0 +1,305 @@
+import React, { useState } from 'react';
+import {
+  ArrowLeft,
+  Bookmark,
+  Compass,
+  Contrast,
+  Globe,
+  HelpCircle,
+  Home,
+  Menu,
+  Search,
+  Sliders,
+  X,
+} from 'lucide-react';
+import { RUTA55_CONFIG } from '../data/config';
+import { Ruta55Translations } from '../i18n/translations';
+import { DirectoryMode, Ruta55View, TextScale } from '../types';
+import { Ruta55Logo } from './Ruta55Logo';
+
+interface Ruta55HeaderProps {
+  t: Ruta55Translations;
+  activeView: Ruta55View;
+  favoritesCount: number;
+  mode: DirectoryMode;
+  textScale: TextScale;
+  highContrast?: boolean;
+  canIncreaseText: boolean;
+  canDecreaseText: boolean;
+  onToggleHighContrast?: () => void;
+  onIncreaseText: () => void;
+  onDecreaseText: () => void;
+  onToggleLanguage: () => void;
+  onNavigate: (path: string) => void;
+  onBackToMainHub: () => void;
+}
+
+export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
+  t,
+  activeView,
+  favoritesCount,
+  mode,
+  highContrast = false,
+  canIncreaseText,
+  canDecreaseText,
+  onToggleHighContrast,
+  onIncreaseText,
+  onDecreaseText,
+  onToggleLanguage,
+  onNavigate,
+  onBackToMainHub,
+}) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [a11yOpen, setA11yOpen] = useState(false);
+
+  const navItems: Array<{
+    view: Ruta55View;
+    label: string;
+    path: string;
+    icon: React.ComponentType<{ className?: string }>;
+    badge?: number;
+  }> = [
+    { view: 'landing', label: t.nav.home, path: RUTA55_CONFIG.routes.home, icon: Home },
+    { view: 'search', label: t.nav.search, path: RUTA55_CONFIG.routes.search, icon: Search },
+    {
+      view: 'explore',
+      label: t.nav.home === 'Home' ? 'Explore' : 'Explorar',
+      path: RUTA55_CONFIG.routes.explore,
+      icon: Compass,
+    },
+    {
+      view: 'favorites',
+      label: t.nav.favorites,
+      path: RUTA55_CONFIG.routes.favorites,
+      icon: Bookmark,
+      badge: favoritesCount,
+    },
+    {
+      view: 'how-it-works',
+      label: t.nav.howItWorks,
+      path: RUTA55_CONFIG.routes.howItWorks,
+      icon: HelpCircle,
+    },
+  ];
+
+  const handleNavClick = (path: string) => {
+    setMobileMenuOpen(false);
+    setA11yOpen(false);
+    onNavigate(path);
+  };
+
+  return (
+    <header className="ruta55-no-print bg-[#FAFBF8] border-b border-[#0C2339]/15 sticky top-0 z-40">
+      <a
+        href="#ruta55-main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0C2339] focus:text-white focus:rounded-lg focus:font-bold"
+      >
+        {t.nav.skipToContent}
+      </a>
+
+      {mode === 'preview' && (
+        <div
+          role="status"
+          className="bg-[#F4AB24] text-[#0C2339] text-center text-xs sm:text-sm font-extrabold py-1 px-4 tracking-wide"
+        >
+          {t.nav.previewBadge}
+        </div>
+      )}
+
+      {/* Single compact, editorial navigation bar */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={onBackToMainHub}
+            aria-label={t.brand.backToHub}
+            title={t.brand.backToHub}
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 px-2 rounded-xl text-[#0C2339] hover:bg-white border border-transparent hover:border-[#0C2339]/15 text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>{t.nav.home === 'Home' ? 'Back' : 'Volver'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleNavClick(RUTA55_CONFIG.routes.home)}
+            className="flex items-center gap-2.5 text-left cursor-pointer group min-w-0"
+            aria-label={t.brand.officialLogoPlaceholder}
+          >
+            <Ruta55Logo
+              className="h-8 sm:h-10 w-auto max-w-[175px] sm:max-w-[215px] shrink-0"
+              alt={t.brand.name}
+            />
+            <span className="sr-only">{t.brand.name}</span>
+            <span className="hidden xl:block text-xs font-semibold text-[#486375] border-l border-[#0C2339]/15 pl-2.5">
+              {t.brand.subtitle}
+            </span>
+          </button>
+        </div>
+
+        {/* Desktop Nav */}
+        <nav aria-label="Tu Ruta 55+" className="hidden lg:flex items-center gap-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeView === item.view;
+            return (
+              <button
+                key={item.view}
+                type="button"
+                onClick={() => handleNavClick(item.path)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-base font-bold transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[#0C2339] bg-white shadow-xs border-b-2 border-[#F4AB24]'
+                    : 'text-[#486375] hover:text-[#0C2339] hover:bg-white/70'
+                }`}
+              >
+                <Icon
+                  className={`w-4 h-4 ${isActive ? 'text-[#006A64]' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>{item.label}</span>
+                {typeof item.badge === 'number' && item.badge > 0 && (
+                  <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-[#F4AB24] text-[#0C2339]">
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Compact Accessibility & Language Controls */}
+        <div className="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
+          <button
+            type="button"
+            onClick={() => setA11yOpen((v) => !v)}
+            aria-expanded={a11yOpen}
+            aria-label={t.nav.textSizeLabel}
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#0C2339]/25 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            <Sliders className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
+            <span>{t.nav.home === 'Home' ? 'Text' : 'Letra'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleLanguage}
+            className="min-h-[44px] inline-flex items-center gap-1.5 bg-[#0C2339] hover:bg-[#006A64] text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+          >
+            <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
+            <span>{t.nav.languageToggle}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Menu"
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
+          {/* Compact Accessibility Popover */}
+          {a11yOpen && (
+            <div
+              role="dialog"
+              aria-label={t.nav.textSizeLabel}
+              className="absolute right-0 top-12 z-50 w-64 bg-white rounded-2xl shadow-xl border-2 border-[#0C2339]/15 p-4 space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-extrabold text-[#0C2339]">
+                  {t.nav.textSizeLabel}
+                </span>
+                <div className="inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={onDecreaseText}
+                    disabled={!canDecreaseText}
+                    aria-label={t.nav.textSizeDecrease}
+                    className="min-h-[38px] min-w-[38px] rounded-lg border border-[#0C2339]/20 font-bold text-sm disabled:opacity-40 cursor-pointer"
+                  >
+                    A-
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onIncreaseText}
+                    disabled={!canIncreaseText}
+                    aria-label={t.nav.textSizeIncrease}
+                    className="min-h-[38px] min-w-[38px] rounded-lg border border-[#0C2339]/20 font-bold text-base disabled:opacity-40 cursor-pointer"
+                  >
+                    A+
+                  </button>
+                </div>
+              </div>
+
+              {onToggleHighContrast && (
+                <button
+                  type="button"
+                  onClick={onToggleHighContrast}
+                  aria-pressed={highContrast}
+                  className={`w-full min-h-[42px] inline-flex items-center justify-between px-3 py-2 rounded-xl border text-sm font-bold cursor-pointer ${
+                    highContrast
+                      ? 'bg-[#0C2339] text-[#F4AB24] border-[#0C2339]'
+                      : 'bg-[#FAFBF8] text-[#0C2339] border-[#0C2339]/20'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Contrast className="w-4 h-4" aria-hidden="true" />
+                    <span>Alto contraste</span>
+                  </span>
+                  <span>{highContrast ? 'ON' : 'OFF'}</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Mobile Nav Drawer */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Tu Ruta 55+ Mobile"
+          className="lg:hidden border-t border-[#0C2339]/10 bg-white px-4 py-3 space-y-1.5"
+        >
+          <button
+            type="button"
+            onClick={onBackToMainHub}
+            className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold text-[#486375] hover:bg-[#FAFBF8] cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>{t.brand.backToHub}</span>
+          </button>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeView === item.view;
+            return (
+              <button
+                key={item.view}
+                type="button"
+                onClick={() => handleNavClick(item.path)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-base font-bold cursor-pointer ${
+                  isActive
+                    ? 'bg-[#E8F4F1] text-[#006A64]'
+                    : 'text-[#0C2339] hover:bg-[#FAFBF8]'
+                }`}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <Icon className="w-5 h-5" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </span>
+                {typeof item.badge === 'number' && item.badge > 0 && (
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#F4AB24] text-[#0C2339]">
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      )}
+    </header>
+  );
+};

@@ -35,6 +35,9 @@ const ClientProposalPage = lazy(
 const SurvivalPage = lazy(
   () => import('./survival50/components/SurvivalPage')
 );
+const Ruta55App = lazy(
+  () => import('./ruta55/components/Ruta55App')
+);
 
 const PortalLoadingFallback: React.FC = () => (
   <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
@@ -115,7 +118,9 @@ function loadSavedState(): AppSavedState {
 }
 
 interface AppContentProps {
-  onNavigateToPortal: (path: '/formulario' | '/privacidad' | '/plan-financiero-50') => void;
+  onNavigateToPortal: (
+    path: '/formulario' | '/privacidad' | '/plan-financiero-50' | '/tu-ruta-55'
+  ) => void;
 }
 
 const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
@@ -441,11 +446,12 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
       ) : (
         /* Main Body */
         <main id="inicio" className="flex-1">
-          {/* Hub Principal: 3 Herramientas / Servicios */}
+          {/* Hub Principal: 4 Herramientas / Servicios */}
           <FreeToolsHub
             onSelectCasa2027={() => scrollToSection('diagnostico')}
             onSelectRealtors={() => onNavigateToPortal('/formulario')}
             onSelectPlan50={() => onNavigateToPortal('/plan-financiero-50')}
+            onSelectRuta55={() => onNavigateToPortal('/tu-ruta-55')}
           />
 
           {/* Hero Section */}
@@ -577,13 +583,18 @@ const AppRouter: React.FC = () => {
     route === 'propuesta' ? (extractProposalToken(pathname) ?? '') : '';
 
   useEffect(() => {
-    if (typeof document !== 'undefined' && route !== 'buyer' && route !== 'plan50') {
+    if (
+      typeof document !== 'undefined' &&
+      route !== 'buyer' &&
+      route !== 'plan50' &&
+      route !== 'ruta55'
+    ) {
       document.documentElement.lang = 'es';
     }
   }, [route]);
 
   const navigateToPortalPath = (
-    targetPath: '/' | '/formulario' | '/privacidad' | '/plan-financiero-50'
+    targetPath: '/' | '/formulario' | '/privacidad' | '/plan-financiero-50' | '/tu-ruta-55'
   ) => {
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', targetPath);
@@ -630,6 +641,14 @@ const AppRouter: React.FC = () => {
     return (
       <Suspense fallback={<PortalLoadingFallback />}>
         <SurvivalPage onBackToHome={() => navigateToPortalPath('/')} />
+      </Suspense>
+    );
+  }
+
+  if (route === 'ruta55') {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <Ruta55App onBackToMainHub={() => navigateToPortalPath('/')} />
       </Suspense>
     );
   }

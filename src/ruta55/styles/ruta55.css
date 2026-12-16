@@ -1,0 +1,86 @@
+/* Tu Ruta 55+ — Accessible Senior-Friendly Styles (WCAG 2.2 AA target) */
+.ruta55-root {
+  background-color: #FAFBF8;
+  color: #0C2339;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.ruta55-scale-normal {
+  font-size: 1.125rem;
+}
+
+.ruta55-scale-large {
+  font-size: 1.25rem;
+}
+
+.ruta55-scale-xlarge {
+  font-size: 1.375rem;
+}
+
+.ruta55-root :focus-visible {
+  outline: 3px solid #F4AB24;
+  outline-offset: 2px;
+}
+
+/* High contrast mode: dark surfaces keep light text, light surfaces get pure black text */
+.ruta55-high-contrast {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+.ruta55-high-contrast article,
+.ruta55-high-contrast section .bg-white {
+  border-color: #0C2339 !important;
+}
+
+.ruta55-high-contrast .text-\[\#486375\] {
+  color: #0C2339 !important;
+}
+
+.ruta55-high-contrast footer {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+.ruta55-high-contrast footer p {
+  color: #FFFFFF !important;
+}
+
+@keyframes ruta55-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ruta55-animate-in {
+  animation: ruta55-fade-slide 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruta55-root *,
+  .ruta55-root *::before,
+  .ruta55-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .ruta55-no-print {
+    display: none !important;
+  }
+
+  .ruta55-root {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 14px !important;
+  }
+}
