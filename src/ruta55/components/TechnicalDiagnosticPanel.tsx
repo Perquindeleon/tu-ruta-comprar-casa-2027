@@ -1,6 +1,7 @@
 import React from 'react';
 import { Activity, RefreshCw } from 'lucide-react';
 import type { Ruta55Language, SyncDiagnostics } from '../types';
+import { PrivateStatsDashboard } from './PrivateStatsDashboard';
 
 interface TechnicalDiagnosticPanelProps {
   diagnostics?: SyncDiagnostics;
@@ -174,6 +175,9 @@ export const TechnicalDiagnosticPanel: React.FC<
             </ul>
           </div>
         )}
+        <div className="bg-white rounded-2xl p-4 sm:p-5 text-[#0C2339]">
+          <PrivateStatsDashboard lang={lang} />
+        </div>
       </div>
     </section>
   );

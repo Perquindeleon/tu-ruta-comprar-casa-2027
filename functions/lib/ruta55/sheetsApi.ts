@@ -115,6 +115,29 @@ function sheetValuesToObjects(
   return rows;
 }
 
+async function fetchWithRetry(
+  url: string,
+  init: RequestInit,
+  maxAttempts = 3
+): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(url, init);
+      if (res.ok || (res.status !== 429 && res.status < 500)) {
+        return res;
+      }
+      lastError = new Error(`Google Sheets API v4 HTTP ${res.status}`);
+    } catch (err) {
+      lastError = err;
+    }
+    if (attempt < maxAttempts) {
+      await new Promise((r) => setTimeout(r, 250 * attempt));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error('Google Sheets request failed');
+}
+
 export async function fetchFromGoogleSheetsApiV4(opts: {
   serviceAccountEmail: string;
   privateKeyPem: string;
@@ -130,11 +153,12 @@ export async function fetchFromGoogleSheetsApiV4(opts: {
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values:batchGet`
   );
   for (const tab of ALLOWED_TABS) {
-    const range = tab === 'Program_Guides' ? `${tab}!A1:N1000` : `${tab}!A1:Z1000`;
+    // Unbounded column ranges prevent truncation past row 1,000 while keeping Program_Guides Q:R data contract excluded
+    const range = tab === 'Program_Guides' ? `${tab}!A:N` : `${tab}!A:Z`;
     url.searchParams.append('ranges', range);
   }
 
-  const res = await fetch(url.toString(), {
+  const res = await fetchWithRetry(url.toString(), {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${accessToken}`,

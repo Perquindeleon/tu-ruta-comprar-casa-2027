@@ -584,6 +584,21 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0C2339] leading-tight">
             {friendlyTitle}
           </h1>
+          {(isEn ? program.publicObservationEn || program.publicObservationEs : program.publicObservationEs) && (
+            <div
+              role="note"
+              className="mt-3 rounded-xl bg-[#FFF8E6] border border-[#F4AB24]/60 px-4 py-3 text-sm text-[#0C2339]"
+            >
+              <span className="font-extrabold">
+                {isEn ? 'Important editorial note: ' : 'Observación importante: '}
+              </span>
+              <span>
+                {isEn
+                  ? program.publicObservationEn || program.publicObservationEs
+                  : program.publicObservationEs}
+              </span>
+            </div>
+          )}
           {showSecondaryOfficialName && (
             <p className="mt-1 text-sm font-semibold text-[#486375]">
               {program.nameOfficial} ({program.programId})

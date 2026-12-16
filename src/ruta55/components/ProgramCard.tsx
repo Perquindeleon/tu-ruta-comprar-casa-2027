@@ -256,6 +256,19 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
           </div>
         )}
 
+        {(isEn ? program.publicObservationEn || program.publicObservationEs : program.publicObservationEs) && (
+          <div className="rounded-xl bg-[#FFF8E6] border border-[#F4AB24]/60 px-3.5 py-2 text-xs sm:text-sm text-[#0C2339]">
+            <span className="font-extrabold">
+              {isEn ? 'Important note: ' : 'Observación importante: '}
+            </span>
+            <span>
+              {isEn
+                ? program.publicObservationEn || program.publicObservationEs
+                : program.publicObservationEs}
+            </span>
+          </div>
+        )}
+
         {guidance && (() => {
           const badgeInfo =
             effectiveAvailability === 'pending_verification' ||

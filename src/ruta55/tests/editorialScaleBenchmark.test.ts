@@ -164,4 +164,155 @@ describe('Tu Ruta 55+ — Scale (50/100/500/1000), New Programs, Intake, Stats &
     expect(xml).not.toContain('/tu-ruta-55/admin');
     expect(xml).not.toContain('/tu-ruta-55/programa/');
   });
+
+  it('proves only 2 of 9 candidate programs pass production filter without public_observation_es column', () => {
+    const nineIdsWithoutObservationCols = [
+      { program_id: 'SHIP', review_status: 'APROBADO', name_official: 'SHIP', summary_es: 'Orientación', start_url: 'https://www.shiphelp.org' },
+      { program_id: 'RET', review_status: 'APROBADO', name_official: 'RET', summary_es: 'Jubilación', start_url: 'https://www.ssa.gov' },
+      { program_id: 'SNAP', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'SNAP', summary_es: 'Alimentos', start_url: 'https://myaccess.myflfamilies.com' },
+      { program_id: 'OAA_MEALS', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'OAA_MEALS', summary_es: 'Comidas', start_url: 'https://osceolagenerations.org' },
+      { program_id: 'SSDI', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'SSDI', summary_es: 'Incapacidad', start_url: 'https://www.ssa.gov/disability' },
+      { program_id: 'LIFE', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'LIFE', summary_es: 'Lifeline', start_url: 'https://www.lifelinesupport.org' },
+      { program_id: 'PASS', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'PASS', summary_es: 'Senior Pass', start_url: 'https://www.nps.gov' },
+      { program_id: 'SURV', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'SURV', summary_es: 'Sobrevivientes', start_url: 'https://www.ssa.gov/survivor' },
+      { program_id: 'MEDICARE', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'MEDICARE', summary_es: 'Medicare', start_url: 'https://www.medicare.gov' },
+    ];
+    const withoutCols = normalizeRuta55PayloadWithDiagnostics(
+      { Programs: nineIdsWithoutObservationCols },
+      'production'
+    );
+    expect(withoutCols.programs.map((p) => p.programId)).toEqual(['SHIP', 'RET']);
+
+    const withCols = normalizeRuta55PayloadWithDiagnostics(
+      {
+        Programs: nineIdsWithoutObservationCols.map((r) => ({
+          ...r,
+          public_observation_es: 'Sujeto a verificación oficial',
+          public_observation_en: 'Subject to official verification',
+        })),
+      },
+      'production'
+    );
+    expect(withCols.programs).toHaveLength(9);
+    expect(withCols.programs.find((p) => p.programId === 'SNAP')?.publicObservationEn).toBe(
+      'Subject to official verification'
+    );
+  });
+
+  it('handles >1,000 rows per table (1,200 rows) without truncating relations', () => {
+    const count = 1200;
+    const Programs = Array.from({ length: count }, (_, i) => ({
+      program_id: `ROW_${i + 1}`,
+      category_es: 'Energía y agua',
+      name_official: `Program ${i + 1}`,
+      summary_es: `Resumen ${i + 1}`,
+      source_ids: `SRC_${i + 1}`,
+      review_status: 'APROBADO',
+    }));
+    const Locations = Array.from({ length: count }, (_, i) => ({
+      program_id: `ROW_${i + 1}`,
+      jurisdiction: 'FL',
+      scope: 'Estatal',
+      applications: 'Abiertas',
+    }));
+    const Sources = Array.from({ length: count }, (_, i) => ({
+      source_id: `SRC_${i + 1}`,
+      source_url: `https://example.gov/${i + 1}`,
+      title: `Source ${i + 1}`,
+    }));
+    const Program_Guides = Array.from({ length: count }, (_, i) => ({
+      program_id: `ROW_${i + 1}`,
+      jurisdiction: 'FL',
+      section_key: '01_BENEFIT',
+      title_es: 'Beneficio',
+      body_es: 'Detalle',
+    }));
+
+    const out = normalizeRuta55PayloadWithDiagnostics(
+      { Programs, Locations, Sources, Program_Guides },
+      'production'
+    );
+    expect(out.programs).toHaveLength(1200);
+    expect(out.programs[1199]?.locations).toHaveLength(1);
+    expect(out.programs[1199]?.sources).toHaveLength(1);
+    expect(out.programs[1199]?.guideSections).toHaveLength(1);
+  });
+
+  it('requires real RUTA55_DB and AES-GCM encryption when forms are enabled, and records real D1 stats', async () => {
+    // Missing DB must return 503, NEVER stored:true
+    const noDbRes = await handleRuta55IntakeRequest(
+      new Request('https://example.com/api/ruta55/intake', {
+        method: 'POST',
+        body: JSON.stringify({ kind: 'missing_help', message: 'Ayuda dental en Tampa' }),
+      }),
+      { RUTA55_FORMS_ENABLED: 'true' }
+    );
+    expect(noDbRes.status).toBe(503);
+
+    const writtenRows: Array<{ sql: string; args: unknown[] }> = [];
+    const statsRows: Array<{ stat_date: string; metric_type: string; metric_key: string; count: number }> = [];
+    const mockDb = {
+      prepare: (sql: string) => ({
+        bind: (...args: unknown[]) => ({
+          run: async () => {
+            writtenRows.push({ sql, args });
+            if (sql.includes('ruta55_stats_daily')) {
+              statsRows.push({
+                stat_date: String(args[0]),
+                metric_type: String(args[1]),
+                metric_key: String(args[2]),
+                count: 1,
+              });
+            }
+            return { success: true, meta: { changes: 1 } };
+          },
+          first: async <T,>() => null as T | null,
+          all: async <T,>() => ({ results: statsRows as unknown as T[] }),
+        }),
+      }),
+    };
+
+    const alertRes = await handleRuta55IntakeRequest(
+      new Request('https://example.com/api/ruta55/intake', {
+        method: 'POST',
+        body: JSON.stringify({
+          kind: 'alert_subscription',
+          email: 'usuario@ejemplo.com',
+          jurisdiction: 'FL',
+          consentGranted: true,
+        }),
+      }),
+      {
+        RUTA55_FORMS_ENABLED: 'true',
+        RUTA55_EMAIL_ENCRYPTION_KEY: 'test-encryption-secret-32-bytes-key!',
+        RUTA55_DB: mockDb,
+      }
+    );
+    expect(alertRes.status).toBe(201);
+    const alertInsert = writtenRows.find((r) => r.sql.includes('ruta55_alert_subscribers'));
+    expect(alertInsert).toBeDefined();
+    // Email stored in email_encrypted must be AES-GCM v1:..., never plaintext
+    expect(String(alertInsert?.args[2])).toMatch(/^v1:/);
+    expect(String(alertInsert?.args[2])).not.toContain('usuario@ejemplo.com');
+
+    const postStat = await handleRuta55StatsRequest(
+      new Request('http://127.0.0.1/api/ruta55/stats', {
+        method: 'POST',
+        body: JSON.stringify({ metricType: 'pdf_download', metricKey: 'SNAP', statDate: '2026-12-15' }),
+      }),
+      { RUTA55_STATS_ENABLED: 'true', RUTA55_DB: mockDb }
+    );
+    expect(postStat.status).toBe(201);
+
+    const getStats = await handleRuta55StatsRequest(
+      new Request('http://127.0.0.1/api/ruta55/stats?period=week&from=2026-12-10&to=2026-12-15'),
+      { RUTA55_STATS_ENABLED: 'true', RUTA55_DB: mockDb }
+    );
+    const statsJson = (await getStats.json()) as {
+      collectionActive: boolean;
+      metrics: { pdfDownloads: number };
+    };
+    expect(statsJson.collectionActive).toBe(true);
+    expect(statsJson.metrics.pdfDownloads).toBe(1);
+  });
 });

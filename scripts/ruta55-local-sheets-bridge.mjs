@@ -50,7 +50,7 @@ function rowsToObjects(values, tabName) {
 
 async function readTab(tabName) {
   const range =
-    tabName === 'Program_Guides' ? `${tabName}!A1:N1000` : `${tabName}!A1:Z1000`;
+    tabName === 'Program_Guides' ? `${tabName}!A:N` : `${tabName}!A:Z`;
   const { stdout } = await execFileAsync(
     'gsheets',
     ['readonly', 'read', SPREADSHEET_ID, range, '--json'],

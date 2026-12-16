@@ -10,4 +10,4 @@ Disallow: /*?preview=
 Disallow: /*?mode=preview
 Disallow: /*?qa=
 
-Sitemap: /sitemap.xml
+Sitemap: https://tu-ruta-comprar-casa-2027.pages.dev/sitemap.xml
