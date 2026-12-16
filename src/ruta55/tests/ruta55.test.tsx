@@ -374,7 +374,7 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
 
   it('builds clean shareable URLs without personal parameters', () => {
     const url = buildCleanProgramShareUrl('TEST-SNAP-FL');
-    expect(url).toBe('/tu-ruta-55/programa/TEST-SNAP-FL');
+    expect(url.endsWith('/tu-ruta-55/programa/TEST-SNAP-FL')).toBe(true);
     expect(url).not.toContain('immigration');
     expect(url).not.toContain('income');
   });

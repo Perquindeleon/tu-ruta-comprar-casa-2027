@@ -493,12 +493,23 @@ export function normalizeRuta55PayloadWithDiagnostics(
     const summaryEn = asStr(row.summary_en);
     const primaryFunding = funding[0];
     const primaryLocation = locations[0];
+    const singleTerritorialLocation =
+      locations.length === 1 &&
+      primaryLocation &&
+      !['US-50+DC', 'US_50_DC', 'ALL_STATES', 'FED', 'ALL_INCLUDING_PR', 'US_AND_PR'].includes(
+        primaryLocation.jurisdiction.toUpperCase()
+      )
+        ? primaryLocation
+        : undefined;
+
     const contact =
+      (singleTerritorialLocation?.contact || '') ||
       asStr(row.contact) ||
       organization?.phoneOrRoute ||
       primaryLocation?.contact ||
       '';
     const resolvedStartUrl =
+      (singleTerritorialLocation?.routeUrl || '') ||
       validateSafeUrl(row.start_url) ||
       organization?.startUrl ||
       primaryLocation?.routeUrl ||
@@ -557,8 +568,10 @@ export function normalizeRuta55PayloadWithDiagnostics(
       renewalEn: asStr(row.renewal_en) || undefined,
       faqEs: asStr(row.faq_es) || undefined,
       faqEn: asStr(row.faq_en) || undefined,
-      firstStepEs: asStr(row.first_step_es),
-      firstStepEn: asStr(row.first_step_en),
+      firstStepEs:
+        (singleTerritorialLocation?.guidanceEs || '') || asStr(row.first_step_es),
+      firstStepEn:
+        (singleTerritorialLocation?.guidanceEn || '') || asStr(row.first_step_en),
       startUrl: resolvedStartUrl,
       contact,
       reviewStatus,

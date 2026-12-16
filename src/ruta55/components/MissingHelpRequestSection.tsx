@@ -16,12 +16,50 @@ export const MissingHelpRequestSection: React.FC<MissingHelpRequestSectionProps>
   const [jurisdiction, setJurisdiction] = useState(defaultJurisdiction);
   const [category, setCategory] = useState('');
   const [topic, setTopic] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!topic.trim()) return;
-    setSubmitted(true);
+    const clean = topic.trim();
+    if (clean.length < 4) {
+      setErrorMsg(
+        isEn
+          ? 'Please write at least 4 characters describing the help you are looking for.'
+          : 'Por favor escribe al menos 4 caracteres describiendo la ayuda que buscas.'
+      );
+      return;
+    }
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch('/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'missing_help',
+          jurisdiction,
+          categories: category ? [category] : [],
+          topic: clean,
+          language: lang,
+          honeypot,
+        }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || json.ok === false) {
+        setErrorMsg(json.error || (isEn ? 'Could not submit request.' : 'No se pudo enviar la solicitud.'));
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setErrorMsg(
+        isEn ? 'Connection error. Please try again.' : 'Error de conexión. Inténtalo de nuevo.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -81,6 +119,15 @@ export const MissingHelpRequestSection: React.FC<MissingHelpRequestSectionProps>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+            />
             <div>
               <label
                 htmlFor="missing-help-jurisdiction"
@@ -147,12 +194,18 @@ export const MissingHelpRequestSection: React.FC<MissingHelpRequestSectionProps>
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0C2339] hover:bg-[#006A64] text-white text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                  disabled={submitting}
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0C2339] hover:bg-[#006A64] text-white text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
-                  <span>{isEn ? 'Send' : 'Enviar'}</span>
+                  <span>{submitting ? (isEn ? 'Sending...' : 'Enviando...') : (isEn ? 'Send' : 'Enviar')}</span>
                 </button>
               </div>
+              {errorMsg && (
+                <p role="alert" className="text-xs font-bold text-rose-700 mt-1">
+                  {errorMsg}
+                </p>
+              )}
             </div>
           </form>
         )}

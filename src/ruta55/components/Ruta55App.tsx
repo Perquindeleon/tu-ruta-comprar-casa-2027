@@ -44,6 +44,7 @@ import {
   CONVERSATIONAL_NEEDS,
   type ConversationalNeedOption,
 } from './ConversationalNeedsFinder';
+import { FooterIntakeForm } from './FooterIntakeForm';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MissingHelpRequestSection } from './MissingHelpRequestSection';
 import { ProgramCard } from './ProgramCard';
@@ -52,12 +53,14 @@ import { QuickDetailDrawer } from './QuickDetailDrawer';
 import { QuickSearchPanel } from './QuickSearchPanel';
 import { Ruta55Header } from './Ruta55Header';
 import { Ruta55Hero } from './Ruta55Hero';
-import { TechnicalDiagnosticPanel } from './TechnicalDiagnosticPanel';
 import { FavoritesPage } from '../pages/FavoritesPage';
 import { HowItWorksPage } from '../pages/HowItWorksPage';
 import { ProgramDetailPage } from '../pages/ProgramDetailPage';
 
 const InteractiveUsMap = lazy(() => import('./InteractiveUsMap'));
+const TechnicalDiagnosticPanel = lazy(() =>
+  import('./TechnicalDiagnosticPanel').then((m) => ({ default: m.TechnicalDiagnosticPanel }))
+);
 
 interface Ruta55AppProps {
   onBackToMainHub: () => void;
@@ -1490,12 +1493,14 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
         {routeMatch.view === 'admin' && (
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             {mode === 'preview' ? (
-              <TechnicalDiagnosticPanel
-                diagnostics={diagnostics}
-                lang={lang}
-                isLoading={isLoading}
-                onForceRefresh={() => reload(true)}
-              />
+              <Suspense fallback={<div className="h-40 rounded-2xl bg-[#0C2339]/10 animate-pulse" />}>
+                <TechnicalDiagnosticPanel
+                  diagnostics={diagnostics}
+                  lang={lang}
+                  isLoading={isLoading}
+                  onForceRefresh={() => reload(true)}
+                />
+              </Suspense>
             ) : (
               <div className="bg-white rounded-2xl border border-[#0C2339]/15 p-8 text-center">
                 <p className="text-base font-bold text-[#0C2339]">
@@ -1727,6 +1732,13 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
                         ? 'Using Your Path 55+ is 100% free. Never share your Social Security number, bank routing numbers, or payment cards with anyone claiming to charge to apply for government programs.'
                         : 'Consultar Tu Ruta 55+ es 100% gratis. Nunca compartas tu número de Seguro Social, cuentas bancarias ni tarjetas para solicitar ayudas públicas.'}
             </p>
+            {(footerInfoTopic === 'report' || footerInfoTopic === 'contact') && (
+              <FooterIntakeForm
+                kind={footerInfoTopic === 'report' ? 'report_incorrect' : 'general_contact'}
+                lang={lang}
+                programId={selectedProgram?.programId}
+              />
+            )}
             <div className="pt-2 text-right">
               <button
                 type="button"

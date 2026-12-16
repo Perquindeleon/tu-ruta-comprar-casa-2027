@@ -1,3 +1,4 @@
+import { RUTA55_CONFIG } from '../data/config';
 import { Ruta55Language } from '../types';
 import { buildProgramDetailPath } from './routing';
 
@@ -7,8 +8,14 @@ import { buildProgramDetailPath } from './routing';
  */
 export function buildCleanProgramShareUrl(programId: string): string {
   const path = buildProgramDetailPath(programId);
-  if (typeof window === 'undefined') return path;
-  return `${window.location.origin}${path}`;
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname.toLowerCase();
+    if (host.includes('preview') || host === 'localhost' || host === '127.0.0.1') {
+      return `${RUTA55_CONFIG.publicOrigin}${path}`;
+    }
+    return `${window.location.origin}${path}`;
+  }
+  return `${RUTA55_CONFIG.publicOrigin}${path}`;
 }
 
 export function buildWhatsAppShareUrl(

@@ -1,23 +1,23 @@
 {
-  "syncedAt": "2026-12-15T22:15:00.000Z",
+  "syncedAt": "2026-12-16T10:10:00.000Z",
   "Programs": [
     {
       "program_id": "SNAP",
       "category_es": "Alimentación",
       "name_official": "Supplemental Nutrition Assistance Program",
-      "summary_es": "Ayuda mensual en tarjeta EBT para comprar alimentos elegibles. En Florida se solicita por MyACCESS; en Puerto Rico el PAN de ADSEF tiene reglas propias.",
-      "summary_en": "Monthly EBT benefits to buy eligible food. Apply through MyACCESS in Florida; Puerto Rico’s PAN has separate rules through ADSEF.",
+      "summary_es": "En Florida, SNAP ayuda a los hogares que cumplen los requisitos a comprar alimentos con una tarjeta EBT. El Departamento de Niños y Familias de Florida (DCF) revisa tus ingresos y ciertos gastos. Puedes solicitar en MyACCESS.",
+      "summary_en": "In Florida, SNAP helps eligible households buy food with an EBT card. The Florida Department of Children and Families (DCF) reviews your income and certain expenses. You can apply through MyACCESS.",
       "first_step_es": "Selecciona tu jurisdicción. En Florida abre MyACCESS; en Puerto Rico abre ADSEF Digital.",
       "first_step_en": "Choose your jurisdiction. In Florida use MyACCESS; in Puerto Rico use ADSEF Digital.",
       "start_url": "https://www.usa.gov/food-stamps",
       "contact": "Florida DCF 850-300-4323 · Puerto Rico ADSEF 311",
       "source_ids": "snapa sE3 smi flsnap fllaw pan pan2 guide-snap-fl-apply guide-snap-fl-contact mig6-pan-digital",
       "review_status": "APROBADO_CON_OBSERVACIONES",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Ayuda para comprar alimentos",
       "friendly_title_en": "Help buying groceries",
-      "public_observation_es": "Mostrar SNAP_FL sin texto de PAN ni filtro migratorio sin verificar. PAN requiere título, ruta y reglas propias, y tabla FY2027 ADSEF no verificada.",
-      "public_observation_en": "Florida only (SNAP FL). Verify current household income & deduction rules on MyACCESS."
+      "public_observation_es": "Esta ficha es solo para Florida. Solicita en MyACCESS. Si alguien de tu hogar tiene 60 años o más, ciertos gastos médicos no reembolsados pueden reducir el ingreso que cuenta.",
+      "public_observation_en": "This listing is for Florida only. Apply through MyACCESS. If someone in your household is 60 or older, certain unreimbursed medical expenses may reduce the income that counts."
     },
     {
       "program_id": "OAA_MEALS",
@@ -31,11 +31,11 @@
       "contact": "800-677-1116",
       "source_ids": "meal elder agpr",
       "review_status": "APROBADO_CON_OBSERVACIONES",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Comidas para mayores en centros o a domicilio",
       "friendly_title_en": "Meals for older adults at local sites or at home",
-      "public_observation_es": "Rotular como orientación; no anunciar lista, cupo, entrega inmediata ni idioma confirmado. No extender este contacto a otros condados ni PR.",
-      "public_observation_en": "Pilot available only in Osceola County, FL. Orientation only; slots subject to agency assessment."
+      "public_observation_es": "Solo para el condado de Osceola. La entrega a domicilio y los comedores se coordinan por separado. Pregunta al operador si acepta nuevas evaluaciones y si hay lista de espera.",
+      "public_observation_en": "Osceola County only. Home delivery and group dining are arranged separately. Ask the provider whether it is accepting new screenings and whether there is a waitlist."
     },
     {
       "program_id": "SHIP",
@@ -49,7 +49,7 @@
       "contact": "877-839-2675",
       "source_ids": "ship shippr agfl",
       "review_status": "APROBADO",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Orientación gratuita sobre Medicare",
       "friendly_title_en": "Free Medicare counseling",
       "public_observation_es": "",
@@ -67,11 +67,11 @@
       "contact": "800-772-1213",
       "source_ids": "ssdi ssa span pr62 iR sdoc ssa1",
       "review_status": "APROBADO_CON_OBSERVACIONES",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Seguro Social por incapacidad",
       "friendly_title_en": "Social Security disability benefits",
-      "public_observation_es": "Ocultar SGA 2026 de la ficha y resultados migratorios sin verificar. No decir que trabajar descarta automáticamente ni prometer aprobación.",
-      "public_observation_en": "Subject to official agency verification and current federal/territorial rules."
+      "public_observation_es": "El Seguro Social revisa tu historial de trabajo y si cumples sus reglas de incapacidad. Trabajar no determina por sí solo el resultado; el trabajo por cuenta propia tiene reglas distintas.",
+      "public_observation_en": "Social Security reviews your work record and whether you meet its disability rules. Working does not determine the outcome by itself; self-employment has separate rules."
     },
     {
       "program_id": "RET",
@@ -85,7 +85,7 @@
       "contact": "800-772-1213",
       "source_ids": "ret ssa sss span pr62 iR sdoc ssa1",
       "review_status": "APROBADO",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Jubilación del Seguro Social",
       "friendly_title_en": "Social Security retirement benefits",
       "public_observation_es": "",
@@ -103,11 +103,11 @@
       "contact": "800-234-9473",
       "source_ids": "lif life prL lphone lh",
       "review_status": "APROBADO_CON_OBSERVACIONES",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Descuento en teléfono o internet",
       "friendly_title_en": "Phone or internet discount",
-      "public_observation_es": "No usar tabla rotulada 2026 como vigente 2027, ni prometer servicio gratuito o cobertura de un proveedor.",
-      "public_observation_en": "Subject to official agency verification and current federal/territorial rules."
+      "public_observation_es": "Se permite un descuento por hogar. En Puerto Rico, participar en el PAN puede ayudarte a cumplir un requisito. Si calificas, elige una compañía participante.",
+      "public_observation_en": "Only one discount is allowed per household. In Puerto Rico, PAN participation can help you meet an eligibility requirement. If you qualify, choose a participating provider."
     },
     {
       "program_id": "PASS",
@@ -121,11 +121,11 @@
       "contact": "Punto de venta NPS",
       "source_ids": "park",
       "review_status": "APROBADO_CON_OBSERVACIONES",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Pase para mayores en parques federales",
       "friendly_title_en": "Senior pass for federal parks",
-      "public_observation_es": "No confundir con PASS de SSI; no asegurar inventario, idioma o exención de estacionamiento y otras tarifas.",
-      "public_observation_en": "Subject to official agency verification and current federal/territorial rules."
+      "public_observation_es": "El pase es para personas de 62 años o más que sean ciudadanas de EE. UU. o residentes permanentes. Confirma si el sitio federal acepta el pase y qué cargos cubre.",
+      "public_observation_en": "The pass is for U.S. citizens or permanent residents age 62 or older. Check whether the federal site accepts the pass and which fees it covers."
     },
     {
       "program_id": "SURV",
@@ -139,11 +139,11 @@
       "contact": "800-772-1213",
       "source_ids": "sr ssa2 simm span pr62 iR sdoc ssa1",
       "review_status": "APROBADO_CON_OBSERVACIONES",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-13",
       "friendly_title_es": "Seguro Social para familiares sobrevivientes",
       "friendly_title_en": "Social Security benefits for surviving family members",
-      "public_observation_es": "Aclarar que límites y excepciones dependen del vínculo y que no hay pago garantizado.",
-      "public_observation_en": "Subject to official agency verification and current federal/territorial rules."
+      "public_observation_es": "Los requisitos dependen de tu parentesco con la persona fallecida y de tu situación. No se solicita por internet: llama al Seguro Social o comunícate con una oficina.",
+      "public_observation_en": "Requirements depend on your relationship to the person who died and your situation. You cannot apply online: call Social Security or contact a local office."
     },
     {
       "program_id": "MEDICARE",
@@ -157,11 +157,11 @@
       "contact": "SSA 800-772-1213; Medicare 800-633-4227",
       "source_ids": "medicare-signup medicare-pr medicare-iep medicare-paths mig4-med-ssa mig4-med-5",
       "review_status": "APROBADO_CON_OBSERVACIONES",
-      "checked_on": "2026-12-15",
+      "checked_on": "2026-12-16",
       "friendly_title_es": "Medicare: cobertura hospitalaria y médica",
       "friendly_title_en": "Medicare: hospital and medical coverage",
-      "public_observation_es": "PR: no asumir Parte B automática. Omitir evaluación migratoria individual y distinguir prima estándar de prima personal.",
-      "public_observation_en": "Subject to official agency verification and current federal/territorial rules."
+      "public_observation_es": "En Puerto Rico, la inscripción en la Parte B no es automática. Si ya tienes la Parte A, consulta cómo añadir la Parte B; si no, empieza con el Seguro Social.",
+      "public_observation_en": "In Puerto Rico, Part B enrollment is not automatic. If you already have Part A, check how to add Part B; otherwise, start with Social Security."
     }
   ],
   "Locations": [
@@ -331,7 +331,7 @@
       "guidance_en": "",
       "route_url": "",
       "contact": "",
-      "checked_on": "2026-12-15"
+      "checked_on": "2026-12-16"
     },
     {
       "program_id": "SSDI",
@@ -343,7 +343,7 @@
       "guidance_en": "",
       "route_url": "",
       "contact": "",
-      "checked_on": "2026-12-15"
+      "checked_on": "2026-12-16"
     },
     {
       "program_id": "LIFE",
@@ -355,7 +355,7 @@
       "guidance_en": "",
       "route_url": "",
       "contact": "",
-      "checked_on": "2026-12-15"
+      "checked_on": "2026-12-16"
     },
     {
       "program_id": "PASS",
@@ -367,7 +367,7 @@
       "guidance_en": "",
       "route_url": "",
       "contact": "",
-      "checked_on": "2026-12-15"
+      "checked_on": "2026-12-16"
     },
     {
       "program_id": "SURV",
@@ -379,7 +379,7 @@
       "guidance_en": "",
       "route_url": "",
       "contact": "",
-      "checked_on": "2026-12-15"
+      "checked_on": "2026-12-16"
     }
   ],
   "Eligibility": [

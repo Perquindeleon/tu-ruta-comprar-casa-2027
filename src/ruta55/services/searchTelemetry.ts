@@ -64,6 +64,20 @@ function saveAnonymousTelemetry(data: AnonymousTelemetrySummary): void {
  * Records strictly anonymous, aggregated search/navigation metrics in test mode.
  * NEVER records personal data, immigration status, income, health info, or literal queries.
  */
+function emitServerMetric(metricType: string, metricKey: string): void {
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return;
+  try {
+    void fetch('/api/ruta55/stats', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ metricType, metricKey }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // ignore network errors
+  }
+}
+
 export function recordAnonymousMetric(
   event:
     | { type: 'search'; category?: string; jurisdiction?: string; resultCount: number }
@@ -77,28 +91,36 @@ export function recordAnonymousMetric(
   if (event.type === 'search') {
     if (event.category) {
       current.categories[event.category] = (current.categories[event.category] ?? 0) + 1;
+      emitServerMetric('category_search', event.category);
     }
     if (event.jurisdiction) {
       const jur = event.jurisdiction.trim().toUpperCase();
       current.states[jur] = (current.states[jur] ?? 0) + 1;
+      emitServerMetric('jurisdiction', jur);
     }
     if (event.resultCount === 0) {
       current.zeroResultSearches += 1;
+      emitServerMetric('zero_result_category', event.category || 'general');
     }
   } else if (event.type === 'program_view') {
     current.programsViewed[event.programId] =
       (current.programsViewed[event.programId] ?? 0) + 1;
+    emitServerMetric('program_view', event.programId);
   } else if (event.type === 'program_save') {
     current.programsSaved[event.programId] =
       (current.programsSaved[event.programId] ?? 0) + 1;
+    emitServerMetric('program_save', event.programId);
   } else if (event.type === 'official_link_click') {
     current.officialLinkClicks[event.programId] =
       (current.officialLinkClicks[event.programId] ?? 0) + 1;
+    emitServerMetric('official_click', event.programId);
   } else if (event.type === 'pdf_download') {
     current.pdfDownloads = (current.pdfDownloads ?? 0) + 1;
+    emitServerMetric('pdf_download', 'pdf');
   } else if (event.type === 'wizard_step') {
     const key = `step_${event.step}`;
     current.wizardStepReached[key] = (current.wizardStepReached[key] ?? 0) + 1;
+    emitServerMetric(event.step === 1 ? 'advisor_start' : 'advisor_complete', key);
   }
   saveAnonymousTelemetry(current);
 }

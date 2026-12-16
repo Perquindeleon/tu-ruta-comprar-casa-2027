@@ -3,7 +3,9 @@ import { handleRuta55IntakeRequest } from '../../../functions/api/ruta55/intake'
 import { handleRuta55StatsRequest } from '../../../functions/api/ruta55/stats';
 import { normalizeRuta55PayloadWithDiagnostics } from '../../../functions/lib/ruta55/normalizer';
 import { handleSitemapXml } from '../../../functions/sitemap.xml';
-import { DEFAULT_QUICK_FILTERS } from '../data/config';
+import { DEFAULT_QUICK_FILTERS, RUTA55_CONFIG } from '../data/config';
+import simulationPayload from '../data/editorialLaunchSimulation.json';
+import { buildCleanProgramShareUrl } from '../utils/share';
 import { countProgramsByCategory, filterAndSortPrograms } from '../utils/filterEngine';
 import { humanizeAgeGuide } from '../utils/humanizeCodes';
 
@@ -314,5 +316,20 @@ describe('Tu Ruta 55+ — Scale (50/100/500/1000), New Programs, Intake, Stats &
     };
     expect(statsJson.collectionActive).toBe(true);
     expect(statsJson.metrics.pdfDownloads).toBe(1);
+  });
+
+  it('passes all 9 candidates using real Google Sheets O/P columns and prioritizes FL territorial SNAP fields', () => {
+    const out = normalizeRuta55PayloadWithDiagnostics(
+      simulationPayload as unknown as Parameters<typeof normalizeRuta55PayloadWithDiagnostics>[0],
+      'production'
+    );
+    expect(out.programs).toHaveLength(9);
+
+    const snap = out.programs.find((p) => p.programId === 'SNAP')!;
+    expect(snap).toBeDefined();
+    expect(snap.firstStepEs.toLowerCase()).toContain('myaccess');
+    expect(snap.firstStepEs.toLowerCase()).not.toContain('puerto rico');
+    expect(snap.startUrl).toContain('myflfamilies.com');
+    expect(buildCleanProgramShareUrl('SNAP')).toBe(`${RUTA55_CONFIG.publicOrigin}/tu-ruta-55/programa/SNAP`);
   });
 });

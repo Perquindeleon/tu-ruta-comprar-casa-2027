@@ -5,6 +5,13 @@ export const RUTA55_CONFIG = {
   brandNameEn: 'Your Path 55+',
   authorBrand: 'Perquin de León',
   socialHandle: '@perquindeleon',
+  // Centralized public origin for canonical URLs, SEO, PDFs, and social shares.
+  publicOrigin: (
+    (typeof import.meta !== 'undefined' &&
+      (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+        ?.VITE_RUTA55_PUBLIC_ORIGIN) ||
+    'https://tu-ruta-comprar-casa-2027.pages.dev'
+  ).replace(/\/+$/, ''),
   basePath: '/tu-ruta-55',
   routes: {
     home: '/tu-ruta-55',

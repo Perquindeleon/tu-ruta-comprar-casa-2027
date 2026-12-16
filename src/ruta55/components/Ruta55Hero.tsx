@@ -49,7 +49,7 @@ export const Ruta55Hero: React.FC<Ruta55HeroProps> = ({
         </div>
 
         {/* Right column (below form on mobile): Responsive WebP photograph */}
-        <div className="lg:col-span-5 ruta55-animate-in">
+        <div className="lg:col-span-5">
           <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg bg-[#E8F4F1]">
             <picture>
               <source
@@ -62,6 +62,7 @@ export const Ruta55Hero: React.FC<Ruta55HeroProps> = ({
                 alt={t.hero.imageAlt}
                 width={1280}
                 height={960}
+                loading="eager"
                 decoding="async"
                 fetchPriority="high"
                 className="w-full h-full object-cover object-center block"

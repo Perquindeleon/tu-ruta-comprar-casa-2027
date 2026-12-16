@@ -16,6 +16,34 @@ function upsertMetaTag(
   el.setAttribute('content', content);
 }
 
+function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
+  if (typeof document === 'undefined') return;
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]:not([hreflang])`;
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    if (hreflang) el.setAttribute('hreflang', hreflang);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+function upsertJsonLd(data: Record<string, unknown>): void {
+  if (typeof document === 'undefined') return;
+  const id = 'ruta55-jsonld';
+  let el = document.getElementById(id) as HTMLScriptElement | null;
+  if (!el) {
+    el = document.createElement('script');
+    el.id = id;
+    el.type = 'application/ld+json';
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(data);
+}
+
 export interface SeoParams {
   lang: Ruta55Language;
   view: Ruta55View;
@@ -60,29 +88,47 @@ export function applyRuta55Seo({
 
   document.title = title;
 
-  const currentUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}${window.location.pathname}`
-      : '';
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/tu-ruta-55';
+  const currentUrl = `${RUTA55_CONFIG.publicOrigin}${pathname}`;
 
   upsertMetaTag('name', 'description', description);
   upsertMetaTag('property', 'og:type', 'website');
   upsertMetaTag('property', 'og:title', title);
   upsertMetaTag('property', 'og:description', description);
-  if (currentUrl) {
-    upsertMetaTag('property', 'og:url', currentUrl);
-  }
+  upsertMetaTag('property', 'og:url', currentUrl);
+  upsertMetaTag('property', 'og:image', `${RUTA55_CONFIG.publicOrigin}/ruta55-hero-1280.webp`);
   upsertMetaTag('name', 'twitter:card', 'summary_large_image');
   upsertMetaTag('name', 'twitter:title', title);
   upsertMetaTag('name', 'twitter:description', description);
+  upsertMetaTag('name', 'twitter:image', `${RUTA55_CONFIG.publicOrigin}/ruta55-hero-1280.webp`);
 
-  // Keep preview/drafts or local dev out of search engine indexes
+  upsertLinkTag('canonical', currentUrl);
+  upsertLinkTag('alternate', currentUrl, 'es');
+  upsertLinkTag('alternate', currentUrl, 'en');
+  upsertLinkTag('alternate', currentUrl, 'x-default');
+
+  upsertJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: isEn ? RUTA55_CONFIG.brandNameEn : RUTA55_CONFIG.brandNameEs,
+    url: `${RUTA55_CONFIG.publicOrigin}/tu-ruta-55`,
+    inLanguage: ['es', 'en'],
+    publisher: {
+      '@type': 'Person',
+      name: RUTA55_CONFIG.authorBrand,
+    },
+  });
+
+  // Keep preview/drafts or local dev out of search engine indexes unless ?sim_prod=1 is active
+  const searchParams =
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const isSimProd = searchParams?.get('sim_prod') === '1';
   const isLocalHost =
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' ||
       window.location.hostname === '127.0.0.1');
 
-  if (isPreviewMode || program?.isDraft || isLocalHost) {
+  if (!isSimProd && (isPreviewMode || program?.isDraft || isLocalHost)) {
     upsertMetaTag('name', 'robots', 'noindex, nofollow');
   } else {
     upsertMetaTag('name', 'robots', 'index, follow');
