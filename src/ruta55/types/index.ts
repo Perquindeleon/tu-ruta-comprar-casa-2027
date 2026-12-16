@@ -9,6 +9,7 @@ export type EditorialStatus =
   | 'APROBADO'
   | 'SUSPENDIDO'
   | 'CERRADO'
+  | 'RECHAZADO'
   | 'DESCONOCIDO';
 
 export type AvailabilityStatus =

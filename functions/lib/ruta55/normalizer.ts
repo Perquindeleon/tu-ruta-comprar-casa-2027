@@ -82,6 +82,9 @@ function parseEditorialStatus(rawStatus: string): EditorialStatus {
   if (normalized === 'CERRADO' || normalized === 'CLOSED') {
     return 'CERRADO';
   }
+  if (normalized === 'RECHAZADO' || normalized === 'REJECTED') {
+    return 'RECHAZADO';
+  }
   return 'DESCONOCIDO';
 }
 
@@ -423,6 +426,7 @@ export function normalizeRuta55PayloadWithDiagnostics(
     APROBADO: 0,
     SUSPENDIDO: 0,
     CERRADO: 0,
+    RECHAZADO: 0,
     DESCONOCIDO: 0,
   };
 
@@ -506,6 +510,7 @@ export function normalizeRuta55PayloadWithDiagnostics(
         editorialStatus === 'EN_REVISION' ||
         editorialStatus === 'SUSPENDIDO' ||
         editorialStatus === 'CERRADO' ||
+        editorialStatus === 'RECHAZADO' ||
         editorialStatus === 'DESCONOCIDO'
       ) {
         continue;

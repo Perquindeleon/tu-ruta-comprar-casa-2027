@@ -44,7 +44,7 @@ import {
   Ruta55Language,
 } from '../types';
 import { formatLocalizedDate } from '../utils/dateFormat';
-import { humanizeEditorialStatus, humanizeInternalText } from '../utils/humanizeCodes';
+import { humanizeAgeGuide, humanizeEditorialStatus, humanizeInternalText } from '../utils/humanizeCodes';
 import { getOrganizedProgramGuide } from '../utils/programGuide';
 import { getJurisdictionAdaptedProgram } from '../utils/programTitles';
 import { recordAnonymousMetric } from '../services/searchTelemetry';
@@ -227,7 +227,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
       ? isEn
         ? program.ageExceptionNoteEn
         : program.ageExceptionNoteEs
-      : humanizeInternalText(
+      : humanizeAgeGuide(
           program.eligibility?.ageGuide ||
             (program.minAge !== null ? `${program.minAge}+` : ''),
           lang,
@@ -1037,7 +1037,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-[#486375] leading-relaxed whitespace-pre-line">
+                        <p className="text-sm text-[#486375] leading-relaxed whitespace-pre-line break-words [overflow-wrap:anywhere]">
                           <GlossaryText text={item.body} lang={lang} />
                         </p>
                         {item.officialUrls.length > 0 && (

@@ -135,6 +135,19 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
           )}
         </div>
 
+        {favoriteIds.length > favoritePrograms.length && (
+          <div
+            role="status"
+            className="rounded-2xl bg-[#FFF8E6] border border-[#F4AB24]/50 p-4 text-sm text-[#0C2339] flex flex-wrap items-center justify-between gap-3"
+          >
+            <p className="font-semibold">
+              {isEn
+                ? `${favoriteIds.length - favoritePrograms.length} saved program(s) are currently suspended, closed, or under editorial review and are hidden from active recommendations.`
+                : `${favoriteIds.length - favoritePrograms.length} programa(s) guardado(s) figuran actualmente como suspendidos, cerrados o en revisión editorial y no se muestran en las recomendaciones activas.`}
+            </p>
+          </div>
+        )}
+
         {favoritePrograms.length > 0 && (
           <div className="bg-white rounded-2xl border border-[#0C2339]/15 p-4 space-y-2">
             <div className="flex items-center justify-between text-sm font-extrabold">

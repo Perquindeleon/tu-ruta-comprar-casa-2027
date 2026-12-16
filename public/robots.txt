@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /tu-ruta-55
+Allow: /tu-ruta-55/buscar
+Allow: /tu-ruta-55/explorar
+Allow: /tu-ruta-55/programa/
+Allow: /tu-ruta-55/como-funciona
+Disallow: /tu-ruta-55/admin
+Disallow: /api/
+Disallow: /*?preview=
+Disallow: /*?mode=preview
+Disallow: /*?qa=
+
+Sitemap: /sitemap.xml

@@ -129,6 +129,26 @@ export function humanizeInternalText(
   return cleaned;
 }
 
+export function humanizeAgeGuide(
+  rawAge: string | undefined | null,
+  lang: Ruta55Language,
+  fallbackEs = 'Según reglas del programa',
+  fallbackEn = 'Based on program rules'
+): string {
+  const clean = (rawAge ?? '').trim();
+  if (!clean) return lang === 'en' ? fallbackEn : fallbackEs;
+  const upper = clean.toUpperCase();
+  if (upper === 'HOGAR' || upper === 'HOUSEHOLD' || upper === 'POR HOGAR') {
+    return lang === 'en'
+      ? 'All ages (based on household rules)'
+      : 'Todas las edades (según reglas del hogar)';
+  }
+  if (upper === 'TODAS' || upper === 'ALL' || upper === 'N/A' || upper === 'SIN MÍNIMO' || upper === 'SIN MINIMO') {
+    return lang === 'en' ? 'No minimum age requirement' : 'Sin edad mínima general';
+  }
+  return humanizeInternalText(clean, lang, fallbackEs, fallbackEn);
+}
+
 export function humanizeEditorialStatus(
   status: EditorialStatus | string | undefined,
   lang: Ruta55Language
