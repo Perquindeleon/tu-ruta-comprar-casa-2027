@@ -111,9 +111,20 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
         .filter(Boolean)
     )
   );
+  const hasUs50Scope = uniqueJurisdictions.some((j) => {
+    const u = j.toUpperCase();
+    return u === 'US-50+DC' || u === 'US_50_DC' || u === 'ALL_STATES' || u === 'FED';
+  });
+  const formattedJurisdictions = uniqueJurisdictions.map((j) => {
+    const u = j.toUpperCase();
+    if (u === 'US-50+DC' || u === 'US_50_DC' || u === 'ALL_STATES' || u === 'FED') {
+      return isEn ? 'All 50 states + D.C.' : '50 estados + D.C.';
+    }
+    return j;
+  });
   const locationText =
     program.locations.length > 0
-      ? uniqueJurisdictions.join(', ') || primaryLocation?.scope
+      ? formattedJurisdictions.join(', ') || primaryLocation?.scope
       : t.cards.missingRequirements;
 
   const localRouteNote = selectedJurisdiction ? adapted.guidance : '';
@@ -205,6 +216,11 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
                 className={`px-3 py-1 rounded-full text-xs font-extrabold border ${editorialBadge.toneClass}`}
               >
                 {editorialBadge.label}
+              </span>
+            )}
+            {hasUs50Scope && (
+              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200">
+                {isEn ? 'All 50 states + D.C.' : '50 estados + D.C.'}
               </span>
             )}
             {(isMunicipalProgram || isLocalProgram) && (

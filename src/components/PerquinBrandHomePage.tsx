@@ -10,6 +10,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { Ruta55ShowcaseCarousel } from './Ruta55ShowcaseCarousel';
 
 interface PerquinBrandHomePageProps {
   onNavigate: (
@@ -92,18 +93,18 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="flex items-center gap-3 text-left cursor-pointer"
+            className="flex items-center gap-3.5 text-left cursor-pointer group"
           >
             <img
               src="/perquin-portrait.webp"
               alt="Perquin de León"
-              className="w-10 h-10 rounded-full object-cover object-top grayscale border border-[#0C2339]/25"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-xs shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
             <div>
-              <span className="block text-base sm:text-lg font-extrabold text-[#0C2339] leading-tight">
+              <span className="block text-xl sm:text-2xl font-extrabold text-[#0C2339] leading-tight tracking-tight">
                 Perquin de León
               </span>
-              <span className="block text-xs font-semibold text-[#486375]">
+              <span className="block text-xs sm:text-sm font-semibold text-[#486375]">
                 perquindeleon.com
               </span>
             </div>
@@ -157,8 +158,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       <main className="flex-1">
         {/* Featured Hero: Tu Ruta 55+ */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          <div className="bg-white rounded-3xl border-2 border-[#006A64]/25 p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="bg-white rounded-3xl border-2 border-[#006A64]/25 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#006A64] text-xs font-extrabold uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 <span>
@@ -203,22 +204,11 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-end gap-4">
-              <div className="w-full rounded-2xl bg-[#E8F4F1]/70 border border-[#006A64]/20 p-6 flex flex-col items-center text-center space-y-4">
-                <img
-                  src="/ruta55-logo.png"
-                  alt="Tu Ruta 55+"
-                  className="h-14 w-auto object-contain"
-                />
-                <p className="text-sm font-bold text-[#0C2339]">
-                  {isEn
-                    ? 'Free · No registration · ES / EN'
-                    : 'Gratis · Sin registro · Español e Inglés'}
-                </p>
-                <span className="text-xs font-extrabold text-[#006A64] bg-white px-3 py-1 rounded-full border border-[#006A64]/20">
-                  perquindeleon.com/tu-ruta-55 · /55
-                </span>
-              </div>
+            <div className="lg:col-span-6 flex flex-col items-center lg:items-stretch gap-4">
+              <Ruta55ShowcaseCarousel
+                isEn={isEn}
+                onOpenRuta55={() => onNavigate('/tu-ruta-55')}
+              />
             </div>
           </div>
         </section>
