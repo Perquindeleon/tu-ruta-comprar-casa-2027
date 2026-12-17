@@ -262,5 +262,7 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     expect(privacyHtml).toContain('/formulario');
     expect(privacyHtml).toContain('info@perquindeleon.com');
     expect(privacyHtml).toContain('Volver a la portada principal');
+    expect(privacyHtml).toContain('href="/comprar-casa"');
+    expect(privacyHtml).toContain('href="/"');
   });
 });

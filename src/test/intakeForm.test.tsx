@@ -291,7 +291,7 @@ describe('Portal SSR markup and buyer storage isolation', () => {
     expect(html).toContain('No pedimos contraseñas, códigos de verificación, documentos de identidad ni datos bancarios');
     expect(html).toContain('href="/formulario"');
     expect(html).toContain('href="/privacidad"');
-    expect(html).toContain('href="/"');
+    expect(html).toContain('href="/comprar-casa"');
     expect(html).toContain('Ir a la guía de compradores');
     expect(html).not.toContain('tu_ruta_2027_data');
   });
