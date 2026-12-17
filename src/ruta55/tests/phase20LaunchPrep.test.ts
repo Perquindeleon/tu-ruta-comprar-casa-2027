@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { resolveAppRoute } from '../../portal/utils/routing';
 import { normalizeRuta55PayloadWithDiagnostics } from '../../../functions/lib/ruta55/normalizer';
 import { createEmptyPersonalizedProfile, DEFAULT_QUICK_FILTERS } from '../data/config';
 import phase20SimPayload from '../data/phase20ModalidadASimulation.json';
@@ -133,5 +134,11 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     const suspendedOut = normalizeRuta55PayloadWithDiagnostics(suspendedSheet, 'production');
     expect(suspendedOut.programs).toHaveLength(0);
     expect(countProgramsByCategory(suspendedOut.programs, 'production')['transporte']).toBe(0);
+  });
+
+  it('prepares /55 -> /tu-ruta-55 and /comprar-casa domain routes cleanly', () => {
+    expect(resolveAppRoute('/55')).toBe('ruta55');
+    expect(resolveAppRoute('/tu-ruta-55')).toBe('ruta55');
+    expect(resolveAppRoute('/comprar-casa')).toBe('buyer');
   });
 });
