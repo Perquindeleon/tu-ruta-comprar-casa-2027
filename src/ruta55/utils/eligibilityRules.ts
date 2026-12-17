@@ -180,7 +180,7 @@ export function evaluateProgramGuidance(
   }
 
   if (
-    program.programId === 'REP-FL-005' ||
+    program.programId === 'FL-ORANGE-HABITAT-ROOF' ||
     program.locations.some((l) => l.scope.toLowerCase().includes('orange county'))
   ) {
     if (!localArea) {

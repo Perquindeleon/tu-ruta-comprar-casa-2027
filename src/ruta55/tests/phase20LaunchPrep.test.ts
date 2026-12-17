@@ -36,17 +36,17 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     expect(ids).toHaveLength(13);
     expect(ids).toContain('FL-FPL-CARE-TO-SHARE');
     expect(ids).toContain('FL-OUC-PROJECT-CARE');
-    expect(ids).toContain('REP-FL-005');
-    expect(ids).toContain('MED-06-LILLY-CARES');
+    expect(ids).toContain('FL-ORANGE-HABITAT-ROOF');
+    expect(ids).toContain('LILLY-CARES');
     expect(ids).not.toContain('FL-OSCEOLA-FHA');
 
-    // Florida shows 13; Puerto Rico shows 8 (7 original + MED-06-LILLY-CARES); NY shows 0
+    // Florida shows 13; Puerto Rico shows 8 (7 original + LILLY-CARES); NY shows 0
     expect(out.programs.filter((p) => programMatchesJurisdiction(p, 'FL'))).toHaveLength(13);
     expect(out.programs.filter((p) => programMatchesJurisdiction(p, 'PR'))).toHaveLength(8);
     expect(out.programs.filter((p) => programMatchesJurisdiction(p, 'NY'))).toHaveLength(0);
 
-    // Habitat (REP-FL-005) strictly Orange County, FL
-    const habitat = out.programs.find((p) => p.programId === 'REP-FL-005')!;
+    // Habitat (FL-ORANGE-HABITAT-ROOF) strictly Orange County, FL
+    const habitat = out.programs.find((p) => p.programId === 'FL-ORANGE-HABITAT-ROOF')!;
     const pOrange = createEmptyPersonalizedProfile();
     pOrange.jurisdiction = 'FL';
     pOrange.countyOrMunicipality = 'Orange';
@@ -248,8 +248,23 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
         'production',
         lang
       );
-      expect(rxPr.some((p) => p.programId === 'MED-06-LILLY-CARES')).toBe(true);
+      expect(rxPr.some((p) => p.programId === 'LILLY-CARES')).toBe(true);
     }
+
+    // PEP-016 checks: canonical IDs appear once, FPL has ALICE + 12-month repair conditions in ES/EN, SNAP FL points to DCF applying-for-assistance
+    expect(out.programs.filter((p) => p.programId === 'FL-ORANGE-HABITAT-ROOF')).toHaveLength(1);
+    expect(out.programs.filter((p) => p.programId === 'LILLY-CARES')).toHaveLength(1);
+
+    const fpl = out.programs.find((p) => p.programId === 'FL-FPL-CARE-TO-SHARE')!;
+    expect(fpl.publicObservationEs).toContain('ALICE');
+    expect(fpl.publicObservationEs).toContain('12 meses');
+    expect(fpl.publicObservationEn).toContain('ALICE');
+    expect(fpl.publicObservationEn).toContain('12 months');
+
+    const snap = out.programs.find((p) => p.programId === 'SNAP')!;
+    expect(snap.startUrl).toBe('https://www.myflfamilies.com/services/public-assistance/applying-for-assistance');
+    const snapFlLoc = snap.locations.find((l) => l.jurisdiction === 'FL');
+    expect(snapFlLoc?.routeUrl).toBe('https://www.myflfamilies.com/services/public-assistance/applying-for-assistance');
 
     // Updated PrivacyPage describes the new homepage and all tools accurately
     const privacyHtml = renderToStaticMarkup(React.createElement(PrivacyPage));

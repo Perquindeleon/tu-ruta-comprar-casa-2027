@@ -226,8 +226,8 @@ const TERRITORIAL_RELEASE_RULES: Record<
   MEDICARE: { allowedJurisdictions: ['FL', 'PR'] },
   'FL-FPL-CARE-TO-SHARE': { allowedJurisdictions: ['FL'] },
   'FL-OUC-PROJECT-CARE': { allowedJurisdictions: ['FL'] },
-  'REP-FL-005': { allowedJurisdictions: ['FL'], localAreaOnly: 'Orange' },
-  'MED-06-LILLY-CARES': { allowedJurisdictions: ['FL', 'PR'] },
+  'FL-ORANGE-HABITAT-ROOF': { allowedJurisdictions: ['FL'], localAreaOnly: 'Orange' },
+  'LILLY-CARES': { allowedJurisdictions: ['FL', 'PR'] },
   'FL-OSCEOLA-FHA': { allowedJurisdictions: ['FL'], localAreaOnly: 'Osceola' },
 };
 
