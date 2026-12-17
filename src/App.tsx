@@ -22,6 +22,7 @@ import { calculateRealMortgage, calculateRateComparisons } from './utils/calcula
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import {
   extractProposalToken,
+  normalizePathname,
   resolveAppRoute,
   type AppRoute,
 } from './portal/utils/routing';
@@ -34,6 +35,12 @@ const ClientProposalPage = lazy(
 );
 const SurvivalPage = lazy(
   () => import('./survival50/components/SurvivalPage')
+);
+const Ruta55App = lazy(
+  () => import('./ruta55/components/Ruta55App')
+);
+const PerquinBrandHomePage = lazy(() =>
+  import('./components/PerquinBrandHomePage').then((m) => ({ default: m.PerquinBrandHomePage }))
 );
 
 const PortalLoadingFallback: React.FC = () => (
@@ -115,12 +122,21 @@ function loadSavedState(): AppSavedState {
 }
 
 interface AppContentProps {
-  onNavigateToPortal: (path: '/formulario' | '/privacidad' | '/plan-financiero-50') => void;
+  onNavigateToPortal: (
+    path: '/formulario' | '/privacidad' | '/plan-financiero-50' | '/tu-ruta-55'
+  ) => void;
 }
 
 const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
+
+  React.useEffect(() => {
+    document.title = isEn
+      ? 'Your Path to Buying a Home in 2027 — Perquin de León'
+      : 'Tu Ruta para Comprar Casa en 2027 — Perquin de León';
+  }, [isEn]);
+
   const initialSaved = React.useMemo(() => loadSavedState(), []);
 
   // 1. Diagnostic state (persisted locally)
@@ -441,11 +457,12 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
       ) : (
         /* Main Body */
         <main id="inicio" className="flex-1">
-          {/* Hub Principal: 3 Herramientas / Servicios */}
+          {/* Hub Principal: 4 Herramientas / Servicios */}
           <FreeToolsHub
             onSelectCasa2027={() => scrollToSection('diagnostico')}
             onSelectRealtors={() => onNavigateToPortal('/formulario')}
             onSelectPlan50={() => onNavigateToPortal('/plan-financiero-50')}
+            onSelectRuta55={() => onNavigateToPortal('/tu-ruta-55')}
           />
 
           {/* Hero Section */}
@@ -573,20 +590,35 @@ const AppRouter: React.FC = () => {
   }, []);
 
   const route: AppRoute = resolveAppRoute(pathname);
+  const isBrandHome = normalizePathname(pathname) === '/';
   const proposalToken =
     route === 'propuesta' ? (extractProposalToken(pathname) ?? '') : '';
 
   useEffect(() => {
-    if (typeof document !== 'undefined' && route !== 'buyer' && route !== 'plan50') {
+    if (
+      typeof document !== 'undefined' &&
+      route !== 'buyer' &&
+      route !== 'plan50' &&
+      route !== 'ruta55'
+    ) {
       document.documentElement.lang = 'es';
     }
   }, [route]);
 
   const navigateToPortalPath = (
-    targetPath: '/' | '/formulario' | '/privacidad' | '/plan-financiero-50'
+    targetPath:
+      | '/'
+      | '/comprar-casa'
+      | '/formulario'
+      | '/privacidad'
+      | '/plan-financiero-50'
+      | '/tu-ruta-55'
   ) => {
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', targetPath);
+      const nextUrl = window.location.search
+        ? `${targetPath}${window.location.search}`
+        : targetPath;
+      window.history.pushState(null, '', nextUrl);
       setPathname(window.location.pathname);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
@@ -630,6 +662,22 @@ const AppRouter: React.FC = () => {
     return (
       <Suspense fallback={<PortalLoadingFallback />}>
         <SurvivalPage onBackToHome={() => navigateToPortalPath('/')} />
+      </Suspense>
+    );
+  }
+
+  if (route === 'ruta55') {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <Ruta55App onBackToMainHub={() => navigateToPortalPath('/')} />
+      </Suspense>
+    );
+  }
+
+  if (isBrandHome) {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <PerquinBrandHomePage onNavigate={navigateToPortalPath} />
       </Suspense>
     );
   }

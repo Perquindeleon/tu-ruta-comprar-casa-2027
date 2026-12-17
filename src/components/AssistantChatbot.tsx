@@ -232,12 +232,12 @@ export const AssistantChatbot: React.FC<{ onNavigateToSection: (id: string) => v
   return (
     <>
       {/* Floating Trigger Button */}
-      <div className="fixed bottom-5 right-5 z-40">
+      <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40">
         {!isOpen ? (
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="flex items-center space-x-2.5 bg-[#102C46] hover:bg-[#163B5E] text-white px-4 py-3 rounded-full shadow-2xl border-2 border-[#C7E7A4] transition-all transform hover:scale-105 group focus:outline-none focus:ring-4 focus:ring-[#C7E7A4]/50"
+            className="flex items-center space-x-2 bg-[#102C46] hover:bg-[#163B5E] text-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-full shadow-2xl border-2 border-[#C7E7A4] transition-all transform hover:scale-105 group focus:outline-none focus:ring-4 focus:ring-[#C7E7A4]/50"
             aria-label={isEn ? 'Open Virtual Assistant' : 'Abrir Asistente Virtual'}
           >
             <div className="relative">

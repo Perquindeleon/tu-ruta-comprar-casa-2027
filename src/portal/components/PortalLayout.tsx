@@ -70,7 +70,7 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
             </a>
 
             <a
-              href="/"
+              href="/comprar-casa"
               className="inline-flex items-center space-x-1.5 px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold text-[#C7E7A4] bg-[#0B1E30] border border-[#1C4368] hover:bg-[#1C4368] hover:text-white transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -136,7 +136,7 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               Privacidad
             </a>
             <a
-              href="/"
+              href="/comprar-casa"
               className="inline-flex items-center min-h-[44px] px-2 text-[#C7E7A4] hover:text-white hover:underline"
             >
               Ir a la guía de compradores

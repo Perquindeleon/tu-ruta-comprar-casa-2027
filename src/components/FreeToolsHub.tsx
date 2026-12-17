@@ -1,20 +1,33 @@
 import React from 'react';
-import { Home, Briefcase, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import { Home, Briefcase, ShieldCheck, Compass, ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FreeToolsHubProps {
   onSelectCasa2027: () => void;
   onSelectRealtors: () => void;
   onSelectPlan50: () => void;
+  onSelectRuta55?: () => void;
 }
 
 export const FreeToolsHub: React.FC<FreeToolsHubProps> = ({
   onSelectCasa2027,
   onSelectRealtors,
   onSelectPlan50,
+  onSelectRuta55,
 }) => {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
+
+  const handleSelectRuta55 = () => {
+    if (onSelectRuta55) {
+      onSelectRuta55();
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/tu-ruta-55');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+  };
 
   const cards = [
     {
@@ -61,13 +74,27 @@ export const FreeToolsHub: React.FC<FreeToolsHubProps> = ({
       iconBg: 'bg-emerald-100 text-emerald-800',
       btnClass: 'bg-gradient-to-r from-[#2B7A55] to-emerald-600 hover:brightness-110 text-white',
     },
+    {
+      id: 'tu-ruta-55',
+      icon: Compass,
+      badge: isEn ? 'NEW • BENEFITS & AID' : 'NUEVO · AYUDAS Y BENEFICIOS',
+      title: isEn ? 'Your Path 55+' : 'Tu Ruta 55+',
+      description: isEn
+        ? 'Discover assistance programs for food, housing, prescription drugs, energy bills, retirement and more. Explore resources based on your age and location.'
+        : 'Descubre ayudas para alimentos, vivienda, medicamentos, electricidad, retiro y mucho más. Busca las opciones disponibles según tu edad y lugar de residencia.',
+      cta: isEn ? 'Find my benefits' : 'Encontrar mis ayudas',
+      onClick: handleSelectRuta55,
+      accent: 'border-[#006A64]/60 hover:border-[#006A64] ring-1 ring-[#006A64]/20',
+      iconBg: 'bg-[#E8F4F1] text-[#006A64]',
+      btnClass: 'bg-[#006A64] hover:bg-[#0C2339] text-white',
+    },
   ];
 
   return (
     <section
       id="herramientas-gratuitas"
       aria-labelledby="free-tools-hub-heading"
-      className="bg-white border-b border-slate-200 py-10 sm:py-12 px-4 sm:px-6 lg:px-8"
+      className="bg-white border-b border-slate-200 pt-10 pb-20 sm:py-12 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-8">
@@ -87,24 +114,33 @@ export const FreeToolsHub: React.FC<FreeToolsHubProps> = ({
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
             {isEn
-              ? 'Three specialized paths: 2027 homebuying, custom web & content for realtors, and financial survival planning after 50.'
-              : 'Tres rutas especializadas: compra de vivienda 2027, web y contenido para realtors, y supervivencia financiera después de los 50.'}
+              ? 'Four specialized paths: 2027 homebuying, custom web & content for realtors, financial survival planning after 50, and 55+ assistance directory.'
+              : 'Cuatro rutas especializadas: compra de vivienda 2027, web y contenido para realtors, supervivencia financiera después de los 50 y directorio de ayudas 55+.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {cards.map((card) => {
             const Icon = card.icon;
             return (
               <div
                 key={card.id}
-                className={`bg-[#F8FAFC] rounded-2xl p-6 border-2 ${card.accent} shadow-xs transition-all flex flex-col justify-between`}
+                className={`h-full bg-[#F8FAFC] rounded-2xl p-6 border-2 ${card.accent} shadow-xs transition-all flex flex-col justify-between`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className={`w-11 h-11 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
+                    {card.id === 'tu-ruta-55' ? (
+                      <img
+                        src="/ruta55-logo.png"
+                        alt="Tu Ruta 55+"
+                        className="h-10 w-auto max-w-[170px] object-contain shrink-0"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div className={`w-11 h-11 rounded-xl ${card.iconBg} flex items-center justify-center shrink-0`}>
+                        <Icon className="w-6 h-6" />
+                      </div>
+                    )}
                     <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700">
                       {card.badge}
                     </span>

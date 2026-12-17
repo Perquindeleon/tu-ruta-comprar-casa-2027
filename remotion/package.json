@@ -1,0 +1,21 @@
+{
+  "name": "tu-ruta-55-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion 9:16 (1080x1920) vertical explainer video infrastructure for Tu Ruta 55+ by Perquin de Leon",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts TuRuta55Explainer out/tu-ruta-55-explainer.mp4",
+    "still": "remotion still src/index.ts TuRuta55Explainer out/preview-frame.png --frame=45"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

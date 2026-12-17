@@ -11,3 +11,9 @@ ADMIN_SESSION_SECRET=cambia_este_secreto_hmac_de_32_caracteres_minimo
 # Envío de correo (opcional para pruebas locales sin envío real)
 RESEND_API_KEY=re_tu_clave_secreta_aqui
 EMAIL_FROM="Perquin de León <onboarding@resend.dev>"
+
+# Tu Ruta 55+ — Adaptador privado de Google Sheets (opcional en desarrollo local)
+# RUTA55_SHEETS_WEBAPP_URL=https://script.google.com/macros/s/TU_DEPLOYMENT_ID/exec
+# RUTA55_SHEETS_TOKEN=tu_token_privado_apps_script
+# RUTA55_PREVIEW_KEY=tu_clave_interna_preview
+# RUTA55_CACHE_TTL_SECONDS=300
