@@ -1358,18 +1358,22 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
                     </div>
                   </div>
                 </section>
-                <MissingHelpRequestSection
-                  lang={lang}
-                  defaultJurisdiction={filters.jurisdiction}
-                />
+                {(RUTA55_CONFIG.formsPublicEnabled || mode === 'preview') && (
+                  <MissingHelpRequestSection
+                    lang={lang}
+                    defaultJurisdiction={filters.jurisdiction}
+                  />
+                )}
               </>
             ) : (
               <>
                 {renderResultsSection()}
-                <MissingHelpRequestSection
-                  lang={lang}
-                  defaultJurisdiction={filters.jurisdiction}
-                />
+                {(RUTA55_CONFIG.formsPublicEnabled || mode === 'preview') && (
+                  <MissingHelpRequestSection
+                    lang={lang}
+                    defaultJurisdiction={filters.jurisdiction}
+                  />
+                )}
               </>
             )}
           </>
@@ -1553,6 +1557,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
             onClearAll={clearAllFavorites}
             onOpenDetail={(id) => navigate(buildProgramDetailPath(id))}
             onBrowsePrograms={() => navigate(RUTA55_CONFIG.routes.search)}
+            showAlertsForm={RUTA55_CONFIG.formsPublicEnabled || mode === 'preview'}
           />
         )}
 
@@ -1732,7 +1737,8 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
                         ? 'Using Your Path 55+ is 100% free. Never share your Social Security number, bank routing numbers, or payment cards with anyone claiming to charge to apply for government programs.'
                         : 'Consultar Tu Ruta 55+ es 100% gratis. Nunca compartas tu número de Seguro Social, cuentas bancarias ni tarjetas para solicitar ayudas públicas.'}
             </p>
-            {(footerInfoTopic === 'report' || footerInfoTopic === 'contact') && (
+            {(RUTA55_CONFIG.formsPublicEnabled || mode === 'preview') &&
+              (footerInfoTopic === 'report' || footerInfoTopic === 'contact') && (
               <FooterIntakeForm
                 kind={footerInfoTopic === 'report' ? 'report_incorrect' : 'general_contact'}
                 lang={lang}

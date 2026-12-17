@@ -22,6 +22,7 @@ interface FavoritesPageProps {
   onClearAll: () => void;
   onOpenDetail: (programId: string) => void;
   onBrowsePrograms: () => void;
+  showAlertsForm?: boolean;
 }
 
 export const FavoritesPage: React.FC<FavoritesPageProps> = ({
@@ -33,6 +34,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   onClearAll,
   onOpenDetail,
   onBrowsePrograms,
+  showAlertsForm = true,
 }) => {
   const isEn = lang === 'en';
   const { progressMap, toggleTask, getTasksForProgram, countCompletedForPrograms } =
@@ -249,10 +251,11 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
         )}
       </section>
 
-      {/* Voluntary Local Alert Preferences Preview (never collects email or simulates signups) */}
-      <section
-        aria-labelledby="ruta55-alerts-title"
-        className="bg-white rounded-2xl border border-[#0C2339]/12 p-6 sm:p-8 shadow-xs space-y-4"
+      {/* Voluntary Local Alert Preferences Preview (hidden in Launch Mode A) */}
+      {showAlertsForm && (
+        <section
+          aria-labelledby="ruta55-alerts-title"
+          className="bg-white rounded-2xl border border-[#0C2339]/12 p-6 sm:p-8 shadow-xs space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2.5 text-[#006A64]">
@@ -341,7 +344,8 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
             <span>{isEn ? 'Clear preferences' : 'Borrar preferencias'}</span>
           </button>
         )}
-      </section>
+        </section>
+      )}
     </div>
   );
 };

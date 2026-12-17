@@ -228,6 +228,7 @@ describe('Tu Ruta 55+ — Scale (50/100/500/1000), New Programs, Intake, Stats &
       section_key: '01_BENEFIT',
       title_es: 'Beneficio',
       body_es: 'Detalle',
+      section_review: 'APROBADO',
     }));
 
     const out = normalizeRuta55PayloadWithDiagnostics(

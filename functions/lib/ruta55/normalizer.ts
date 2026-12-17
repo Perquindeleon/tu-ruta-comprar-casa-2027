@@ -211,6 +211,28 @@ export interface NormalizationOutcome {
   >;
 }
 
+const TERRITORIAL_RELEASE_RULES: Record<
+  string,
+  { allowedJurisdictions: string[]; allowedGuideVariants?: string[]; localAreaOnly?: string }
+> = {
+  SNAP: { allowedJurisdictions: ['FL'], allowedGuideVariants: ['SNAP_FL'] },
+  OAA_MEALS: { allowedJurisdictions: ['FL'], localAreaOnly: 'Osceola' },
+  SHIP: { allowedJurisdictions: ['FL', 'PR'] },
+  RET: { allowedJurisdictions: ['FL', 'PR'] },
+  SSDI: { allowedJurisdictions: ['FL', 'PR'] },
+  LIFE: { allowedJurisdictions: ['FL', 'PR'] },
+  PASS: { allowedJurisdictions: ['FL', 'PR'] },
+  SURV: { allowedJurisdictions: ['FL', 'PR'] },
+  MEDICARE: { allowedJurisdictions: ['FL', 'PR'] },
+};
+
+function isGuideSectionPubliclyApproved(sectionReview: string): boolean {
+  const s = parseEditorialStatus(sectionReview);
+  if (s === 'APROBADO' || s === 'APROBADO_CON_OBSERVACIONES') return true;
+  const upper = sectionReview.trim().toUpperCase();
+  return upper === 'LISTO' || upper === 'VERIFICADO' || upper === 'LISTO_PARA_PUBLICAR';
+}
+
 export function normalizeRuta55PayloadWithDiagnostics(
   payload: RawSheetPayload,
   mode: DirectoryMode
@@ -311,6 +333,11 @@ export function normalizeRuta55PayloadWithDiagnostics(
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const sectionReview = asStr(row.section_review);
+    if (mode === 'production' && !isGuideSectionPubliclyApproved(sectionReview)) {
+      continue;
+    }
+
     const list = guidesByProgram.get(programId) ?? [];
     list.push({
       programId,
@@ -326,7 +353,7 @@ export function normalizeRuta55PayloadWithDiagnostics(
       ruleScope: asStr(row.rule_scope),
       verifiedOn: asStr(row.verified_on),
       nextReview: asStr(row.next_review),
-      sectionReview: asStr(row.section_review),
+      sectionReview,
     });
     guidesByProgram.set(programId, list);
   }
@@ -468,7 +495,43 @@ export function normalizeRuta55PayloadWithDiagnostics(
     else draftsCount += 1;
 
     const categoryEs = asStr(row.category_es);
-    const locations = locationsByProgram.get(programId) ?? [];
+    const rawProgramLocations = locationsByProgram.get(programId) ?? [];
+    const releaseRule = mode === 'production' ? TERRITORIAL_RELEASE_RULES[programId] : undefined;
+    const locations = releaseRule
+      ? (() => {
+          const allowed = releaseRule.allowedJurisdictions;
+          const kept = rawProgramLocations
+            .filter((l) => allowed.includes(l.jurisdiction.toUpperCase()))
+            .map((l) => {
+              if (releaseRule.localAreaOnly && programId === 'OAA_MEALS') {
+                return {
+                  ...l,
+                  areaOrAgency:
+                    l.areaOrAgency && l.areaOrAgency.toLowerCase().includes('osceola')
+                      ? l.areaOrAgency
+                      : 'Osceola Council on Aging (Condado de Osceola, FL únicamente)',
+                  scope: 'Condado de Osceola, FL',
+                };
+              }
+              return l;
+            });
+          // If a federal US-50+DC program (e.g. RET, SSDI, LIFE, PASS, SURV) lacks an explicit FL row,
+          // scope its US-50+DC entry strictly to FL so FL works while NY/TX/NJ remain excluded.
+          if (allowed.includes('FL') && !kept.some((l) => l.jurisdiction.toUpperCase() === 'FL')) {
+            const fedRow = rawProgramLocations.find((l) =>
+              ['US-50+DC', 'US_50_DC', 'ALL_STATES', 'FED'].includes(l.jurisdiction.toUpperCase())
+            );
+            if (fedRow) {
+              kept.unshift({
+                ...fedRow,
+                jurisdiction: 'FL',
+                scope: fedRow.scope || 'Federal / Florida',
+              });
+            }
+          }
+          return kept;
+        })()
+      : rawProgramLocations;
     const eligibility = eligibilityByProgram.get(programId) ?? null;
     const funding = fundingByProgram.get(programId) ?? [];
     const homeowners = homeownersByProgram.get(programId) ?? [];
@@ -599,6 +662,19 @@ export function normalizeRuta55PayloadWithDiagnostics(
       organization,
       sources,
       guideSections: (guidesByProgram.get(programId) ?? [])
+        .filter((g) => {
+          if (!releaseRule) return true;
+          if (!releaseRule.allowedJurisdictions.includes(g.jurisdiction.toUpperCase())) {
+            return false;
+          }
+          if (
+            releaseRule.allowedGuideVariants &&
+            !releaseRule.allowedGuideVariants.includes(g.guideVariant)
+          ) {
+            return false;
+          }
+          return true;
+        })
         .slice()
         .sort((a, b) => a.sectionKey.localeCompare(b.sectionKey)),
     });

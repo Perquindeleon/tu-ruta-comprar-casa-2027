@@ -30,6 +30,20 @@ export const RUTA55_CONFIG = {
   highContrastStorageKey: 'tu_ruta_55_high_contrast',
   textScaleStorageKey: 'tu_ruta_55_text_scale',
   alertsEnabled: false, // Phase 1: architecture prepared, email sending disabled
+  formsPublicEnabled:
+    (
+      (typeof import.meta !== 'undefined' &&
+        (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+          ?.VITE_RUTA55_FORMS_ENABLED) ||
+      'false'
+    ).toLowerCase() === 'true',
+  statsPublicEnabled:
+    (
+      (typeof import.meta !== 'undefined' &&
+        (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+          ?.VITE_RUTA55_STATS_ENABLED) ||
+      'false'
+    ).toLowerCase() === 'true',
   palette: {
     navy: '#0C2339',
     teal: '#006A64',

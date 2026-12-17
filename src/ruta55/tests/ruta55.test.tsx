@@ -411,7 +411,7 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
         <Ruta55App
           onBackToMainHub={vi.fn()}
           initialPrograms={SYNTHETIC_PROGRAMS}
-          initialMode="production"
+          initialMode="preview"
           initialPathname="/tu-ruta-55/favoritos"
         />
       </LanguageProvider>
