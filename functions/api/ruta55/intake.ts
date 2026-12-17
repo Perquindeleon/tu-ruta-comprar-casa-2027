@@ -1,3 +1,8 @@
+import {
+  sendTransactionalEmail,
+  type EmailConfigEnv,
+} from '../../lib/ruta55/emailService';
+
 export interface D1PreparedStatement {
   bind: (...args: unknown[]) => {
     run: () => Promise<{ success?: boolean; meta?: { changes?: number } }>;
@@ -10,7 +15,7 @@ export interface Ruta55D1Database {
   prepare: (sql: string) => D1PreparedStatement;
 }
 
-interface IntakeEnv {
+interface IntakeEnv extends EmailConfigEnv {
   RUTA55_FORMS_ENABLED?: string;
   RUTA55_EMAIL_ENCRYPTION_KEY?: string;
   RUTA55_DB?: Ruta55D1Database;
@@ -89,6 +94,39 @@ export async function handleRuta55IntakeRequest(
 ): Promise<Response> {
   const formsEnabled = env.RUTA55_FORMS_ENABLED?.trim().toLowerCase() === 'true';
 
+  // Double opt-in confirmation endpoint: GET /api/ruta55/intake?confirm=<token>
+  if (request.method === 'GET') {
+    if (!formsEnabled) {
+      return json({
+        ok: true,
+        confirmed: false,
+        status: 'forms_disabled',
+      });
+    }
+    if (!env.RUTA55_DB) {
+      return json({ ok: false, error: 'Database RUTA55_DB is not configured.' }, 503);
+    }
+    const token = (new URL(request.url).searchParams.get('confirm') || '').trim();
+    if (token.length < 16) {
+      return json({ ok: false, error: 'Invalid confirmation token.' }, 400);
+    }
+    const tokenHash = await sha256Hex(token);
+    const res = await env.RUTA55_DB.prepare(
+      `UPDATE ruta55_alert_subscribers
+       SET status = 'active', confirmation_token_hash = NULL, updated_at = datetime('now')
+       WHERE confirmation_token_hash = ? AND status = 'pending_verification'`
+    )
+      .bind(tokenHash)
+      .run();
+    if (res.success === false) {
+      return json({ ok: false, error: 'Confirmation update failed.' }, 500);
+    }
+    if ((res.meta?.changes ?? 0) < 1) {
+      return json({ ok: false, confirmed: false, error: 'Token invalid or already used.' }, 404);
+    }
+    return json({ ok: true, confirmed: true, status: 'active' });
+  }
+
   if (request.method === 'DELETE') {
     if (!formsEnabled) {
       return json({
@@ -118,7 +156,19 @@ export async function handleRuta55IntakeRequest(
     if (res.success === false) {
       return json({ ok: false, error: 'Failed to process removal request.' }, 500);
     }
-    return json({ ok: true, unsubscribed: true, changes: res.meta?.changes ?? 0 });
+    const emailResult = await sendTransactionalEmail(env, {
+      to: email,
+      fromKind: 'alerts',
+      template: 'unsubscribe_confirmation',
+      lang: 'es',
+      params: {},
+    });
+    return json({
+      ok: true,
+      unsubscribed: true,
+      changes: res.meta?.changes ?? 0,
+      emailSent: emailResult.sent,
+    });
   }
 
   if (request.method !== 'POST') {
@@ -242,7 +292,27 @@ export async function handleRuta55IntakeRequest(
       if (writeRes.success === false || (writeRes.meta?.changes ?? 1) < 1) {
         return json({ ok: false, stored: false, error: 'Database write failed.' }, 500);
       }
-      return json({ ok: true, stored: true, status: 'pending_verification' }, 201);
+      const baseUrl = (env.PUBLIC_BASE_URL || new URL(request.url).origin).replace(/\/+$/, '');
+      const emailResult = await sendTransactionalEmail(env, {
+        to: body.email!,
+        fromKind: 'alerts',
+        template: 'subscription_confirmation',
+        lang,
+        params: {
+          confirmUrl: `${baseUrl}/api/ruta55/intake?confirm=${encodeURIComponent(confirmationToken)}`,
+          unsubscribeUrl: `${baseUrl}/api/ruta55/intake?email=${encodeURIComponent(body.email!)}`,
+          jurisdiction: body.jurisdiction,
+        },
+      });
+      return json(
+        {
+          ok: true,
+          stored: true,
+          status: 'pending_verification',
+          emailSent: emailResult.sent,
+        },
+        201
+      );
     }
 
     if (body.kind === 'missing_help') {
@@ -307,6 +377,27 @@ export async function handleRuta55IntakeRequest(
       .run();
     if (writeRes.success === false || (writeRes.meta?.changes ?? 1) < 1) {
       return json({ ok: false, stored: false, error: 'Database write failed.' }, 500);
+    }
+    if (body.email && body.consentGranted) {
+      await sendTransactionalEmail(env, {
+        to: body.email.trim(),
+        fromKind: 'contact',
+        template: 'contact_confirmation',
+        lang,
+        params: {},
+      });
+    }
+    if (env.SUPPORT_EMAIL?.trim()) {
+      await sendTransactionalEmail(env, {
+        to: env.SUPPORT_EMAIL.trim(),
+        fromKind: 'support',
+        template: 'admin_request_notification',
+        lang: 'es',
+        params: {
+          requestType: 'general_contact',
+          requestTopic: body.topic || 'general',
+        },
+      });
     }
     return json({ ok: true, stored: true, status: 'recorded' }, 201);
   } catch {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BarChart3, Calendar, RefreshCw } from 'lucide-react';
+import { BarChart3, Calendar, Download, RefreshCw } from 'lucide-react';
 import type { Ruta55Language } from '../types';
 
 interface StatsResponse {
@@ -18,6 +18,10 @@ interface StatsResponse {
   }>;
   metrics: {
     visits: number;
+    previousPeriodVisits?: number;
+    growthPct?: number | null;
+    confirmedSubscriptions?: number;
+    pendingRequests?: number;
     topProgramsViewed: Record<string, number>;
     topCategoriesSearched: Record<string, number>;
     zeroResultCategories: Record<string, number>;
@@ -48,6 +52,10 @@ const SYNTHETIC_DEMO_STATS: StatsResponse = {
   ],
   metrics: {
     visits: 387,
+    previousPeriodVisits: 310,
+    growthPct: 25,
+    confirmedSubscriptions: 42,
+    pendingRequests: 7,
     topProgramsViewed: { SNAP: 124, MEDICARE: 98, RET: 71, SHIP: 54, LIFE: 40 },
     topCategoriesSearched: {
       alimentacion: 146,
@@ -211,6 +219,48 @@ export const PrivateStatsDashboard: React.FC<{ lang: Ruta55Language }> = ({ lang
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
             <span>{isEn ? 'Refresh' : 'Consultar'}</span>
           </button>
+
+          {activeData && (
+            <button
+              type="button"
+              onClick={() => {
+                const rows: string[] = [
+                  'section,key,value',
+                  `summary,visits,${activeData.metrics.visits}`,
+                  `summary,growth_pct,${activeData.metrics.growthPct ?? ''}`,
+                  `summary,confirmed_subscriptions,${activeData.metrics.confirmedSubscriptions ?? 0}`,
+                  `summary,pending_requests,${activeData.metrics.pendingRequests ?? 0}`,
+                  `summary,pdf_downloads,${activeData.metrics.pdfDownloads}`,
+                  ...activeData.dailySeries.map(
+                    (d) => `daily_visits,${d.date},${d.visits}`
+                  ),
+                  ...Object.entries(activeData.metrics.topProgramsViewed).map(
+                    ([k, v]) => `program_view,${k},${v}`
+                  ),
+                  ...Object.entries(activeData.metrics.topCategoriesSearched).map(
+                    ([k, v]) => `category_search,${k},${v}`
+                  ),
+                  ...Object.entries(activeData.metrics.selectedJurisdictions).map(
+                    ([k, v]) => `jurisdiction,${k},${v}`
+                  ),
+                  ...Object.entries(activeData.metrics.zeroResultCategories).map(
+                    ([k, v]) => `zero_result_category,${k},${v}`
+                  ),
+                ];
+                const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ruta55-stats-${activeData.from}-${activeData.to}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+              className="min-h-[38px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#006A64]/30 bg-[#E8F4F1] text-[#006A64] text-xs font-extrabold cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{isEn ? 'Export CSV' : 'Exportar CSV'}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -237,12 +287,18 @@ export const PrivateStatsDashboard: React.FC<{ lang: Ruta55Language }> = ({ lang
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/10 p-3">
               <p className="text-[11px] font-bold text-[#486375] uppercase">
                 {isEn ? 'Visits' : 'Visitas'}
               </p>
               <p className="text-xl font-extrabold text-[#0C2339]">{activeData.metrics.visits}</p>
+              {activeData.metrics.growthPct !== null && activeData.metrics.growthPct !== undefined && (
+                <p className="text-[11px] font-bold text-[#006A64]">
+                  {activeData.metrics.growthPct >= 0 ? '+' : ''}
+                  {activeData.metrics.growthPct}% {isEn ? 'vs prev' : 'vs ant.'}
+                </p>
+              )}
             </div>
             <div className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/10 p-3">
               <p className="text-[11px] font-bold text-[#486375] uppercase">
@@ -250,6 +306,22 @@ export const PrivateStatsDashboard: React.FC<{ lang: Ruta55Language }> = ({ lang
               </p>
               <p className="text-xl font-extrabold text-[#006A64]">
                 {activeData.metrics.pdfDownloads}
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/10 p-3">
+              <p className="text-[11px] font-bold text-[#486375] uppercase">
+                {isEn ? 'Confirmed Alerts' : 'Suscripciones'}
+              </p>
+              <p className="text-xl font-extrabold text-[#0C2339]">
+                {activeData.metrics.confirmedSubscriptions ?? 0}
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/10 p-3">
+              <p className="text-[11px] font-bold text-[#486375] uppercase">
+                {isEn ? 'Pending Requests' : 'Solicitudes pend.'}
+              </p>
+              <p className="text-xl font-extrabold text-[#0C2339]">
+                {activeData.metrics.pendingRequests ?? 0}
               </p>
             </div>
             <div className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/10 p-3">

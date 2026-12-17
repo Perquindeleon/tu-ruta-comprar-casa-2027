@@ -10,6 +10,11 @@ import { ProgramDetailPage } from '../pages/ProgramDetailPage';
 import { getRuta55Copy } from '../i18n/translations';
 import { evaluateProgramGuidance } from '../utils/eligibilityRules';
 import { filterAndSortPrograms, programMatchesJurisdiction } from '../utils/filterEngine';
+import {
+  renderBilingualEmailTemplate,
+  sendTransactionalEmail,
+} from '../../../functions/lib/ruta55/emailService';
+import { handleRuta55IntakeRequest } from '../../../functions/api/ruta55/intake';
 
 describe('FASE 19 — Simulación Real (Copia íntegra sin pre-filtrar de Google Sheets)', () => {
   const { programs } = normalizeRuta55PayloadWithDiagnostics(
@@ -142,5 +147,58 @@ describe('FASE 19 — Simulación Real (Copia íntegra sin pre-filtrar de Google
     );
     expect(detailEn).toContain('Important editorial note:');
     expect(detailEn).toContain('MyACCESS');
+  });
+
+  it('verifies all 14 bilingual observations from real sheet structure and tests Resend + double opt-in', async () => {
+    const obsPrograms = programs.filter(
+      (p) => p.editorialStatus === 'APROBADO_CON_OBSERVACIONES'
+    );
+    expect(obsPrograms).toHaveLength(7);
+    for (const p of obsPrograms) {
+      expect(p.publicObservationEs && p.publicObservationEs.trim().length > 0).toBe(true);
+      expect(p.publicObservationEn && p.publicObservationEn.trim().length > 0).toBe(true);
+    }
+
+    // Resend templates ES & EN
+    const subEs = renderBilingualEmailTemplate('subscription_confirmation', 'es', {
+      confirmUrl: 'https://perquindeleon.com/tu-ruta-55/confirm?t=abc',
+      unsubscribeUrl: 'https://perquindeleon.com/tu-ruta-55/unsub',
+    });
+    expect(subEs.subject).toContain('Confirma');
+    expect(subEs.html).toContain('doble confirmación');
+
+    const alertEn = renderBilingualEmailTemplate('new_program_alert', 'en', {
+      jurisdiction: 'FL',
+      programTitles: ['LIHEAP — Energy Assistance'],
+    });
+    expect(alertEn.subject).toContain('FL');
+    expect(alertEn.html).toContain('LIHEAP');
+
+    // Never sends when RUTA55_EMAIL_ENABLED is false
+    const disabledSend = await sendTransactionalEmail(
+      { RUTA55_EMAIL_ENABLED: 'false' },
+      { to: 'test@example.com', template: 'contact_confirmation', lang: 'es', params: {} }
+    );
+    expect(disabledSend.sent).toBe(false);
+    expect(disabledSend.provider).toBe('disabled');
+
+    // Double opt-in confirmation endpoint with synthetic DB
+    const mockDb = {
+      prepare: () => ({
+        bind: () => ({
+          run: async () => ({ success: true, meta: { changes: 1 } }),
+          first: async () => null,
+          all: async () => ({ results: [] }),
+        }),
+      }),
+    };
+    const confirmRes = await handleRuta55IntakeRequest(
+      new Request('https://perquindeleon.com/api/ruta55/intake?confirm=1234567890abcdef1234'),
+      { RUTA55_FORMS_ENABLED: 'true', RUTA55_DB: mockDb }
+    );
+    expect(confirmRes.status).toBe(200);
+    const confirmJson = (await confirmRes.json()) as { confirmed: boolean; status: string };
+    expect(confirmJson.confirmed).toBe(true);
+    expect(confirmJson.status).toBe('active');
   });
 });
