@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, Calculator, CheckSquare, HelpCircle, BookOpen, Download, Globe, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Menu, X, Calculator, CheckSquare, HelpCircle, BookOpen, Download, Globe, RotateCcw } from 'lucide-react';
 import { APP_CONFIG } from '../data/config';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleResetTrigger = onOpenResetModal || onResetSession;
 
   const navItems = [
-    { id: 'inicio', label: isEn ? 'Home' : 'Inicio' },
+    { id: 'inicio', label: isEn ? 'Purchase summary' : 'Resumen de compra' },
     { id: 'diagnostico', label: isEn ? 'My Assessment' : 'Mi Diagnóstico', icon: HelpCircle },
     { id: 'calculadora', label: isEn ? 'Calculator' : 'Calculadora', icon: Calculator },
     { id: 'checklist', label: isEn ? 'My Checklist' : 'Mi Checklist', icon: CheckSquare },
@@ -45,23 +45,35 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <nav className="sticky top-0 z-50 bg-[#102C46] text-white shadow-md">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
-        <div className="flex items-center justify-between gap-2 min-h-[4.5rem] py-1.5">
-          {/* Brand Logo & Name */}
-          <div 
-            onClick={() => handleNavClick('inicio')}
-            className="flex items-center space-x-2.5 shrink-0 cursor-pointer py-1.5 focus:outline-none focus:ring-2 focus:ring-[#C7E7A4] rounded-lg px-1.5"
-          >
-            <div className="w-9 h-9 xl:w-10 xl:h-10 shrink-0 rounded-lg bg-gradient-to-br from-[#2B7A55] to-[#102C46] border border-[#C7E7A4]/30 flex items-center justify-center font-bold text-base xl:text-lg text-[#C7E7A4] shadow-sm">
-              PL
-            </div>
-            <div>
-              <span className="font-extrabold tracking-wide text-sm xl:text-base block text-white leading-tight whitespace-nowrap">
-                {APP_CONFIG.brandName}
-              </span>
-              <span className="text-[11px] xl:text-xs text-[#C7E7A4] font-medium block whitespace-nowrap">
-                {isEn ? 'Your 2027 Roadmap' : 'Tu Ruta 2027'}
-              </span>
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 min-h-[4.5rem] py-2">
+          {/* Brand Logo & Name + 1-tap Home Link */}
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="/"
+              className="flex items-center space-x-2 shrink-0 cursor-pointer py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] rounded-lg px-1"
+            >
+              <img
+                src="/perquin-portrait.webp"
+                alt="Perquin de León"
+                className="w-9 h-9 xl:w-10 xl:h-10 shrink-0 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-sm"
+              />
+              <div>
+                <span className="font-extrabold tracking-wide text-sm xl:text-base block text-white leading-tight whitespace-nowrap">
+                  {APP_CONFIG.brandName}
+                </span>
+                <span className="text-[11px] xl:text-xs text-[#C7E7A4] font-medium block whitespace-nowrap">
+                  {isEn ? 'Homebuying 2027' : 'Comprar Casa 2027'}
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="/"
+              className="inline-flex items-center gap-1 min-h-[44px] px-2.5 py-1.5 rounded-lg bg-[#0B1E30] hover:bg-[#1C4368] border border-[#F4AB24]/40 text-xs font-extrabold text-[#F4AB24] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{isEn ? "Perquin’s home" : 'Inicio de Perquin'}</span>
+            </a>
           </div>
 
           {/* Desktop Navigation Links */}

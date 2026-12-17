@@ -380,4 +380,52 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     );
     expect(cardEn).toContain('All 50 states + D.C.');
   });
+
+  it('isolates the 11 new NY/NJ/TX programs (PEP-021) strictly to their respective states without code changes', () => {
+    const nyNjTxPayload = {
+      Programs: [
+        { program_id: 'NY-EPIC', category_es: 'Medicamentos y salud', name_official: 'EPIC', summary_es: 'NY EPIC', summary_en: 'NY EPIC', review_status: 'APROBADO', start_url: 'https://www.health.ny.gov/health_care/epic/' },
+        { program_id: 'NY-NYC-SCRIE', category_es: 'Vivienda', name_official: 'SCRIE', summary_es: 'NYC SCRIE', summary_en: 'NYC SCRIE', review_status: 'APROBADO_CON_OBSERVACIONES', public_observation_es: 'No paga atrasos.', public_observation_en: 'Does not pay arrears.', start_url: 'https://www.nyc.gov/site/rentfreeze/apply/rent-freeze-program-updates.page' },
+        { program_id: 'NY-MTA-REDUCED-FARE', category_es: 'Transporte', name_official: 'MTA', summary_es: 'MTA', summary_en: 'MTA', review_status: 'APROBADO_CON_OBSERVACIONES', public_observation_es: 'Presencial o correo.', public_observation_en: 'In person or mail.', start_url: 'https://www.mta.info/fares-tolls/subway-bus/reduced-fare' },
+        { program_id: 'NY-NYC-SCHE', category_es: 'Vivienda', name_official: 'SCHE', summary_es: 'NYC SCHE', summary_en: 'NYC SCHE', review_status: 'APROBADO_CON_OBSERVACIONES', public_observation_es: 'No es efectivo.', public_observation_en: 'Not cash.', start_url: 'https://www.nyc.gov/site/finance/property/landlords-sche.page' },
+        { program_id: 'NJ-PAAD', category_es: 'Medicamentos y salud', name_official: 'PAAD', summary_es: 'NJ PAAD', summary_en: 'NJ PAAD', review_status: 'APROBADO_CON_OBSERVACIONES', public_observation_es: 'Requiere Parte D.', public_observation_en: 'Requires Part D.', start_url: 'https://www.nj.gov/humanservices/doas/assistance/njsave/' },
+        { program_id: 'NJ-LIFELINE-UTILITY', category_es: 'Energía y agua', name_official: 'Lifeline Utility', summary_es: 'NJ Lifeline', summary_en: 'NJ Lifeline', review_status: 'APROBADO', start_url: 'https://www.nj.gov/humanservices/doas/services/l-p/lifeline-utility/' },
+        { program_id: 'NJ-TRANSIT-REDUCED-FARE', category_es: 'Transporte', name_official: 'NJ TRANSIT', summary_es: 'NJ TRANSIT', summary_en: 'NJ TRANSIT', review_status: 'APROBADO', start_url: 'https://www.njtransit.com/seniors' },
+        { program_id: 'TX-HOMESTEAD-65-DISABILITY', category_es: 'Vivienda', name_official: 'TX Homestead', summary_es: 'TX Homestead', summary_en: 'TX Homestead', review_status: 'APROBADO_CON_OBSERVACIONES', public_observation_es: 'No es efectivo.', public_observation_en: 'Not cash.', start_url: 'https://comptroller.texas.gov/taxes/property-tax/exemptions/' },
+        { program_id: 'TX-HARRIS-HEALTH-FAP', category_es: 'Medicamentos y salud', name_official: 'Harris Health', summary_es: 'Harris Health', summary_en: 'Harris Health', review_status: 'APROBADO_CON_OBSERVACIONES', public_observation_es: 'Solo condado Harris.', public_observation_en: 'Harris County only.', start_url: 'https://www.harrishealth.org/access-care-hh/eligibility' },
+        { program_id: 'TX-KIDNEY-HEALTH-CARE', category_es: 'Medicamentos y salud', name_official: 'Kidney Health Care', summary_es: 'TX KHC', summary_en: 'TX KHC', review_status: 'APROBADO_CON_OBSERVACIONES', public_observation_es: 'Vía trabajador social.', public_observation_en: 'Via social worker.', start_url: 'https://www.hhs.texas.gov/services/health/chronic-kidney-disease/kidney-health-care' },
+        { program_id: 'TX-HOUSTON-METRO-SENIOR', category_es: 'Transporte', name_official: 'Houston METRO', summary_es: 'Houston METRO', summary_en: 'Houston METRO', review_status: 'APROBADO', start_url: 'https://www.ridemetro.org/fares/all-about-fares' },
+      ],
+      Locations: [
+        { program_id: 'NY-EPIC', jurisdiction: 'NY', scope: 'REFERENCIA_LOCAL', applications: 'TODO_EL_AÑO' },
+        { program_id: 'NY-NYC-SCRIE', jurisdiction: 'NY', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'NY-MTA-REDUCED-FARE', jurisdiction: 'NY', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'NY-NYC-SCHE', jurisdiction: 'NY', scope: 'REFERENCIA_LOCAL', applications: 'SEGÚN_PERÍODO' },
+        { program_id: 'NJ-PAAD', jurisdiction: 'NJ', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'NJ-LIFELINE-UTILITY', jurisdiction: 'NJ', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'NJ-TRANSIT-REDUCED-FARE', jurisdiction: 'NJ', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'TX-HOMESTEAD-65-DISABILITY', jurisdiction: 'TX', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'TX-HARRIS-HEALTH-FAP', jurisdiction: 'TX', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'TX-KIDNEY-HEALTH-CARE', jurisdiction: 'TX', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+        { program_id: 'TX-HOUSTON-METRO-SENIOR', jurisdiction: 'TX', scope: 'REFERENCIA_LOCAL', applications: 'SOLICITUD_CONTINUA' },
+      ],
+    };
+
+    const out = normalizeRuta55PayloadWithDiagnostics(nyNjTxPayload, 'production');
+    expect(out.programs).toHaveLength(11);
+
+    const nyIds = filterAndSortPrograms(out.programs, { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'NY' }, 'production', 'es').map((p) => p.programId).sort();
+    expect(nyIds).toEqual(['NY-EPIC', 'NY-MTA-REDUCED-FARE', 'NY-NYC-SCHE', 'NY-NYC-SCRIE']);
+
+    const njIds = filterAndSortPrograms(out.programs, { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'NJ' }, 'production', 'es').map((p) => p.programId).sort();
+    expect(njIds).toEqual(['NJ-LIFELINE-UTILITY', 'NJ-PAAD', 'NJ-TRANSIT-REDUCED-FARE']);
+
+    const txIds = filterAndSortPrograms(out.programs, { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'TX' }, 'production', 'es').map((p) => p.programId).sort();
+    expect(txIds).toEqual(['TX-HARRIS-HEALTH-FAP', 'TX-HOMESTEAD-65-DISABILITY', 'TX-HOUSTON-METRO-SENIOR', 'TX-KIDNEY-HEALTH-CARE']);
+
+    // Zero leakage to FL, PR, or PA
+    expect(filterAndSortPrograms(out.programs, { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'FL' }, 'production', 'es')).toHaveLength(0);
+    expect(filterAndSortPrograms(out.programs, { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'PR' }, 'production', 'es')).toHaveLength(0);
+    expect(filterAndSortPrograms(out.programs, { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'PA' }, 'production', 'es')).toHaveLength(0);
+  });
 });

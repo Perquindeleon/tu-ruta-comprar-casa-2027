@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -6,6 +6,7 @@ import {
   Globe,
   Home,
   Mail,
+  Play,
   ShieldCheck,
   TrendingUp,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 }) => {
   const { lang, setLang } = useLanguage();
   const isEn = lang === 'en';
+  const [videoOpen, setVideoOpen] = useState(false);
 
   React.useEffect(() => {
     document.title = isEn
@@ -33,38 +35,49 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
   const tools = [
     {
       id: 'ruta55',
-      badge: isEn ? 'FEATURED · FREE RESOURCE' : 'DESTACADO · RECURSO GRATUITO',
-      title: isEn ? 'Your Path 55+' : 'Tu Ruta 55+',
+      badge: isEn ? 'FEATURED · FREE DIRECTORY' : 'DESTACADO · DIRECTORIO GRATUITO',
+      problemTitle: isEn ? 'I want to find benefits' : 'Quiero encontrar ayudas',
+      toolName: isEn ? 'Your Path 55+' : 'Tu Ruta 55+',
       path: '/tu-ruta-55' as const,
-      shortNote: isEn ? 'Direct shortcut: /55' : 'Acceso corto: /55',
+      shortNote: isEn ? 'Shortcut: /55' : 'Acceso corto: /55',
       desc: isEn
         ? 'Discover free assistance programs for food, utilities, healthcare, medications, home repairs, and retirement for adults 55+.'
         : 'Descubre programas gratuitos para alimentos, electricidad, salud, medicamentos, reparaciones y retiro para personas de 55 años o más.',
-      cta: isEn ? 'Explore Your Path 55+ →' : 'Explorar Tu Ruta 55+ →',
+      cta: isEn ? 'Find benefits →' : 'Buscar ayudas →',
       icon: <Compass className="w-6 h-6 text-[#006A64]" aria-hidden="true" />,
       featured: true,
     },
     {
       id: 'comprar-casa',
       badge: isEn ? 'HOMEBUYING 2027' : 'COMPRA DE VIVIENDA',
-      title: isEn ? 'Your Path to Buying a Home in 2027' : 'Tu Ruta para Comprar Casa en 2027',
+      problemTitle: isEn
+        ? 'I want to calculate my homebuying costs'
+        : 'Quiero calcular cuánto me costaría comprar casa',
+      toolName: isEn
+        ? 'Your Path to Buying a Home in 2027'
+        : 'Tu Ruta para Comprar Casa en 2027',
       path: '/comprar-casa' as const,
       shortNote: '/comprar-casa',
       desc: isEn
         ? 'Interactive mortgage calculator, down payment assistance programs in Florida, and builder incentives.'
         : 'Calculadora hipotecaria interactiva, programas de ayuda para el down payment en Florida e incentivos de constructoras.',
-      cta: isEn ? 'Open Homebuying Tool →' : 'Ir a Comprar Casa →',
+      cta: isEn ? 'Open calculator →' : 'Abrir calculadora →',
       icon: <Home className="w-6 h-6 text-[#0C2339]" aria-hidden="true" />,
       featured: false,
     },
     {
       id: 'plan50',
       badge: isEn ? 'FINANCIAL PLANNING' : 'PLANIFICACIÓN 50+',
-      title: isEn ? 'Financial Survival Plan 50+' : 'Plan de Supervivencia Financiera 50+',
+      problemTitle: isEn
+        ? 'I want to know how long my savings would last'
+        : 'Quiero saber cuánto durarían mis ahorros',
+      toolName: isEn
+        ? 'Financial Survival Plan 50+'
+        : 'Plan de Supervivencia Financiera 50+',
       path: '/plan-financiero-50' as const,
       shortNote: '/plan-financiero-50',
       desc: isEn
-        ? 'Practical diagnostic and action roadmap to protect your finances, housing, and cash flow after age 50.'
+        ? 'Practical diagnosis and action plan to protect your cash flow, housing, and retirement after age 50.'
         : 'Diagnóstico práctico y hoja de ruta para proteger tus finanzas, vivienda y flujo de efectivo después de los 50.',
       cta: isEn ? 'Open Plan 50+ →' : 'Abrir Plan 50+ →',
       icon: <TrendingUp className="w-6 h-6 text-[#0C2339]" aria-hidden="true" />,
@@ -73,11 +86,16 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
     {
       id: 'realtors',
       badge: isEn ? 'PROFESSIONALS' : 'PROFESIONALES',
-      title: isEn ? 'Web & Content for Realtors' : 'Web y Contenido para Realtors',
+      problemTitle: isEn
+        ? 'I’m a realtor and need a website'
+        : 'Soy realtor y necesito una web',
+      toolName: isEn
+        ? 'Web & Content for Realtors'
+        : 'Web y Contenido para Realtors',
       path: '/formulario' as const,
       shortNote: '/formulario',
       desc: isEn
-        ? 'Professional portal for real estate agents to request custom buyer guides and educational tools.'
+        ? 'Professional portal for real estate agents with educational proposals and personalized digital content.'
         : 'Portal profesional para agentes inmobiliarios con propuestas educativas y contenido personalizado.',
       cta: isEn ? 'Go to Realtor Portal →' : 'Ir al Portal Realtors →',
       icon: <Building2 className="w-6 h-6 text-[#0C2339]" aria-hidden="true" />,
@@ -87,13 +105,16 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFBF8] text-[#0C2339]">
-      {/* Solid Opaque Header */}
+      {/* Unified Header */}
       <header className="sticky top-0 z-40 bg-[#FAFBF8] border-b border-[#0C2339]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="flex items-center gap-3.5 text-left cursor-pointer group"
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/');
+            }}
+            className="flex items-center gap-3.5 text-left group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <img
               src="/perquin-portrait.webp"
@@ -108,56 +129,68 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 perquindeleon.com
               </span>
             </div>
-          </button>
+          </a>
 
           <nav
             aria-label={isEn ? 'Primary navigation' : 'Navegación principal'}
             className="hidden md:flex items-center gap-2"
           >
-            <button
-              type="button"
-              onClick={() => onNavigate('/tu-ruta-55')}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F4AB24] text-[#0C2339] text-sm font-extrabold cursor-pointer"
+            <a
+              href="/tu-ruta-55"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/tu-ruta-55');
+              }}
+              className="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl bg-[#F4AB24] text-[#0C2339] text-sm font-extrabold"
             >
               {isEn ? 'Your Path 55+' : 'Tu Ruta 55+'}
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/comprar-casa')}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold cursor-pointer"
+            </a>
+            <a
+              href="/comprar-casa"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/comprar-casa');
+              }}
+              className="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold"
             >
-              {isEn ? 'Buy a Home' : 'Comprar Casa'}
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/plan-financiero-50')}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold cursor-pointer"
+              {isEn ? 'Homebuying 2027' : 'Comprar Casa'}
+            </a>
+            <a
+              href="/plan-financiero-50"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/plan-financiero-50');
+              }}
+              className="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold"
             >
               {isEn ? 'Plan 50+' : 'Plan 50+'}
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/formulario')}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold cursor-pointer"
+            </a>
+            <a
+              href="/formulario"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/formulario');
+              }}
+              className="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold"
             >
-              Realtors
-            </button>
+              {isEn ? 'Realtors' : 'Realtors'}
+            </a>
           </nav>
 
           <button
             type="button"
             onClick={() => setLang(isEn ? 'es' : 'en')}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0C2339] text-[#F4AB24] text-sm font-extrabold cursor-pointer shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0C2339] text-white text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
-            <Globe className="w-4 h-4" aria-hidden="true" />
+            <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
             <span>{isEn ? 'Español' : 'English'}</span>
           </button>
         </div>
       </header>
 
       <main className="flex-1">
-        {/* Featured Hero: Tu Ruta 55+ */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        {/* Hero Featuring Tu Ruta 55+ + 3-Step Legible Demo */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10">
           <div className="bg-white rounded-3xl border-2 border-[#006A64]/25 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#006A64] text-xs font-extrabold uppercase tracking-wider">
@@ -182,25 +215,31 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/tu-ruta-55')}
-                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-base font-extrabold cursor-pointer shadow-xs"
+                <a
+                  href="/tu-ruta-55"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/tu-ruta-55');
+                  }}
+                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-base font-extrabold shadow-xs focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0C2339]"
                 >
                   <span>
                     {isEn ? 'Explore Your Path 55+' : 'Explorar Tu Ruta 55+'}
                   </span>
                   <ArrowRight className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/comprar-casa')}
-                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-[#0C2339]/20 bg-white hover:bg-[#FAFBF8] text-[#0C2339] text-base font-bold cursor-pointer"
+                </a>
+                <a
+                  href="/comprar-casa"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/comprar-casa');
+                  }}
+                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-[#0C2339]/20 bg-white hover:bg-[#FAFBF8] text-[#0C2339] text-base font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24]"
                 >
                   <span>
                     {isEn ? 'Homebuying 2027' : 'Comprar Casa 2027'}
                   </span>
-                </button>
+                </a>
               </div>
             </div>
 
@@ -213,33 +252,38 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           </div>
         </section>
 
-        {/* All Platform Tools (2x2 Grid) */}
+        {/* Problem-First Tool Cards: "¿Qué necesitas resolver hoy?" */}
         <section
           aria-labelledby="perquin-tools-heading"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-6"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-6"
         >
           <div className="space-y-1">
             <h2
               id="perquin-tools-heading"
               className="text-2xl sm:text-3xl font-extrabold text-[#0C2339]"
             >
-              {isEn ? 'Available Platforms & Resources' : 'Plataformas y Recursos Disponibles'}
+              {isEn ? 'What do you need to solve today?' : '¿Qué necesitas resolver hoy?'}
             </h2>
             <p className="text-sm sm:text-base text-[#486375]">
               {isEn
-                ? 'Choose the tool you need today.'
-                : 'Elige la herramienta que necesitas hoy.'}
+                ? 'Choose your goal to go directly to the right free tool.'
+                : 'Elige tu objetivo para ir directamente a la herramienta adecuada.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {tools.map((tool) => (
-              <article
+              <a
                 key={tool.id}
-                className={`rounded-3xl p-6 flex flex-col justify-between gap-5 border-2 transition-shadow ${
+                href={tool.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(tool.path);
+                }}
+                className={`group rounded-3xl p-6 flex flex-col justify-between gap-5 border-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24] ${
                   tool.featured
-                    ? 'bg-white border-[#F4AB24] shadow-md'
-                    : 'bg-white border-[#0C2339]/12 shadow-xs'
+                    ? 'bg-white border-[#F4AB24] shadow-md hover:shadow-lg'
+                    : 'bg-white border-[#0C2339]/12 shadow-xs hover:border-[#006A64] hover:shadow-md'
                 }`}
               >
                 <div className="space-y-3">
@@ -255,28 +299,114 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     </span>
                     {tool.icon}
                   </div>
-                  <h3 className="text-xl font-extrabold text-[#0C2339]">{tool.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C2339] group-hover:text-[#006A64] transition-colors">
+                    {tool.problemTitle}
+                  </h3>
+                  <p className="text-sm font-extrabold text-[#006A64]">
+                    {tool.toolName}
+                  </p>
                   <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
                     {tool.desc}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#0C2339]/10">
-                  <span className="text-xs font-semibold text-[#486375]">{tool.shortNote}</span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(tool.path)}
-                    className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-extrabold cursor-pointer ${
+                <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#0C2339]/10">
+                  <span className="text-xs font-semibold text-[#486375]">
+                    {tool.shortNote}
+                  </span>
+                  <span
+                    className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors ${
                       tool.featured
-                        ? 'bg-[#006A64] hover:bg-[#0C2339] text-white'
-                        : 'bg-[#0C2339] hover:bg-[#006A64] text-white'
+                        ? 'bg-[#006A64] group-hover:bg-[#0C2339] text-white'
+                        : 'bg-[#0C2339] group-hover:bg-[#006A64] text-white'
                     }`}
                   >
                     {tool.cta}
-                  </button>
+                  </span>
                 </div>
-              </article>
+              </a>
             ))}
+          </div>
+        </section>
+
+        {/* Voluntary On-Click Launch Video Section (no rental claims) */}
+        <section
+          aria-labelledby="perquin-video-heading"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12"
+        >
+          <div className="bg-white rounded-3xl border border-[#0C2339]/15 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-center gap-6 justify-between">
+            <div className="space-y-3 max-w-2xl">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF9EC] border border-[#F4AB24]/50 text-xs font-extrabold text-[#0C2339]">
+                {isEn ? '1-MINUTE VIDEO GUIDE' : 'GUÍA EN VIDEO · 1 MINUTO'}
+              </span>
+              <h2
+                id="perquin-video-heading"
+                className="text-2xl sm:text-3xl font-extrabold text-[#0C2339]"
+              >
+                {isEn
+                  ? 'See how Tu Ruta 55+ works step by step'
+                  : 'Mira cómo se usa Tu Ruta 55+ paso a paso'}
+              </h2>
+              <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
+                {isEn
+                  ? 'Press play to watch our short walkthrough with subtitles. Nothing loads until you press play.'
+                  : 'Pulsa el botón para reproducir la guía breve con subtítulos en español. El video solo carga cuando tú decides verlo.'}
+              </p>
+              {!videoOpen && (
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
+                  className="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-[#0C2339] hover:bg-[#006A64] text-white text-sm sm:text-base font-extrabold cursor-pointer shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24]"
+                >
+                  <Play className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
+                  <span>
+                    {isEn ? 'Watch how to use Your Path 55+' : 'Ver cómo se usa Tu Ruta 55+'}
+                  </span>
+                </button>
+              )}
+            </div>
+
+            <div className="w-full md:w-[320px] shrink-0">
+              {!videoOpen ? (
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
+                  aria-label={isEn ? 'Watch how to use Your Path 55+' : 'Ver cómo se usa Tu Ruta 55+'}
+                  className="relative w-full rounded-2xl overflow-hidden border-2 border-[#F4AB24] shadow-md group cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24] bg-[#0C2339]"
+                >
+                  <img
+                    src="/perquin-portrait.webp"
+                    alt="Perquin de León — Ver cómo se usa Tu Ruta 55+"
+                    className="w-full h-52 object-cover object-top grayscale group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-[#0C2339]/35 group-hover:bg-[#0C2339]/25 flex items-center justify-center transition-colors">
+                    <span className="w-14 h-14 rounded-full bg-[#F4AB24] text-[#0C2339] flex items-center justify-center shadow-lg">
+                      <Play className="w-6 h-6 ml-0.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </button>
+              ) : (
+                <div className="rounded-2xl overflow-hidden border-2 border-[#0C2339] bg-black shadow-md">
+                  <video
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="none"
+                    poster="/perquin-portrait.webp"
+                    className="w-full max-h-[420px] mx-auto"
+                  >
+                    <source src="/video/tu-ruta-55-lanzamiento.mp4" type="video/mp4" />
+                    <track
+                      kind="subtitles"
+                      src="/video/tu-ruta-55-lanzamiento.vtt"
+                      srcLang="es"
+                      label="Español"
+                      default
+                    />
+                  </video>
+                </div>
+              )}
+            </div>
           </div>
         </section>
       </main>
@@ -301,20 +431,26 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>info@perquindeleon.com</span>
               </a>
-              <button
-                type="button"
-                onClick={() => onNavigate('/privacidad')}
-                className="text-white/95 hover:text-[#F4AB24] underline cursor-pointer"
+              <a
+                href="/privacidad"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/privacidad');
+                }}
+                className="text-white/95 hover:text-[#F4AB24] underline"
               >
                 {isEn ? 'Privacy & Terms' : 'Privacidad y Términos'}
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/tu-ruta-55')}
-                className="text-white/95 hover:text-[#F4AB24] underline cursor-pointer"
+              </a>
+              <a
+                href="/tu-ruta-55"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/tu-ruta-55');
+                }}
+                className="text-white/95 hover:text-[#F4AB24] underline"
               >
                 {isEn ? 'Your Path 55+' : 'Tu Ruta 55+'}
-              </button>
+              </a>
             </div>
           </div>
 

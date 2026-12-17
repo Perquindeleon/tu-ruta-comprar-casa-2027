@@ -25,22 +25,34 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
           aria-label="Navegación del portal profesional"
           className="no-print max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         >
-          <a
-            href="/formulario"
-            className="flex items-center space-x-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7E7A4] min-h-[44px]"
-          >
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#2B7A55] to-[#102C46] border border-[#C7E7A4]/30 flex items-center justify-center font-bold text-lg text-[#C7E7A4] shadow-sm shrink-0">
-              PL
-            </div>
-            <div>
-              <span className="font-extrabold tracking-wide text-base sm:text-lg block text-white leading-tight">
-                Perquin — Web y Contenido
-              </span>
-              <span className="text-xs text-[#C7E7A4] font-medium block">
-                Portal profesional para realtors
-              </span>
-            </div>
-          </a>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <a
+              href="/"
+              className="flex items-center space-x-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] min-h-[44px]"
+            >
+              <img
+                src="/perquin-portrait.webp"
+                alt="Perquin de León"
+                className="w-10 h-10 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-sm shrink-0"
+              />
+              <div>
+                <span className="font-extrabold tracking-wide text-sm sm:text-base block text-white leading-tight">
+                  Perquin de León
+                </span>
+                <span className="text-[11px] sm:text-xs text-[#C7E7A4] font-medium block">
+                  Perquin — Web y Contenido
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="/"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-extrabold text-[#F4AB24] bg-[#0B1E30] border border-[#F4AB24]/40 hover:bg-[#1C4368] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              <span>Inicio de Perquin</span>
+            </a>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <a

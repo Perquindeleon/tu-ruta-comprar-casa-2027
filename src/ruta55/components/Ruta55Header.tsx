@@ -59,7 +59,12 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
     icon: React.ComponentType<{ className?: string }>;
     badge?: number;
   }> = [
-    { view: 'landing', label: t.nav.home, path: RUTA55_CONFIG.routes.home, icon: Home },
+    {
+      view: 'landing',
+      label: t.nav.home === 'Home' ? 'Your Path 55+ home' : 'Inicio de Tu Ruta 55+',
+      path: RUTA55_CONFIG.routes.home,
+      icon: Home,
+    },
     { view: 'search', label: t.nav.search, path: RUTA55_CONFIG.routes.search, icon: Search },
     {
       view: 'explore',
@@ -109,31 +114,36 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
       {/* Single compact, editorial navigation bar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={onBackToMainHub}
-            aria-label={t.brand.backToHub}
-            title={t.brand.backToHub}
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1 px-2 rounded-xl text-[#0C2339] hover:bg-white border border-transparent hover:border-[#0C2339]/15 text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+          <a
+            href="/"
+            aria-label={t.nav.home === 'Home' ? 'Perquin de León — Perquin’s home' : 'Perquin de León — Inicio de Perquin'}
+            className="flex items-center gap-2 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2 sm:px-2.5 py-1 min-h-[44px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>{t.nav.home === 'Home' ? 'Back' : 'Volver'}</span>
-          </button>
+            <img
+              src="/perquin-portrait.webp"
+              alt="Perquin de León"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover object-top grayscale border border-[#F4AB24] shrink-0"
+            />
+            <span className="hidden md:inline text-xs font-extrabold text-[#0C2339] whitespace-nowrap">
+              Perquin de León
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#006A64] whitespace-nowrap">
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.nav.home === 'Home' ? 'Perquin’s home' : 'Inicio de Perquin'}</span>
+            </span>
+          </a>
 
           <button
             type="button"
             onClick={() => handleNavClick(RUTA55_CONFIG.routes.home)}
-            className="flex items-center gap-2.5 text-left cursor-pointer group min-w-0"
+            className="flex items-center gap-2 text-left cursor-pointer group min-w-0"
             aria-label={t.brand.officialLogoPlaceholder}
           >
             <Ruta55Logo
-              className="h-8 sm:h-10 w-auto max-w-[175px] sm:max-w-[215px] shrink-0"
+              className="h-7 sm:h-9 w-auto max-w-[130px] sm:max-w-[180px] shrink-0"
               alt={t.brand.name}
             />
             <span className="sr-only">{t.brand.name}</span>
-            <span className="hidden xl:block text-xs font-semibold text-[#486375] border-l border-[#0C2339]/15 pl-2.5">
-              {t.brand.subtitle}
-            </span>
           </button>
         </div>
 
