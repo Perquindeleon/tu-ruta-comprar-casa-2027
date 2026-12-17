@@ -22,6 +22,7 @@ import { calculateRealMortgage, calculateRateComparisons } from './utils/calcula
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import {
   extractProposalToken,
+  normalizePathname,
   resolveAppRoute,
   type AppRoute,
 } from './portal/utils/routing';
@@ -37,6 +38,9 @@ const SurvivalPage = lazy(
 );
 const Ruta55App = lazy(
   () => import('./ruta55/components/Ruta55App')
+);
+const PerquinBrandHomePage = lazy(() =>
+  import('./components/PerquinBrandHomePage').then((m) => ({ default: m.PerquinBrandHomePage }))
 );
 
 const PortalLoadingFallback: React.FC = () => (
@@ -579,6 +583,7 @@ const AppRouter: React.FC = () => {
   }, []);
 
   const route: AppRoute = resolveAppRoute(pathname);
+  const isBrandHome = normalizePathname(pathname) === '/';
   const proposalToken =
     route === 'propuesta' ? (extractProposalToken(pathname) ?? '') : '';
 
@@ -594,10 +599,19 @@ const AppRouter: React.FC = () => {
   }, [route]);
 
   const navigateToPortalPath = (
-    targetPath: '/' | '/formulario' | '/privacidad' | '/plan-financiero-50' | '/tu-ruta-55'
+    targetPath:
+      | '/'
+      | '/comprar-casa'
+      | '/formulario'
+      | '/privacidad'
+      | '/plan-financiero-50'
+      | '/tu-ruta-55'
   ) => {
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', targetPath);
+      const nextUrl = window.location.search
+        ? `${targetPath}${window.location.search}`
+        : targetPath;
+      window.history.pushState(null, '', nextUrl);
       setPathname(window.location.pathname);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
@@ -649,6 +663,14 @@ const AppRouter: React.FC = () => {
     return (
       <Suspense fallback={<PortalLoadingFallback />}>
         <Ruta55App onBackToMainHub={() => navigateToPortalPath('/')} />
+      </Suspense>
+    );
+  }
+
+  if (isBrandHome) {
+    return (
+      <Suspense fallback={<PortalLoadingFallback />}>
+        <PerquinBrandHomePage onNavigate={navigateToPortalPath} />
       </Suspense>
     );
   }

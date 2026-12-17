@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { PerquinBrandHomePage } from '../../components/PerquinBrandHomePage';
 import { resolveAppRoute } from '../../portal/utils/routing';
 import { normalizeRuta55PayloadWithDiagnostics } from '../../../functions/lib/ruta55/normalizer';
 import { createEmptyPersonalizedProfile, DEFAULT_QUICK_FILTERS } from '../data/config';
@@ -140,5 +143,40 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     expect(resolveAppRoute('/55')).toBe('ruta55');
     expect(resolveAppRoute('/tu-ruta-55')).toBe('ruta55');
     expect(resolveAppRoute('/comprar-casa')).toBe('buyer');
+  });
+
+  it('renders PerquinBrandHomePage with all existing routes, info@perquindeleon.com, legal notice, and zero BORRADOR leakage in production simulation', () => {
+    const html = renderToStaticMarkup(React.createElement(PerquinBrandHomePage, { onNavigate: () => {} }));
+    expect(html).toContain('info@perquindeleon.com');
+    expect(html).toContain('/tu-ruta-55');
+    expect(html).toContain('/55');
+    expect(html).toContain('/comprar-casa');
+    expect(html).toContain('/plan-financiero-50');
+    expect(html).toContain('/formulario');
+    expect(html).toContain('Privacidad y Términos');
+    expect(html).toContain('No está afiliada ni respaldada por organismos gubernamentales');
+    expect(html).not.toContain('BORRADOR');
+
+    // Verify production normalization excludes any BORRADOR records from public routes
+    const simWithDraft = {
+      ...(rawSimPayload as Record<string, unknown>),
+      Programs: [
+        ...((rawSimPayload as { Programs: Record<string, unknown>[] }).Programs),
+        {
+          program_id: 'DRAFT-LEAK-CHECK',
+          category_es: 'Vivienda',
+          name_official: 'Draft Only Program Should Not Appear',
+          summary_es: 'Solo borrador interno.',
+          allowed_jurisdictions: 'FL',
+          review_status: 'BORRADOR',
+        },
+      ],
+    };
+    const prodOut = normalizeRuta55PayloadWithDiagnostics(
+      simWithDraft as unknown as Parameters<typeof normalizeRuta55PayloadWithDiagnostics>[0],
+      'production'
+    );
+    expect(prodOut.programs.some((p) => p.programId === 'DRAFT-LEAK-CHECK')).toBe(false);
+    expect(prodOut.programs.every((p) => p.reviewStatus !== 'BORRADOR')).toBe(true);
   });
 });

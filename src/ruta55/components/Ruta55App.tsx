@@ -1732,8 +1732,8 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
                     : 'Tu Ruta 55+ es un recurso educativo independiente creado por Perquin de León y no está afiliado ni respaldado por organismos gubernamentales. La elegibilidad y aprobación corresponden exclusivamente a cada entidad oficial.'
                   : footerInfoTopic === 'contact'
                     ? isEn
-                      ? 'To apply or confirm benefits, always use the official phone numbers and websites listed inside each program card. Perquin de León does not process applications on behalf of agencies.'
-                      : 'Para solicitar o confirmar ayudas, utiliza siempre los teléfonos y enlaces oficiales indicados dentro de cada ficha. Perquin de León no tramita solicitudes en nombre de agencias.'
+                      ? 'Public contact: info@perquindeleon.com. To apply or confirm benefits, always use the official phone numbers and websites listed inside each program card. Perquin de León does not process applications on behalf of agencies.'
+                      : 'Contacto público: info@perquindeleon.com. Para solicitar o confirmar ayudas, utiliza siempre los teléfonos y enlaces oficiales indicados dentro de cada ficha. Perquin de León no tramita solicitudes en nombre de agencias.'
                     : footerInfoTopic === 'report'
                       ? isEn
                         ? 'Each program sheet displays its verification date and official source links. Editorial updates are reviewed periodically before public release.'
