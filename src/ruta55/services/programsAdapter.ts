@@ -25,9 +25,10 @@ export async function fetchRuta55Programs({
       : null;
   const qa = mode === 'preview' && searchParams?.get('qa') === '1';
   const qaError = mode === 'preview' && searchParams?.get('qa_error') === '1';
+  const simProd = searchParams?.get('sim_prod') === '1';
   const endpoint = `${RUTA55_CONFIG.apiEndpoint}?mode=${encodeURIComponent(mode)}${
     qa ? '&qa=1' : ''
-  }${qaError ? '&qa_error=1' : ''}${refresh ? '&refresh=1' : ''}`;
+  }${qaError ? '&qa_error=1' : ''}${simProd ? '&sim_prod=1' : ''}${refresh ? '&refresh=1' : ''}`;
 
   try {
     const response = await fetcher(endpoint, {

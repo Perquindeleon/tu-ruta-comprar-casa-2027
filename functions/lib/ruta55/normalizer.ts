@@ -224,7 +224,57 @@ const TERRITORIAL_RELEASE_RULES: Record<
   PASS: { allowedJurisdictions: ['FL', 'PR'] },
   SURV: { allowedJurisdictions: ['FL', 'PR'] },
   MEDICARE: { allowedJurisdictions: ['FL', 'PR'] },
+  'FL-FPL-CARE-TO-SHARE': { allowedJurisdictions: ['FL'] },
+  'FL-OUC-PROJECT-CARE': { allowedJurisdictions: ['FL'] },
+  'REP-FL-005': { allowedJurisdictions: ['FL'], localAreaOnly: 'Orange' },
+  'MED-06-LILLY-CARES': { allowedJurisdictions: ['FL', 'PR'] },
+  'FL-OSCEOLA-FHA': { allowedJurisdictions: ['FL'], localAreaOnly: 'Osceola' },
 };
+
+function resolveDataDrivenReleaseRule(
+  row: Record<string, unknown>,
+  programId: string,
+  rawLocations: ProgramLocation[]
+): { allowedJurisdictions: string[]; allowedGuideVariants?: string[]; localAreaOnly?: string } | null {
+  const sheetJurs = asStr(row.allowed_jurisdictions || row.public_jurisdictions)
+    .split(/[\s,;]+/)
+    .map((s) => s.trim().toUpperCase())
+    .filter(Boolean);
+  const sheetVariants = asStr(row.allowed_guide_variants)
+    .split(/[\s,;]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (sheetJurs.length > 0) {
+    return {
+      allowedJurisdictions: sheetJurs,
+      allowedGuideVariants: sheetVariants.length > 0 ? sheetVariants : undefined,
+      localAreaOnly: asStr(row.local_area_only) || undefined,
+    };
+  }
+
+  if (TERRITORIAL_RELEASE_RULES[programId]) {
+    return TERRITORIAL_RELEASE_RULES[programId];
+  }
+
+  // Dynamic fallback ONLY when the sheet explicitly defines verified, non-generic locations
+  // (never default to national US-50+DC when territorial rules are absent).
+  const explicitVerified = rawLocations
+    .map((l) => l.jurisdiction.trim().toUpperCase())
+    .filter((j, idx) => {
+      if (!j || ['US-50+DC', 'US_50_DC', 'ALL_STATES', 'FED', 'ALL_INCLUDING_PR', 'US_AND_PR'].includes(j)) {
+        return false;
+      }
+      const scope = (rawLocations[idx]?.scope || '').trim().toUpperCase();
+      return scope !== 'EXCLUIDO' && scope !== 'POR_VERIFICAR';
+    });
+
+  if (explicitVerified.length > 0) {
+    return { allowedJurisdictions: Array.from(new Set(explicitVerified)) };
+  }
+
+  return null;
+}
 
 function isGuideSectionPubliclyApproved(sectionReview: string): boolean {
   const s = parseEditorialStatus(sectionReview);
@@ -496,7 +546,18 @@ export function normalizeRuta55PayloadWithDiagnostics(
 
     const categoryEs = asStr(row.category_es);
     const rawProgramLocations = locationsByProgram.get(programId) ?? [];
-    const releaseRule = mode === 'production' ? TERRITORIAL_RELEASE_RULES[programId] : undefined;
+    const releaseRule =
+      mode === 'production'
+        ? resolveDataDrivenReleaseRule(row, programId, rawProgramLocations)
+        : undefined;
+
+    if (mode === 'production' && isApproved && !releaseRule) {
+      validationErrors.push(
+        `Excluido de producción (${programId}): falta alcance territorial público explícitamente autorizado.`
+      );
+      continue;
+    }
+
     const locations = releaseRule
       ? (() => {
           const allowed = releaseRule.allowedJurisdictions;
@@ -579,6 +640,12 @@ export function normalizeRuta55PayloadWithDiagnostics(
       '';
 
     if (mode === 'production') {
+      if (locations.length === 0) {
+        validationErrors.push(
+          `Excluido de producción (${programId}): sin ubicaciones autorizadas tras aplicar reglas territoriales.`
+        );
+        continue;
+      }
       if (
         editorialStatus === 'BORRADOR' ||
         editorialStatus === 'EN_REVISION' ||

@@ -147,7 +147,12 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
     reload,
   } = usePrograms(requestedMode, initialPrograms);
 
-  const mode: DirectoryMode = initialMode ?? serverMode ?? requestedMode;
+  const isSimProd =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('sim_prod') === '1';
+  const mode: DirectoryMode = isSimProd
+    ? 'production'
+    : (initialMode ?? serverMode ?? requestedMode);
 
   const { favoriteIds, toggleFavorite, isFavorite, clearAllFavorites } =
     useFavorites();

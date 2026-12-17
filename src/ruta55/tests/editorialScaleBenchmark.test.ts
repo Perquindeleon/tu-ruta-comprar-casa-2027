@@ -179,8 +179,14 @@ describe('Tu Ruta 55+ — Scale (50/100/500/1000), New Programs, Intake, Stats &
       { program_id: 'SURV', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'SURV', summary_es: 'Sobrevivientes', start_url: 'https://www.ssa.gov/survivor' },
       { program_id: 'MEDICARE', review_status: 'APROBADO_CON_OBSERVACIONES', name_official: 'MEDICARE', summary_es: 'Medicare', start_url: 'https://www.medicare.gov' },
     ];
+    const nineLocations = nineIdsWithoutObservationCols.map((p) => ({
+      program_id: p.program_id,
+      jurisdiction: 'FL',
+      scope: 'Estatal',
+      applications: 'Abiertas',
+    }));
     const withoutCols = normalizeRuta55PayloadWithDiagnostics(
-      { Programs: nineIdsWithoutObservationCols },
+      { Programs: nineIdsWithoutObservationCols, Locations: nineLocations },
       'production'
     );
     expect(withoutCols.programs.map((p) => p.programId)).toEqual(['SHIP', 'RET']);
@@ -192,6 +198,7 @@ describe('Tu Ruta 55+ — Scale (50/100/500/1000), New Programs, Intake, Stats &
           public_observation_es: 'Sujeto a verificación oficial',
           public_observation_en: 'Subject to official verification',
         })),
+        Locations: nineLocations,
       },
       'production'
     );

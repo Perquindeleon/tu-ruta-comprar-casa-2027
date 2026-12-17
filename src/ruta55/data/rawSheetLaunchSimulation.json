@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-17T09:56:00.000Z",
+  "syncedAt": "2026-12-17T10:10:00.000Z",
   "Programs": [
     {
       "program_id": "SNAP",
@@ -556,8 +556,8 @@
       "checked_on": "2026-12-15",
       "friendly_title_es": "Ayuda para factura o reparación eléctrica FPL",
       "friendly_title_en": "FPL help with bills or electrical repairs",
-      "public_observation_es": "",
-      "public_observation_en": ""
+      "public_observation_es": "Solo para domicilios en el área de servicio de FPL. La ayuda con la factura exige riesgo inmediato de corte o servicio ya cortado y haber agotado otras ayudas de energía disponibles. Para reparaciones externas elegibles, solicita la evaluación antes de comenzar el trabajo. La agencia confirma requisitos y fondos.",
+      "public_observation_en": "Only for addresses in FPL’s service area. Bill assistance requires imminent or actual disconnection and exhaustion of other available energy aid. For eligible outdoor electrical repairs, request prequalification before work starts. The agency confirms eligibility and funding."
     },
     {
       "program_id": "FL-RX-CONNECTS",
@@ -9677,7 +9677,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -9725,7 +9725,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -9773,7 +9773,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -9789,7 +9789,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -9821,7 +9821,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -9837,7 +9837,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -9853,7 +9853,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -9885,7 +9885,7 @@
       "rule_scope": "FEDERAL",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -10013,7 +10013,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -10093,7 +10093,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -10109,7 +10109,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",
@@ -10125,7 +10125,7 @@
       "rule_scope": "FEDERAL_Y_FLORIDA",
       "verified_on": "2026-12-14",
       "next_review": "2026-12-21",
-      "section_review": "APROBADO"
+      "section_review": "BORRADOR"
     },
     {
       "program_id": "SNAP",

@@ -113,6 +113,7 @@ export function evaluateProgramGuidance(
 
   if (
     program.programId === 'FL-OSCEOLA-SENIOR-HX' ||
+    program.programId === 'FL-OSCEOLA-FHA' ||
     (program.programId === 'OAA_MEALS' &&
       program.locations.some((l) => l.areaOrAgency.toLowerCase().includes('osceola')) &&
       !program.locations.some((l) => l.jurisdiction.toUpperCase() === 'US-50+DC'))
@@ -176,6 +177,38 @@ export function evaluateProgramGuidance(
     }
     reasonsEs.push('Programa local confirmado para tu condado en Florida Central.');
     reasonsEn.push('Confirmed local program for your Central Florida county.');
+  }
+
+  if (
+    program.programId === 'REP-FL-005' ||
+    program.locations.some((l) => l.scope.toLowerCase().includes('orange county'))
+  ) {
+    if (!localArea) {
+      return {
+        programId: program.programId,
+        assessment: 'conditional',
+        reasonsEs: [
+          'Ayuda local exclusiva del Condado de Orange, FL. Indica tu condado para confirmar.',
+        ],
+        reasonsEn: [
+          'Local program exclusive to Orange County, FL. Enter your county to confirm.',
+        ],
+        missingInfoEs: MISSING_INFO_ES,
+        missingInfoEn: MISSING_INFO_EN,
+      };
+    }
+    if (!localArea.includes('orange')) {
+      return {
+        programId: program.programId,
+        assessment: 'expressly_excluded',
+        reasonsEs: ['Ayuda disponible únicamente para propietarios residentes en Orange County, Florida.'],
+        reasonsEn: ['Assistance available exclusively to homeowners residing in Orange County, Florida.'],
+        missingInfoEs: null,
+        missingInfoEn: null,
+      };
+    }
+    reasonsEs.push('Programa local confirmado para Orange County, FL.');
+    reasonsEn.push('Confirmed local program for Orange County, FL.');
   }
 
   const parsedAge =

@@ -9,6 +9,7 @@ import {
   type RawSheetPayload,
 } from './normalizer';
 import { QA_SYNTHETIC_PAYLOAD } from './qaFixtures';
+import phase20ModalidadASimulation from '../../../src/ruta55/data/phase20ModalidadASimulation.json';
 import { fetchFromGoogleSheetsApiV4 } from './sheetsApi';
 
 export interface Ruta55Env {
@@ -120,6 +121,23 @@ export async function handleRuta55ProgramsGet(
       isFallbackBackup: false,
       sourceStatus: 'error',
       errorMessage: 'Simulated upstream error (qa_error=1)',
+    });
+  }
+
+  // Clean Modalidad A production-equivalent simulator inside Cloudflare Preview (?sim_prod=1)
+  // Strictly gated behind authenticated preview mode; never accessible to anonymous visitors.
+  if (mode === 'preview' && url.searchParams.get('sim_prod') === '1') {
+    const simPayload = phase20ModalidadASimulation as unknown as RawSheetPayload;
+    const { programs } = normalizeRuta55PayloadWithDiagnostics(simPayload, 'production');
+    return jsonReply({
+      mode: 'production',
+      programs,
+      lastSuccessfulSync: simPayload.syncedAt ?? null,
+      totalCount: programs.length,
+      draftCount: 0,
+      isFallbackBackup: false,
+      sourceStatus: 'live',
+      diagnostics: undefined,
     });
   }
 

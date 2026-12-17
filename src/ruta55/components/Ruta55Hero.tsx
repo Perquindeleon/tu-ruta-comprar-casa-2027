@@ -46,6 +46,11 @@ export const Ruta55Hero: React.FC<Ruta55HeroProps> = ({
               ? 'Free · No registration required'
               : 'Gratis · Sin registro obligatorio'}
           </p>
+          <p className="text-xs text-[#486375]">
+            {isEn
+              ? 'Programs and requirements vary by your location and personal situation.'
+              : 'Los programas y requisitos varían según tu ubicación y situación personal.'}
+          </p>
         </div>
 
         {/* Right column (below form on mobile): Responsive WebP photograph */}

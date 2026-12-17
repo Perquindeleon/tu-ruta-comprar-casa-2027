@@ -329,6 +329,9 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
             review_status: 'pending_review',
           },
         ],
+        Locations: [
+          { program_id: 'P-1', jurisdiction: 'FL', scope: 'Estatal', applications: 'Abiertas' },
+        ],
         Sources: [
           {
             source_id: 'S-1',
@@ -1077,6 +1080,7 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
             category_es: 'Alimentación',
             name_official: 'Aprobado',
             summary_es: 'Resumen',
+            allowed_jurisdictions: 'FL',
             start_url: 'https://example.gov/app',
             review_status: 'APROBADO',
           },
@@ -1085,6 +1089,7 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
             category_es: 'Alimentación',
             name_official: 'Aprobado Obs',
             summary_es: 'Resumen',
+            allowed_jurisdictions: 'FL',
             public_observation_es: 'Observación pública verificada',
             start_url: 'https://example.gov/obs',
             review_status: 'APROBADO_CON_OBSERVACIONES',
@@ -1111,6 +1116,10 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
             summary_es: 'Resumen',
             review_status: 'SUSPENDIDO',
           },
+        ],
+        Locations: [
+          { program_id: 'P-APP', jurisdiction: 'FL', scope: 'Estatal', applications: 'Abiertas' },
+          { program_id: 'P-OBS-OK', jurisdiction: 'FL', scope: 'Estatal', applications: 'Abiertas' },
         ],
       },
       'production'
@@ -1452,6 +1461,7 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
             name_official: 'Obs Completa',
             review_status: 'APROBADO_CON_OBSERVACIONES',
             public_observation_es: 'Sujeto a fondos locales',
+            allowed_jurisdictions: 'FL',
             summary_es: 'Resumen valido',
             start_url: 'https://example.gov',
           },
@@ -1459,8 +1469,13 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
             program_id: 'P_APROB',
             name_official: 'Aprobado',
             review_status: 'APROBADO',
+            allowed_jurisdictions: 'FL',
             summary_es: 'Resumen aprobado',
           },
+        ],
+        Locations: [
+          { program_id: 'P_OBS_OK', jurisdiction: 'FL', scope: 'Estatal', applications: 'Abiertas' },
+          { program_id: 'P_APROB', jurisdiction: 'FL', scope: 'Estatal', applications: 'Abiertas' },
         ],
       },
       'production'

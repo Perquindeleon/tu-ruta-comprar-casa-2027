@@ -44,8 +44,8 @@ describe('FASE 19 — Simulación Real (Copia íntegra sin pre-filtrar de Google
     expect(snap.locations.map((l) => l.jurisdiction)).toEqual(['FL']);
     expect(snap.firstStepEs.toLowerCase()).toContain('myaccess');
     expect(snap.startUrl).toContain('myflfamilies.com');
-    // Even though raw Program_Guides had 31 SNAP_FL + 31 PAN PR, only 31 SNAP_FL appear!
-    expect(snap.guideSections).toHaveLength(31);
+    // Even though raw Program_Guides had 31 SNAP_FL + 31 PAN PR, only 19 approved SNAP_FL appear!
+    expect(snap.guideSections).toHaveLength(19);
     expect(snap.guideSections?.every((g) => g.jurisdiction === 'FL')).toBe(true);
   });
 
@@ -63,7 +63,7 @@ describe('FASE 19 — Simulación Real (Copia íntegra sin pre-filtrar de Google
       'production'
     );
     const snap = out.programs.find((p) => p.programId === 'SNAP')!;
-    expect(snap.guideSections).toHaveLength(30);
+    expect(snap.guideSections).toHaveLength(18);
   });
 
   it('tests all 8 scenarios: FL, PR, Osceola, other FL counties, NY, TX, NJ, and no location', () => {
