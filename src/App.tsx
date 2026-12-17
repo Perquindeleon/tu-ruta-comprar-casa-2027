@@ -457,14 +457,6 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
       ) : (
         /* Main Body */
         <main id="inicio" className="flex-1">
-          {/* Hub Principal: 4 Herramientas / Servicios */}
-          <FreeToolsHub
-            onSelectCasa2027={() => scrollToSection('diagnostico')}
-            onSelectRealtors={() => onNavigateToPortal('/formulario')}
-            onSelectPlan50={() => onNavigateToPortal('/plan-financiero-50')}
-            onSelectRuta55={() => onNavigateToPortal('/tu-ruta-55')}
-          />
-
           {/* Hero Section */}
           <Hero
             onStartDiagnostic={() => scrollToSection('diagnostico')}
@@ -527,6 +519,14 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
 
           {/* SECCIÓN PREGUNTAS FRECUENTES (FAQ) */}
           <FaqSection onGoToRealtorPortal={() => onNavigateToPortal('/formulario')} />
+
+          {/* Otras plataformas de Perquin de León al pie */}
+          <FreeToolsHub
+            onSelectCasa2027={() => scrollToSection('diagnostico')}
+            onSelectRealtors={() => onNavigateToPortal('/formulario')}
+            onSelectPlan50={() => onNavigateToPortal('/plan-financiero-50')}
+            onSelectRuta55={() => onNavigateToPortal('/tu-ruta-55')}
+          />
         </main>
       )}
 

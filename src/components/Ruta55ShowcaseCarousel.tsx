@@ -1,80 +1,43 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, BookmarkCheck, FileText, Search } from 'lucide-react';
+import {
+  ArrowRight,
+  Bookmark,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Pause,
+  Play,
+  Search,
+  Sparkles,
+} from 'lucide-react';
 
 interface Ruta55ShowcaseCarouselProps {
   isEn: boolean;
   onOpenRuta55: () => void;
 }
 
-interface ShowcaseSlide {
-  id: string;
-  stepLabelEs: string;
-  stepLabelEn: string;
-  badgeEs: string;
-  badgeEn: string;
-  titleEs: string;
-  titleEn: string;
-  exampleEs: string;
-  exampleEn: string;
-  image: string;
-  zoomOrigin: string;
-  icon: React.ReactNode;
-}
-
-const SLIDES: ShowcaseSlide[] = [
-  {
-    id: 'search',
-    stepLabelEs: 'Paso 1 · Buscador',
-    stepLabelEn: 'Step 1 · Search',
-    badgeEs: 'FL y PR',
-    badgeEn: 'FL & PR',
-    titleEs: 'Filtra por estado y edad en segundos',
-    titleEn: 'Filter by state and age in seconds',
-    exampleEs: 'Ej.: Florida, 65 años → Medicare, SNAP, FPL Care To Share',
-    exampleEn: 'Ex.: Florida, age 65 → Medicare, SNAP, FPL Care To Share',
-    image: '/showcase/step1-buscar.png',
-    zoomOrigin: '50% 25%',
-    icon: <Search className="w-4 h-4 text-[#006A64]" aria-hidden="true" />,
-  },
-  {
-    id: 'detail',
-    stepLabelEs: 'Paso 2 · Ficha clara',
-    stepLabelEn: 'Step 2 · Clear guide',
-    badgeEs: 'OFICIAL',
-    badgeEn: 'OFFICIAL',
-    titleEs: 'Requisitos, contacto y enlace oficial',
-    titleEn: 'Requirements, phone & official link',
-    exampleEs: 'Ej.: SNAP Florida → enlace directo a DCF MyACCESS',
-    exampleEn: 'Ex.: SNAP Florida → direct link to DCF MyACCESS',
-    image: '/showcase/step2-ficha.png',
-    zoomOrigin: '40% 20%',
-    icon: <FileText className="w-4 h-4 text-[#006A64]" aria-hidden="true" />,
-  },
-  {
-    id: 'miruta',
-    stepLabelEs: 'Paso 3 · Mi Ruta',
-    stepLabelEn: 'Step 3 · My Path',
-    badgeEs: 'GRATIS',
-    badgeEn: 'FREE',
-    titleEs: 'Guarda ayudas y descarga tu resumen PDF',
-    titleEn: 'Save benefits & download your PDF',
-    exampleEs: 'Ej.: Lista de documentos marcada y lista para compartir',
-    exampleEn: 'Ex.: Document checklist saved and ready to share',
-    image: '/showcase/step3-miruta.png',
-    zoomOrigin: '50% 35%',
-    icon: <BookmarkCheck className="w-4 h-4 text-[#006A64]" aria-hidden="true" />,
-  },
-];
-
-const AUTO_ADVANCE_MS = 3200;
+const AUTO_ADVANCE_MS = 3800;
 
 export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
   isEn,
   onOpenRuta55,
 }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
+  const [paused, setPaused] = useState(false);
+  const [savedInDemo, setSavedInDemo] = useState(false);
+
+  // Animate "Guardar" -> "Guardado ✓" on step 3
+  useEffect(() => {
+    if (step !== 2) return;
+    const toggleTimer = window.setTimeout(() => {
+      setSavedInDemo(true);
+    }, 850);
+    return () => window.clearTimeout(toggleTimer);
+  }, [step]);
 
   useEffect(() => {
+    if (paused) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -82,200 +45,245 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
       return;
     }
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+      setStep((prev) => {
+        const next = ((prev + 1) % 3) as 0 | 1 | 2;
+        setSavedInDemo(false);
+        return next;
+      });
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [paused]);
 
-  const prevIndex = (activeIndex - 1 + SLIDES.length) % SLIDES.length;
-  const nextIndex = (activeIndex + 1) % SLIDES.length;
-
-  const renderCard = (slide: ShowcaseSlide, slot: 'prev' | 'center' | 'next') => {
-    const isCenter = slot === 'center';
-    const positionClasses =
-      slot === 'center'
-        ? 'relative z-20 w-[92%] sm:w-[86%] mx-auto bg-white shadow-2xl scale-100 opacity-100 border border-white'
-        : slot === 'prev'
-          ? 'hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-[66%] z-10 w-[68%] bg-white/70 backdrop-blur-md shadow-lg scale-[0.84] opacity-70 border border-white/50 cursor-pointer hover:opacity-90'
-          : 'hidden sm:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-[66%] z-10 w-[68%] bg-white/70 backdrop-blur-md shadow-lg scale-[0.84] opacity-70 border border-white/50 cursor-pointer hover:opacity-90';
-
-    return (
-      <div
-        key={isCenter ? `${slide.id}-center-${activeIndex}` : `${slide.id}-${slot}`}
-        onClick={() => {
-          if (slot === 'prev') setActiveIndex(prevIndex);
-          if (slot === 'next') setActiveIndex(nextIndex);
-        }}
-        className={`rounded-2xl p-4 sm:p-5 transition-all duration-500 ease-out ${
-          isCenter ? 'ruta55-card-enter' : ''
-        } ${positionClasses}`}
-        aria-hidden={!isCenter}
-      >
-        {/* Card header */}
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-8 h-8 rounded-lg bg-[#E8F4F1] flex items-center justify-center shrink-0">
-              {slide.icon}
-            </span>
-            <div className="min-w-0 text-left">
-              <span className="block text-[11px] sm:text-xs font-extrabold text-[#006A64] uppercase tracking-wider truncate">
-                {isEn ? slide.stepLabelEn : slide.stepLabelEs}
-              </span>
-              <span className="block text-sm sm:text-base font-extrabold text-[#0C2339] truncate">
-                {isEn ? slide.titleEn : slide.titleEs}
-              </span>
-            </div>
-          </div>
-          <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-            {isEn ? slide.badgeEn : slide.badgeEs}
-          </span>
-        </div>
-
-        {/* App Screenshot Preview with active Ken Burns Zoom + Scan Beam */}
-        <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50 aspect-[16/10]">
-          <img
-            src={slide.image}
-            alt={isEn ? slide.titleEn : slide.titleEs}
-            style={{ transformOrigin: slide.zoomOrigin }}
-            className={`w-full h-full object-cover object-top ${
-              isCenter ? 'ruta55-active-zoom' : ''
-            }`}
-            loading="eager"
-          />
-          {isCenter && (
-            <div
-              className="ruta55-scan-beam pointer-events-none absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#F4AB24] to-transparent opacity-90"
-              aria-hidden="true"
-            />
-          )}
-        </div>
-
-        {/* Example caption + CTA */}
-        <p className="mt-3 text-xs sm:text-sm font-semibold text-[#486375] text-left truncate">
-          {isEn ? slide.exampleEn : slide.exampleEs}
-        </p>
-
-        {isCenter && (
-          <button
-            type="button"
-            onClick={onOpenRuta55}
-            className="mt-3 w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0C2339] hover:bg-[#006A64] text-white text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
-          >
-            <span>
-              {isEn ? 'Try Your Path 55+ now' : 'Probar Tu Ruta 55+ ahora'}
-            </span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        )}
-      </div>
-    );
+  const handlePrev = () => {
+    setSavedInDemo(false);
+    setStep((prev) => ((prev + 2) % 3) as 0 | 1 | 2);
   };
 
+  const handleNext = () => {
+    setSavedInDemo(false);
+    setStep((prev) => ((prev + 1) % 3) as 0 | 1 | 2);
+  };
+
+  const stepHeaders = [
+    {
+      num: '1',
+      title: isEn ? 'Choose your state' : 'Elige tu estado',
+    },
+    {
+      num: '2',
+      title: isEn ? 'Find a benefit' : 'Encuentra una ayuda',
+    },
+    {
+      num: '3',
+      title: isEn ? 'Save it to My Path' : 'Guárdala en Mi Ruta',
+    },
+  ];
+
+  const currentHeader = stepHeaders[step];
+
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden border-2 border-[#0C2339]/15 shadow-lg bg-[#0C2339]">
-      <style>{`
-        @keyframes ruta55ScanBeam {
-          0% { top: 0%; opacity: 0.95; }
-          100% { top: 100%; opacity: 0; }
-        }
-        @keyframes ruta55CardEnter {
-          0% { opacity: 0.65; transform: translateX(18px) scale(0.95); }
-          100% { opacity: 1; transform: translateX(0px) scale(1); }
-        }
-        @keyframes ruta55ActiveZoom {
-          0% { transform: scale(1); }
-          100% { transform: scale(1.14); }
-        }
-        @keyframes ruta55BarFill {
-          0% { width: 0%; }
-          100% { width: 100%; }
-        }
-        .ruta55-scan-beam {
-          animation: ruta55ScanBeam 0.95s ease-out 1 forwards;
-        }
-        .ruta55-card-enter {
-          animation: ruta55CardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .ruta55-active-zoom {
-          animation: ruta55ActiveZoom 3.2s ease-out forwards;
-        }
-        .ruta55-bar-fill {
-          animation: ruta55BarFill 3.2s linear forwards;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .ruta55-scan-beam, .ruta55-card-enter, .ruta55-active-zoom, .ruta55-bar-fill {
-            animation: none !important;
-          }
-        }
-      `}</style>
+    <section
+      aria-label={isEn ? 'Your Path 55+ interactive demonstration' : 'Demostración interactiva de Tu Ruta 55+'}
+      className="w-full rounded-3xl overflow-hidden border-2 border-[#0C2339]/15 shadow-lg bg-[#0C2339] text-white p-5 sm:p-6 space-y-4"
+    >
+      {/* Top Bar: Perquin mini portrait + Demo title + Pause/Resume */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <img
+            src="/perquin-portrait.webp"
+            alt="Perquin de León"
+            className="w-9 h-9 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shrink-0"
+          />
+          <div className="min-w-0 text-left">
+            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#F4AB24]">
+              {isEn ? 'Interactive Demo · Your Path 55+' : 'Demostración · Tu Ruta 55+'}
+            </span>
+            <span className="block text-sm sm:text-base font-extrabold text-white">
+              {isEn ? `Step ${currentHeader.num} of 3: ${currentHeader.title}` : `Paso ${currentHeader.num} de 3: ${currentHeader.title}`}
+            </span>
+          </div>
+        </div>
 
-      {/* Backdrop editorial photo */}
-      <img
-        src="/ruta55-hero-960.webp"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-75"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-[#0C2339]/60 via-[#0C2339]/35 to-[#0C2339]/85"
-        aria-hidden="true"
-      />
-
-      {/* Top mini label */}
-      <div className="relative z-20 flex items-center justify-between px-4 sm:px-5 pt-4 pb-1">
-        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-white/95 bg-[#0C2339]/70 backdrop-blur-xs px-3 py-1 rounded-full border border-white/20">
-          <span className="w-2 h-2 rounded-full bg-[#F4AB24] motion-safe:animate-pulse" aria-hidden="true" />
-          {isEn ? 'How Your Path 55+ works' : 'Cómo funciona Tu Ruta 55+'}
-        </span>
-        <span className="text-xs font-bold text-white/95 bg-[#0C2339]/65 px-3 py-1 rounded-full">
-          perquindeleon.com/tu-ruta-55 · /55
-        </span>
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-pressed={paused}
+          className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-extrabold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+        >
+          {paused ? (
+            <>
+              <Play className="w-3.5 h-3.5 text-[#F4AB24]" aria-hidden="true" />
+              <span>{isEn ? 'Resume' : 'Reanudar'}</span>
+            </>
+          ) : (
+            <>
+              <Pause className="w-3.5 h-3.5 text-[#F4AB24]" aria-hidden="true" />
+              <span>{isEn ? 'Pause' : 'Pausar'}</span>
+            </>
+          )}
+        </button>
       </div>
 
-      {/* Larger 3-card depth carousel */}
-      <div className="relative z-20 px-3 sm:px-5 pt-3 pb-4 flex items-center justify-center min-h-[370px] sm:min-h-[430px]">
-        {renderCard(SLIDES[prevIndex], 'prev')}
-        {renderCard(SLIDES[activeIndex], 'center')}
-        {renderCard(SLIDES[nextIndex], 'next')}
-      </div>
-
-      {/* 3-segment Dribbble-style auto-filling progress indicator */}
+      {/* Single Legible Card (full width on mobile, full title always visible) */}
       <div
-        className="relative z-20 flex items-center justify-center gap-2.5 pb-4 px-6"
-        role="tablist"
-        aria-label={isEn ? 'Usage examples' : 'Ejemplos de uso'}
+        key={step}
+        className="w-full rounded-2xl bg-[#FAFBF8] text-[#0C2339] p-5 sm:p-6 shadow-md border border-white motion-safe:transition-opacity motion-safe:duration-300 min-h-[210px] flex flex-col justify-between gap-4"
       >
-        {SLIDES.map((slide, idx) => {
-          const active = idx === activeIndex;
-          return (
-            <button
-              key={slide.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              aria-label={isEn ? slide.stepLabelEn : slide.stepLabelEs}
-              onClick={() => setActiveIndex(idx)}
-              className="py-2 px-1 cursor-pointer focus:outline-none"
-            >
-              <span
-                className={`relative block overflow-hidden rounded-full transition-all duration-300 ${
-                  active
-                    ? 'w-14 h-2 bg-white/35 shadow-xs'
-                    : 'w-9 h-1.5 bg-white/35 hover:bg-white/60'
+        {step === 0 && (
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#006A64]">
+              <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isEn ? 'Step 1 · Choose your state' : 'Paso 1 · Elige tu estado'}</span>
+            </div>
+
+            <div className="rounded-2xl border-2 border-[#F4AB24] bg-white p-4 shadow-xs flex items-center justify-between gap-3">
+              <div>
+                <span className="block text-xs font-bold text-[#486375]">
+                  {isEn ? 'Selected state' : 'Estado seleccionado'}
+                </span>
+                <span className="block text-2xl sm:text-3xl font-extrabold text-[#0C2339]">
+                  Florida
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4AB24] text-[#0C2339] text-xs font-extrabold">
+                <Check className="w-4 h-4" aria-hidden="true" />
+                {isEn ? 'Selected' : 'Elegido'}
+              </span>
+            </div>
+
+            <p className="text-sm text-[#486375] font-medium">
+              {isEn
+                ? 'Also active in Puerto Rico, New York, New Jersey, and Texas.'
+                : 'También disponible en Puerto Rico, Nueva York, Nueva Jersey y Texas.'}
+            </p>
+          </div>
+        )}
+
+        {step === 1 && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#006A64]">
+                <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{isEn ? 'Step 2 · Approved program' : 'Paso 2 · Ayuda verificada'}</span>
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">
+                Florida · SNAP
+              </span>
+            </div>
+
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C2339] leading-snug">
+              {isEn ? 'SNAP — Help buying groceries' : 'SNAP — Ayuda para comprar alimentos'}
+            </h3>
+
+            <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
+              {isEn
+                ? 'For eligible Florida households needing monthly support to buy groceries with an EBT card.'
+                : 'Para hogares elegibles en Florida que necesitan apoyo mensual para comprar alimentos con tarjeta EBT.'}
+            </p>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#006A64]">
+              <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isEn ? 'Step 3 · Save it to My Path' : 'Paso 3 · Guárdala en Mi Ruta'}</span>
+            </div>
+
+            <div className="rounded-2xl border border-[#0C2339]/15 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-base sm:text-lg font-extrabold text-[#0C2339]">
+                  {isEn ? 'SNAP — Help buying groceries' : 'SNAP — Ayuda para comprar alimentos'}
+                </p>
+                <p className="text-xs sm:text-sm text-[#486375]">
+                  {isEn ? 'Includes checklist & official DCF link' : 'Incluye lista de documentos y enlace oficial DCF'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSavedInDemo((s) => !s)}
+                className={`min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] ${
+                  savedInDemo
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-[#F4AB24] text-[#0C2339]'
                 }`}
               >
-                {active && (
-                  <span
-                    key={`fill-${activeIndex}`}
-                    className="ruta55-bar-fill block h-full bg-[#F4AB24] rounded-full"
-                  />
+                {savedInDemo ? (
+                  <span>{isEn ? 'Saved ✓' : 'Guardado ✓'}</span>
+                ) : (
+                  <>
+                    <Bookmark className="w-4 h-4" aria-hidden="true" />
+                    <span>{isEn ? 'Save' : 'Guardar'}</span>
+                  </>
                 )}
-              </span>
-            </button>
-          );
-        })}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
-    </div>
+
+      {/* Navigation Controls: Anterior / Dots / Siguiente + Main CTA Buscar ayudas */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <div className="flex items-center justify-between sm:justify-start gap-2">
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="min-h-[44px] inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            <span>{isEn ? 'Previous' : 'Anterior'}</span>
+          </button>
+
+          <div className="flex items-center gap-1.5" role="tablist" aria-label={isEn ? 'Demo steps' : 'Pasos de demostración'}>
+            {[0, 1, 2].map((idx) => {
+              const active = step === idx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={isEn ? `Step ${idx + 1}` : `Paso ${idx + 1}`}
+                  onClick={() => {
+                    setSavedInDemo(false);
+                    setStep(idx as 0 | 1 | 2);
+                  }}
+                  className="p-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] rounded-full"
+                >
+                  <span
+                    className={`block rounded-full transition-all ${
+                      active ? 'w-7 h-2 bg-[#F4AB24]' : 'w-2.5 h-2 bg-white/40 hover:bg-white/70'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className="min-h-[44px] inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+          >
+            <span>{isEn ? 'Next' : 'Siguiente'}</span>
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <a
+          href="/tu-ruta-55"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenRuta55();
+          }}
+          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-sm sm:text-base font-extrabold shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+        >
+          <Search className="w-4 h-4" aria-hidden="true" />
+          <span>{isEn ? 'Find benefits' : 'Buscar ayudas'}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
   );
 };

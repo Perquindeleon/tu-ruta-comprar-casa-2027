@@ -60,19 +60,21 @@ export const Hero: React.FC<HeroProps> = ({ onStartDiagnostic, onGoToCalculator,
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
             <button
-              onClick={onStartDiagnostic}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-[#2B7A55] hover:bg-[#36986A] text-white px-8 py-4 rounded-xl text-base sm:text-lg font-bold shadow-lg shadow-[#2B7A55]/30 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#C7E7A4]"
+              type="button"
+              onClick={onGoToCalculator}
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-[#F4AB24] hover:bg-[#e59d14] text-[#0C2339] px-8 py-4 rounded-xl text-base sm:text-lg font-extrabold shadow-lg transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#C7E7A4] cursor-pointer"
             >
-              <span>{isEn ? 'START MY FREE PLAN' : 'COMENZAR MI PLAN GRATUITO'}</span>
-              <ArrowRight className="w-5 h-5 text-[#C7E7A4]" />
+              <Calculator className="w-5 h-5 text-[#0C2339]" />
+              <span>{isEn ? 'Calculate my monthly payment' : 'Calcular mi pago mensual'}</span>
             </button>
 
             <button
-              onClick={onGoToCalculator}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-white/10 hover:bg-white/20 text-white border border-white/30 px-7 py-4 rounded-xl text-base sm:text-lg font-semibold transition-all focus:outline-none focus:ring-4 focus:ring-slate-300"
+              type="button"
+              onClick={onStartDiagnostic}
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-[#2B7A55] hover:bg-[#36986A] text-white px-8 py-4 rounded-xl text-base sm:text-lg font-bold shadow-lg shadow-[#2B7A55]/30 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#C7E7A4] cursor-pointer"
             >
-              <Calculator className="w-5 h-5 text-[#D5AD57]" />
-              <span>{isEn ? 'CALCULATE HOW MUCH A HOME WOULD COST' : 'CALCULAR CUÁNTO ME COSTARÍA UNA CASA'}</span>
+              <span>{isEn ? 'Check if I’m ready to buy' : 'Evaluar si estoy listo para comprar'}</span>
+              <ArrowRight className="w-5 h-5 text-[#C7E7A4]" />
             </button>
           </div>
 
