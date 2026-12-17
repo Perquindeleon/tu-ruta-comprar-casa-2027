@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PerquinBrandHomePage } from '../../components/PerquinBrandHomePage';
+import { PrivacyPage } from '../../portal/pages/PrivacyPage';
 import { resolveAppRoute } from '../../portal/utils/routing';
 import { normalizeRuta55PayloadWithDiagnostics } from '../../../functions/lib/ruta55/normalizer';
 import { createEmptyPersonalizedProfile, DEFAULT_QUICK_FILTERS } from '../data/config';
@@ -178,5 +179,88 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     );
     expect(prodOut.programs.some((p) => p.programId === 'DRAFT-LEAK-CHECK')).toBe(false);
     expect(prodOut.programs.every((p) => p.reviewStatus !== 'BORRADOR')).toBe(true);
+  });
+
+  it('completes private Modalidad A simulation (13 cards + 19 SNAP_FL sections) across ES/EN searches, territorial filters, direct links, and updated PrivacyPage', () => {
+    const out = normalizeRuta55PayloadWithDiagnostics(
+      phase20SimPayload as unknown as Parameters<typeof normalizeRuta55PayloadWithDiagnostics>[0],
+      'production'
+    );
+    expect(out.programs).toHaveLength(13);
+    expect(out.programs.every((p) => p.reviewStatus !== 'BORRADOR')).toBe(true);
+    expect(out.programs.some((p) => p.programId === 'PAN' || p.programId.includes('PAN_PR'))).toBe(false);
+
+    // Every one of the 13 cards has bilingual title/summary and a valid direct link
+    for (const p of out.programs) {
+      expect((p.friendlyTitleEs || p.nameOfficial).trim().length).toBeGreaterThan(0);
+      expect((p.friendlyTitleEn || p.nameOfficial).trim().length).toBeGreaterThan(0);
+      expect(p.summaryEs.trim().length).toBeGreaterThan(0);
+      expect(p.summaryEn.trim().length).toBeGreaterThan(0);
+      expect(p.startUrl).toMatch(/^https?:\/\//);
+    }
+
+    // Bilingual ES/EN searches + territorial filters
+    for (const lang of ['es', 'en'] as const) {
+      const medFl = filterAndSortPrograms(
+        out.programs,
+        { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'FL', keyword: 'Medicare' },
+        'production',
+        lang
+      );
+      expect(medFl[0]?.programId).toBe('MEDICARE');
+
+      const snapFl = filterAndSortPrograms(
+        out.programs,
+        { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'FL', keyword: 'SNAP' },
+        'production',
+        lang
+      );
+      expect(snapFl.some((p) => p.programId === 'SNAP')).toBe(true);
+
+      const snapPr = filterAndSortPrograms(
+        out.programs,
+        { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'PR', keyword: 'SNAP' },
+        'production',
+        lang
+      );
+      expect(snapPr.some((p) => p.programId === 'SNAP')).toBe(false);
+
+      const panPr = filterAndSortPrograms(
+        out.programs,
+        { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'PR', keyword: 'PAN' },
+        'production',
+        lang
+      );
+      expect(panPr.some((p) => p.programId === 'PAN')).toBe(false);
+
+      const elecFl = filterAndSortPrograms(
+        out.programs,
+        { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'FL', keyword: lang === 'es' ? 'electricidad' : 'electricity' },
+        'production',
+        lang
+      );
+      expect(elecFl.some((p) => p.programId === 'FL-FPL-CARE-TO-SHARE')).toBe(true);
+      expect(elecFl.some((p) => p.programId === 'FL-OUC-PROJECT-CARE')).toBe(true);
+
+      const rxPr = filterAndSortPrograms(
+        out.programs,
+        { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'PR', keyword: lang === 'es' ? 'medicamentos' : 'prescription' },
+        'production',
+        lang
+      );
+      expect(rxPr.some((p) => p.programId === 'MED-06-LILLY-CARES')).toBe(true);
+    }
+
+    // Updated PrivacyPage describes the new homepage and all tools accurately
+    const privacyHtml = renderToStaticMarkup(React.createElement(PrivacyPage));
+    expect(privacyHtml).toContain('Portada principal');
+    expect(privacyHtml).toContain('Tu Ruta 55+');
+    expect(privacyHtml).toContain('/tu-ruta-55');
+    expect(privacyHtml).toContain('/55');
+    expect(privacyHtml).toContain('/comprar-casa');
+    expect(privacyHtml).toContain('/plan-financiero-50');
+    expect(privacyHtml).toContain('/formulario');
+    expect(privacyHtml).toContain('info@perquindeleon.com');
+    expect(privacyHtml).toContain('Volver a la portada principal');
   });
 });

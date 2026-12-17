@@ -130,6 +130,13 @@ interface AppContentProps {
 const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
+
+  React.useEffect(() => {
+    document.title = isEn
+      ? 'Your Path to Buying a Home in 2027 — Perquin de León'
+      : 'Tu Ruta para Comprar Casa en 2027 — Perquin de León';
+  }, [isEn]);
+
   const initialSaved = React.useMemo(() => loadSavedState(), []);
 
   // 1. Diagnostic state (persisted locally)

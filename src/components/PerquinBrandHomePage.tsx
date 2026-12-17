@@ -23,6 +23,12 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
   const { lang, setLang } = useLanguage();
   const isEn = lang === 'en';
 
+  React.useEffect(() => {
+    document.title = isEn
+      ? 'Perquin de León | Your Path 55+, Homebuying 2027 & Financial Plan 50+'
+      : 'Perquin de León | Tu Ruta 55+, Comprar Casa y Plan Financiero 50+';
+  }, [isEn]);
+
   const tools = [
     {
       id: 'ruta55',

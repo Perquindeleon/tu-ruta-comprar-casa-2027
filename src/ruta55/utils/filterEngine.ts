@@ -148,8 +148,8 @@ const EVERYDAY_SYNONYM_GROUPS: Array<{
   expansions: string[];
 }> = [
   {
-    triggers: ['luz', 'electricidad', 'recibo', 'calefaccion', 'agua', 'bill', 'utility', 'power', 'heat'],
-    expansions: ['liheap', 'wap', 'energia', 'electricidad', 'calefaccion', 'utility'],
+    triggers: ['luz', 'electricidad', 'electrica', 'recibo', 'calefaccion', 'agua', 'bill', 'utility', 'power', 'heat', 'electricity', 'electric', 'electrical', 'energy'],
+    expansions: ['liheap', 'wap', 'energia', 'electricidad', 'calefaccion', 'utility', 'energy', 'electrical', 'electric'],
   },
   {
     triggers: ['comida', 'alimentos', 'supermercado', 'despensa', 'hambre', 'food', 'groceries', 'meal'],
@@ -320,7 +320,7 @@ export function computeKeywordScore(program: ProgramRecord, keyword: string): nu
 
   // Prevent unrelated health programs from matching electric/utility queries via generic words
   const isUtilityOnlyQuery =
-    ['luz', 'electricidad', 'electrica', 'calefaccion', 'liheap', 'wap', 'utility', 'power'].some(
+    ['luz', 'electricidad', 'electrica', 'calefaccion', 'liheap', 'wap', 'utility', 'power', 'electricity', 'electric', 'electrical'].some(
       (u) => hasBoundaryTermMatch(q, u)
     ) &&
     !['medicare', 'medicaid', 'salud', 'medico', 'medicina', 'medicinas', 'medicamentos', 'oxigeno', 'health', 'medical'].some(
