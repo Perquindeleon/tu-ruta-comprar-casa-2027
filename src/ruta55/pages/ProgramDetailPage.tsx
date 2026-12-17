@@ -57,6 +57,7 @@ import {
 
 interface ProgramDetailPageProps {
   program: ProgramRecord | undefined;
+  isLoading?: boolean;
   t: Ruta55Translations;
   lang: Ruta55Language;
   selectedJurisdiction?: string;
@@ -78,6 +79,7 @@ function splitDocumentItems(raw: string): string[] {
 
 export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
   program,
+  isLoading = false,
   t,
   lang,
   selectedJurisdiction = '',
@@ -138,10 +140,18 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
         </button>
 
         <div className="bg-white rounded-2xl border-2 border-[#0C2339]/10 p-8 text-center space-y-3">
-          <h1 className="text-2xl font-extrabold text-[#0C2339]">
-            {t.detail.notFoundTitle}
-          </h1>
-          <p className="text-base text-[#486375]">{t.detail.notFoundBody}</p>
+          {isLoading ? (
+            <h1 className="text-2xl font-extrabold text-[#0C2339]">
+              {lang === 'en' ? 'Loading program…' : 'Cargando programa…'}
+            </h1>
+          ) : (
+            <>
+              <h1 className="text-2xl font-extrabold text-[#0C2339]">
+                {t.detail.notFoundTitle}
+              </h1>
+              <p className="text-base text-[#486375]">{t.detail.notFoundBody}</p>
+            </>
+          )}
         </div>
       </section>
     );

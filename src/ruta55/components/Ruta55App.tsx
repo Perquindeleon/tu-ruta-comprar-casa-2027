@@ -1525,6 +1525,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
         {routeMatch.view === 'detail' && (
           <ProgramDetailPage
             program={selectedProgram}
+            isLoading={isLoading}
             t={t}
             lang={lang}
             selectedJurisdiction={

@@ -3,6 +3,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PerquinBrandHomePage } from '../../components/PerquinBrandHomePage';
 import { PrivacyPage } from '../../portal/pages/PrivacyPage';
+import { ProgramDetailPage } from '../pages/ProgramDetailPage';
+import { getRuta55Copy } from '../i18n/translations';
 import { resolveAppRoute } from '../../portal/utils/routing';
 import { normalizeRuta55PayloadWithDiagnostics } from '../../../functions/lib/ruta55/normalizer';
 import { createEmptyPersonalizedProfile, DEFAULT_QUICK_FILTERS } from '../data/config';
@@ -279,5 +281,33 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     expect(privacyHtml).toContain('Volver a la portada principal');
     expect(privacyHtml).toContain('href="/comprar-casa"');
     expect(privacyHtml).toContain('href="/"');
+
+    const loadingHtmlEs = renderToStaticMarkup(
+      React.createElement(ProgramDetailPage, {
+        program: undefined,
+        isLoading: true,
+        t: getRuta55Copy('es'),
+        lang: 'es',
+        isFavorite: false,
+        onToggleFavorite: () => {},
+        onBack: () => {},
+      })
+    );
+    expect(loadingHtmlEs).toContain('Cargando programa…');
+    expect(loadingHtmlEs).not.toContain('Programa no encontrado');
+
+    const loadingHtmlEn = renderToStaticMarkup(
+      React.createElement(ProgramDetailPage, {
+        program: undefined,
+        isLoading: true,
+        t: getRuta55Copy('en'),
+        lang: 'en',
+        isFavorite: false,
+        onToggleFavorite: () => {},
+        onBack: () => {},
+      })
+    );
+    expect(loadingHtmlEn).toContain('Loading program…');
+    expect(loadingHtmlEn).not.toContain('Program not found');
   });
 });
