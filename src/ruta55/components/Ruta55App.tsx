@@ -13,6 +13,7 @@ import {
   DEFAULT_QUICK_FILTERS,
   RUTA55_CATEGORIES,
   RUTA55_CONFIG,
+  US_JURISDICTIONS,
 } from '../data/config';
 import { useFavorites } from '../hooks/useFavorites';
 import { usePrograms } from '../hooks/usePrograms';
@@ -33,6 +34,7 @@ import {
   explainProgramMatch,
   filterAndSortPrograms,
   filterVisiblePrograms,
+  getJurisdictionCoverageStatus,
   getProgramAvailabilityForJurisdiction,
   isDirectKeywordMatch,
 } from '../utils/filterEngine';
@@ -863,25 +865,72 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
           </button>
         </div>
       ) : !isLoading && visiblePrograms.length === 0 ? (
-        <div className="bg-white rounded-2xl border-2 border-[#0C2339]/10 p-8 text-center space-y-3">
-          <p className="text-xl font-extrabold text-[#0C2339]">
-            {t.search.emptyTitle}
-          </p>
-          <p className="text-base text-[#486375] max-w-xl mx-auto">
-            {t.search.emptyBody}
-          </p>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={handleClearAllFilters}
-              className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#006A64] text-white font-bold cursor-pointer"
-            >
-              {t.search.clearButton}
-            </button>
-          )}
-        </div>
+        (() => {
+          const jurCode = (filters.jurisdiction || '').trim().toUpperCase();
+          const jurMeta = jurCode
+            ? US_JURISDICTIONS.find((j) => j.code.toUpperCase() === jurCode)
+            : undefined;
+          const jurLabel = jurMeta
+            ? isEn
+              ? jurMeta.labelEn
+              : jurMeta.labelEs
+            : jurCode;
+          return (
+            <div className="bg-white rounded-2xl border-2 border-[#0C2339]/10 p-8 text-center space-y-3">
+              <p className="text-xl font-extrabold text-[#0C2339]">
+                {jurLabel
+                  ? isEn
+                    ? `We are still working on ${jurLabel}`
+                    : `Aún estamos trabajando en ${jurLabel}`
+                  : t.search.emptyTitle}
+              </p>
+              <p className="text-base text-[#486375] max-w-xl mx-auto">
+                {jurLabel
+                  ? isEn
+                    ? `No state-specific programs are published for ${jurLabel} yet, or applicable federal programs are still under editorial review. Verified coverage is currently live in Florida and Puerto Rico.`
+                    : `Todavía no hay ayudas publicadas para ${jurLabel}, o los programas federales aplicables siguen en revisión editorial. Actualmente tenemos cobertura activa en Florida y Puerto Rico.`
+                  : t.search.emptyBody}
+              </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleClearAllFilters}
+                  className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#006A64] text-white font-bold cursor-pointer"
+                >
+                  {t.search.clearButton}
+                </button>
+              )}
+            </div>
+          );
+        })()
       ) : !isLoading ? (
         <div className="space-y-8">
+          {(() => {
+            const jurCode = (filters.jurisdiction || personalizedProfile.jurisdiction || '')
+              .trim()
+              .toUpperCase();
+            if (!jurCode) return null;
+            const cov = getJurisdictionCoverageStatus(allAllowedPrograms, jurCode, mode);
+            if (cov.level !== 'partial') return null;
+            const jurMeta = US_JURISDICTIONS.find(
+              (j) => j.code.toUpperCase() === jurCode
+            );
+            const jurLabel = jurMeta
+              ? isEn
+                ? jurMeta.labelEn
+                : jurMeta.labelEs
+              : jurCode;
+            return (
+              <div
+                role="status"
+                className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-950"
+              >
+                {isEn
+                  ? `Showing federal programs available in all 50 states + D.C. for ${jurLabel}. We continue verifying and adding state and local programs.`
+                  : `Mostrando programas federales disponibles en los 50 estados + D.C. para ${jurLabel}. Seguimos trabajando para sumar ayudas estatales y locales específicas.`}
+              </div>
+            );
+          })()}
           {personalizedApplied && groupedResults.matched.length > 0 && (
             <div className="space-y-4">
               <h3 className="text-lg font-extrabold text-[#006A64]">

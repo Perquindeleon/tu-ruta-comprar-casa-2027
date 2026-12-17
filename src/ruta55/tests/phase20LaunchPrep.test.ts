@@ -14,8 +14,10 @@ import { evaluateProgramGuidance } from '../utils/eligibilityRules';
 import {
   countProgramsByCategory,
   filterAndSortPrograms,
+  getJurisdictionCoverageStatus,
   programMatchesJurisdiction,
 } from '../utils/filterEngine';
+import { ProgramCard } from '../components/ProgramCard';
 
 describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reglas Dinámicas)', () => {
   it('includes exactly the 19 approved SNAP_FL guide sections and excludes the other 12 SNAP_FL + 31 PAN sections', () => {
@@ -309,5 +311,73 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     );
     expect(loadingHtmlEn).toContain('Loading program…');
     expect(loadingHtmlEn).not.toContain('Program not found');
+  });
+
+  it('matches US-50+DC federal programs when filtering Pennsylvania (PA) and labels them clearly as 50 states + D.C.', () => {
+    const sheet50States = {
+      Programs: [
+        {
+          program_id: 'RET',
+          category_es: 'Retiro e ingresos',
+          name_official: 'Social Security Retirement',
+          summary_es: 'Beneficios federales de retiro.',
+          summary_en: 'Federal retirement benefits.',
+          allowed_jurisdictions: 'US-50+DC, PR',
+          review_status: 'APROBADO',
+          start_url: 'https://www.ssa.gov/retirement',
+        },
+      ],
+      Locations: [
+        {
+          program_id: 'RET',
+          jurisdiction: 'US-50+DC',
+          scope: 'Federal (50 estados + D.C.)',
+          applications: 'Abiertas',
+        },
+        {
+          program_id: 'RET',
+          jurisdiction: 'PR',
+          scope: 'Puerto Rico',
+          applications: 'Abiertas',
+        },
+      ],
+    };
+
+    const out = normalizeRuta55PayloadWithDiagnostics(sheet50States, 'production');
+    expect(out.programs).toHaveLength(1);
+    const paResults = filterAndSortPrograms(
+      out.programs,
+      { ...DEFAULT_QUICK_FILTERS, jurisdiction: 'PA' },
+      'production',
+      'es'
+    );
+    expect(paResults).toHaveLength(1);
+    expect(getJurisdictionCoverageStatus(out.programs, 'PA', 'production').level).toBe('partial');
+
+    const cardEs = renderToStaticMarkup(
+      React.createElement(ProgramCard, {
+        program: paResults[0],
+        t: getRuta55Copy('es'),
+        lang: 'es',
+        selectedJurisdiction: 'PA',
+        isFavorite: false,
+        onToggleFavorite: () => {},
+        onOpenDetail: () => {},
+      })
+    );
+    expect(cardEs).toContain('50 estados + D.C.');
+
+    const cardEn = renderToStaticMarkup(
+      React.createElement(ProgramCard, {
+        program: paResults[0],
+        t: getRuta55Copy('en'),
+        lang: 'en',
+        selectedJurisdiction: 'PA',
+        isFavorite: false,
+        onToggleFavorite: () => {},
+        onOpenDetail: () => {},
+      })
+    );
+    expect(cardEn).toContain('All 50 states + D.C.');
   });
 });
