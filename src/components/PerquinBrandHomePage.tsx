@@ -4,10 +4,13 @@ import {
   Building2,
   Compass,
   Globe,
+  HeartPulse,
   Home,
   Mail,
   ShieldCheck,
   TrendingUp,
+  Utensils,
+  Zap,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -92,18 +95,18 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="flex items-center gap-3 text-left cursor-pointer"
+            className="flex items-center gap-3.5 text-left cursor-pointer group"
           >
             <img
               src="/perquin-portrait.webp"
               alt="Perquin de León"
-              className="w-10 h-10 rounded-full object-cover object-top grayscale border border-[#0C2339]/25"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-xs shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
             <div>
-              <span className="block text-base sm:text-lg font-extrabold text-[#0C2339] leading-tight">
+              <span className="block text-xl sm:text-2xl font-extrabold text-[#0C2339] leading-tight tracking-tight">
                 Perquin de León
               </span>
-              <span className="block text-xs font-semibold text-[#486375]">
+              <span className="block text-xs sm:text-sm font-semibold text-[#486375]">
                 perquindeleon.com
               </span>
             </div>
@@ -204,20 +207,150 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
             </div>
 
             <div className="lg:col-span-5 flex flex-col items-center lg:items-end gap-4">
-              <div className="w-full rounded-2xl bg-[#E8F4F1]/70 border border-[#006A64]/20 p-6 flex flex-col items-center text-center space-y-4">
-                <img
-                  src="/ruta55-logo.png"
-                  alt="Tu Ruta 55+"
-                  className="h-14 w-auto object-contain"
-                />
-                <p className="text-sm font-bold text-[#0C2339]">
-                  {isEn
-                    ? 'Free · No registration · ES / EN'
-                    : 'Gratis · Sin registro · Español e Inglés'}
-                </p>
-                <span className="text-xs font-extrabold text-[#006A64] bg-white px-3 py-1 rounded-full border border-[#006A64]/20">
-                  perquindeleon.com/tu-ruta-55 · /55
-                </span>
+              <div className="w-full rounded-2xl bg-gradient-to-br from-[#E8F4F1] via-[#F4FAF8] to-[#FFF9EC] border-2 border-[#006A64]/20 p-5 sm:p-6 flex flex-col items-center text-center space-y-4 shadow-xs relative overflow-hidden">
+                <style>{`
+                  @keyframes ruta55SunRise {
+                    0%, 100% { transform: translateY(0px) scale(1); opacity: 0.95; }
+                    50% { transform: translateY(-2.5px) scale(1.04); opacity: 1; }
+                  }
+                  @keyframes ruta55RoadFlow {
+                    0% { stroke-dashoffset: 36; }
+                    100% { stroke-dashoffset: 0; }
+                  }
+                  @keyframes ruta55ChipFloat {
+                    0%, 100% { transform: translateY(0px); }
+                    50% { transform: translateY(-3px); }
+                  }
+                  .ruta55-sun-anim {
+                    transform-box: fill-box;
+                    transform-origin: center bottom;
+                    animation: ruta55SunRise 3.6s ease-in-out infinite;
+                  }
+                  .ruta55-road-anim {
+                    stroke-dasharray: 8 10;
+                    animation: ruta55RoadFlow 2.4s linear infinite;
+                  }
+                  .ruta55-chip-1 { animation: ruta55ChipFloat 4s ease-in-out infinite; }
+                  .ruta55-chip-2 { animation: ruta55ChipFloat 4s ease-in-out 0.6s infinite; }
+                  .ruta55-chip-3 { animation: ruta55ChipFloat 4s ease-in-out 1.2s infinite; }
+                  @media (prefers-reduced-motion: reduce) {
+                    .ruta55-sun-anim, .ruta55-road-anim, .ruta55-chip-1, .ruta55-chip-2, .ruta55-chip-3 {
+                      animation: none !important;
+                    }
+                  }
+                `}</style>
+
+                {/* Live verified status pill */}
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-[#006A64]/20 text-[11px] sm:text-xs font-extrabold text-[#006A64] shadow-2xs">
+                  <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                    <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600" />
+                  </span>
+                  <span>
+                    {isEn
+                      ? '13 verified programs · FL & PR'
+                      : '13 programas verificados · FL y PR'}
+                  </span>
+                </div>
+
+                {/* Animated Tu Ruta 55+ Emblem + Wordmark */}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/tu-ruta-55')}
+                  className="group flex items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#006A64] rounded-xl px-2 py-1"
+                  aria-label={isEn ? 'Open Your Path 55+' : 'Abrir Tu Ruta 55+'}
+                >
+                  <svg
+                    viewBox="0 0 84 84"
+                    className="w-16 h-16 shrink-0 drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
+                    aria-hidden="true"
+                  >
+                    {/* Navy R silhouette */}
+                    <path
+                      d="M10 10 H48 C65 10 74 20 74 34 C74 45 67 53 56 56 L74 74 H54 L38 56 H27 V74 H10 Z"
+                      fill="#0C2339"
+                    />
+                    {/* Animated rising golden sun */}
+                    <path
+                      className="ruta55-sun-anim"
+                      d="M27 38 A17 17 0 0 1 61 38 Z"
+                      fill="#F4AB24"
+                    />
+                    {/* Horizon line */}
+                    <line
+                      x1="25"
+                      y1="38.5"
+                      x2="63"
+                      y2="38.5"
+                      stroke="#FAFBF8"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    {/* Winding road cutout + flowing dashed center line */}
+                    <path
+                      d="M44 40 C36 47 26 52 24 74 H48 C46 57 52 48 49 40 Z"
+                      fill="#FAFBF8"
+                    />
+                    <path
+                      className="ruta55-road-anim"
+                      d="M44 42 C39 49 34 57 35 72"
+                      fill="none"
+                      stroke="#F4AB24"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+
+                  <div className="text-left">
+                    <span className="block text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0C2339] leading-none">
+                      {isEn ? 'Your Path 55' : 'Tu Ruta 55'}
+                      <span className="text-[#F4AB24]">+</span>
+                    </span>
+                    <span className="block text-xs font-bold text-[#486375] mt-1">
+                      {isEn
+                        ? 'Free · No registration · ES / EN'
+                        : 'Gratis · Sin registro · Español e Inglés'}
+                    </span>
+                  </div>
+                </button>
+
+                {/* 3 animated interactive category context chips */}
+                <div className="w-full grid grid-cols-3 gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/tu-ruta-55')}
+                    className="ruta55-chip-1 min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-xl bg-white/95 hover:bg-white border border-[#0C2339]/10 hover:border-[#F4AB24] px-2 py-2 text-[11px] sm:text-xs font-bold text-[#0C2339] shadow-2xs cursor-pointer transition-colors"
+                  >
+                    <Utensils className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
+                    <span>{isEn ? 'Food' : 'Alimentos'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/tu-ruta-55')}
+                    className="ruta55-chip-2 min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-xl bg-white/95 hover:bg-white border border-[#0C2339]/10 hover:border-[#F4AB24] px-2 py-2 text-[11px] sm:text-xs font-bold text-[#0C2339] shadow-2xs cursor-pointer transition-colors"
+                  >
+                    <Zap className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
+                    <span>{isEn ? 'Energy' : 'Electricidad'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/tu-ruta-55')}
+                    className="ruta55-chip-3 min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-xl bg-white/95 hover:bg-white border border-[#0C2339]/10 hover:border-[#F4AB24] px-2 py-2 text-[11px] sm:text-xs font-bold text-[#0C2339] shadow-2xs cursor-pointer transition-colors"
+                  >
+                    <HeartPulse className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
+                    <span>{isEn ? 'Medicare' : 'Medicare'}</span>
+                  </button>
+                </div>
+
+                {/* Direct shortcut link */}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/tu-ruta-55')}
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#006A64] hover:text-[#0C2339] bg-white px-3.5 py-1.5 rounded-full border border-[#006A64]/25 shadow-2xs cursor-pointer transition-colors"
+                >
+                  <span>perquindeleon.com/tu-ruta-55 · /55</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>
