@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { 
   FLORIDA_BUILDERS_DATA, 
+  classifyOfferStatus,
+  getCurrentIncentivesMonthBadge,
   isOfferActive, 
   getDaysRemaining, 
   BuilderIncentive 
@@ -97,5 +99,87 @@ describe('Florida Builders Data & Expiration Logic', () => {
     // Past date should return 0
     const pastDate = new Date(2026, 11, 5, 12, 0, 0);
     expect(getDaysRemaining(mockOffer, pastDate)).toBe(0);
+  });
+
+  it('classifies active, pending, and expired offers without counting pending as active', () => {
+    const dec18 = new Date(2026, 11, 18, 12, 0, 0);
+    const baseOffer: BuilderIncentive = FLORIDA_BUILDERS_DATA[0];
+
+    const activeOffer: BuilderIncentive = {
+      ...baseOffer,
+      id: 'active-test',
+      name: 'Active Builder',
+      contractDeadline: 'Hasta 31 de Diciembre de 2026',
+      closingDeadline: 'Cierre antes de enero 2027',
+      expirationDate: '2026-12-31',
+    };
+
+    const pendingOffer: BuilderIncentive = {
+      ...activeOffer,
+      id: 'pending-test',
+      name: 'Richmond American Homes',
+      contractDeadline: 'Contratos hasta 30 Nov 2026 (confirmar extensión)',
+      closingDeadline: 'Cierre 31 Dic 2026',
+      expirationDate: '2026-12-31'
+    };
+
+    const expiredOffer: BuilderIncentive = {
+      ...activeOffer,
+      id: 'expired-test',
+      expirationDate: '2026-11-30'
+    };
+
+    const missingDateOffer: BuilderIncentive = {
+      ...activeOffer,
+      id: 'missing-date-test',
+      expirationDate: ''
+    };
+
+    expect(classifyOfferStatus(activeOffer, dec18)).toBe('active');
+    expect(isOfferActive(activeOffer, dec18)).toBe(true);
+    expect(getDaysRemaining(activeOffer, dec18)).toBeGreaterThan(0);
+
+    expect(classifyOfferStatus(pendingOffer, dec18)).toBe('pending');
+    expect(isOfferActive(pendingOffer, dec18)).toBe(false);
+    expect(getDaysRemaining(pendingOffer, dec18)).toBe(0);
+
+    expect(classifyOfferStatus(expiredOffer, dec18)).toBe('expired');
+    expect(isOfferActive(expiredOffer, dec18)).toBe(false);
+    expect(getDaysRemaining(expiredOffer, dec18)).toBe(0);
+
+    expect(classifyOfferStatus(missingDateOffer, dec18)).toBe('pending');
+    expect(isOfferActive(missingDateOffer, dec18)).toBe(false);
+  });
+
+  it('formats dynamic incentives menu badge without hardcoded month', () => {
+    const dec18 = new Date(2026, 11, 18, 12, 0, 0);
+    expect(getCurrentIncentivesMonthBadge('es', dec18)).toBe('Dic 2026');
+    expect(getCurrentIncentivesMonthBadge('en', dec18)).toBe('Dec 2026');
+  });
+
+  it('redirects www.perquindeleon.com to apex perquindeleon.com preserving path and query', async () => {
+    const { onRequest } = await import('../../functions/_middleware');
+
+    const next = async () => new Response('ok', { status: 200 });
+
+    const res55 = await onRequest({
+      request: new Request('https://www.perquindeleon.com/55?utm_source=fb'),
+      next,
+    } as any);
+    expect(res55.status).toBe(301);
+    expect(res55.headers.get('location')).toBe('https://perquindeleon.com/55?utm_source=fb');
+
+    const resDeep = await onRequest({
+      request: new Request('https://www.perquindeleon.com/tu-ruta-55/programa/RET'),
+      next,
+    } as any);
+    expect(resDeep.status).toBe(301);
+    expect(resDeep.headers.get('location')).toBe('https://perquindeleon.com/tu-ruta-55/programa/RET');
+
+    const resApex = await onRequest({
+      request: new Request('https://perquindeleon.com/55'),
+      next,
+    } as any);
+    expect(resApex.status).toBe(200);
   });
 });

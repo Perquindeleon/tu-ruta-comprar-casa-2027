@@ -27,23 +27,96 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
   const [videoOpen, setVideoOpen] = useState(false);
   const [guideContact, setGuideContact] = useState('');
   const [guideSent, setGuideSent] = useState(false);
+  const [guideSubmitting, setGuideSubmitting] = useState(false);
+  const [guideError, setGuideError] = useState<string | null>(null);
   const [realtorName, setRealtorName] = useState('');
   const [realtorContact, setRealtorContact] = useState('');
   const [realtorAlertSent, setRealtorAlertSent] = useState(false);
+  const [realtorSubmitting, setRealtorSubmitting] = useState(false);
+  const [realtorError, setRealtorError] = useState<string | null>(null);
 
-  const handleGuideSubmit = (e: React.FormEvent) => {
+  const handleGuideSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!guideContact.trim()) return;
-    setGuideSent(true);
-    setGuideContact('');
+    const trimmed = guideContact.trim();
+    if (!trimmed) return;
+    setGuideSubmitting(true);
+    setGuideError(null);
+    setGuideSent(false);
+    try {
+      const res = await fetch('/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'alert_subscription',
+          email: trimmed,
+          topic: 'guia_55_plus',
+          language: lang,
+          consentGranted: true,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setGuideError(
+          isEn
+            ? 'We could not register your request right now. Your input is still here — please check your email or write to info@perquindeleon.com.'
+            : 'No pudimos registrar tu solicitud en este momento. Tus datos siguen en el campo: verifica tu correo o escribe a info@perquindeleon.com.'
+        );
+        return;
+      }
+      setGuideSent(true);
+      setGuideContact('');
+    } catch {
+      setGuideError(
+        isEn
+          ? 'Connection error while registering your request. Your input was preserved so you can try again.'
+          : 'Error de conexión al registrar tu solicitud. Conservamos lo que escribiste para que puedas reintentar.'
+      );
+    } finally {
+      setGuideSubmitting(false);
+    }
   };
 
-  const handleRealtorAlertSubmit = (e: React.FormEvent) => {
+  const handleRealtorAlertSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!realtorName.trim() || !realtorContact.trim()) return;
-    setRealtorAlertSent(true);
-    setRealtorName('');
-    setRealtorContact('');
+    const nameTrimmed = realtorName.trim();
+    const contactTrimmed = realtorContact.trim();
+    if (!nameTrimmed || !contactTrimmed) return;
+    setRealtorSubmitting(true);
+    setRealtorError(null);
+    setRealtorAlertSent(false);
+    try {
+      const res = await fetch('/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'alert_subscription',
+          email: contactTrimmed,
+          topic: `realtor_alerts:${nameTrimmed}`,
+          language: lang,
+          consentGranted: true,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setRealtorError(
+          isEn
+            ? 'Could not register realtor alerts right now. Your fields are preserved; use /formulario or info@perquindeleon.com.'
+            : 'No pudimos registrar tus alertas ahora. Conservamos tus datos; usa /formulario o escribe a info@perquindeleon.com.'
+        );
+        return;
+      }
+      setRealtorAlertSent(true);
+      setRealtorName('');
+      setRealtorContact('');
+    } catch {
+      setRealtorError(
+        isEn
+          ? 'Connection error. Your name and contact were preserved so you can try again.'
+          : 'Error de conexión. Conservamos tu nombre y contacto para que puedas reintentar.'
+      );
+    } finally {
+      setRealtorSubmitting(false);
+    }
   };
 
   useEffect(() => {
@@ -288,39 +361,62 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           <div className="bg-[#FFF9EC] rounded-2xl border border-[#F4AB24]/50 p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1 max-w-xl">
               <p className="text-base font-extrabold text-[#0C2339]">
-                {isEn ? 'Get the free 55+ guide by email or WhatsApp' : 'Recibe la guía gratis 55+ por email o WhatsApp'}
+                {isEn ? 'Request the free 55+ guide by email' : 'Solicita la guía gratis 55+ por correo'}
               </p>
               <p className="text-xs sm:text-sm text-[#486375]">
                 {isEn
-                  ? 'Educational information only — not personalized financial or legal advice.'
-                  : 'Contenido educativo e informativo, no asesoría financiera ni legal personalizada.'}
+                  ? 'You will receive an educational summary of 55+ public assistance paths (not personalized financial or legal advice). '
+                  : 'Recibirás una guía educativa con pasos para consultar ayudas 55+ (no es asesoría financiera ni legal personalizada). '}
+                <a
+                  href="/privacidad"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/privacidad');
+                  }}
+                  className="font-bold text-[#006A64] underline"
+                >
+                  {isEn ? 'Privacy policy' : 'Política de privacidad'}
+                </a>
+                .
               </p>
             </div>
             {guideSent ? (
               <p role="status" className="text-sm font-extrabold text-[#006A64]">
-                {isEn ? '✓ Request saved. We will send the guide soon.' : '✓ Solicitud guardada. Te enviaremos la guía pronto.'}
+                {isEn
+                  ? '✓ Request registered. Delivery will occur once the email dispatch channel is confirmed.'
+                  : '✓ Solicitud registrada. La entrega se realizará al confirmar el canal de envío.'}
               </p>
             ) : (
-              <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-                <label htmlFor="home-guide-contact-top" className="sr-only">
-                  {isEn ? 'Email or WhatsApp' : 'Email o WhatsApp'}
-                </label>
-                <input
-                  id="home-guide-contact-top"
-                  type="text"
-                  required
-                  value={guideContact}
-                  onChange={(e) => setGuideContact(e.target.value)}
-                  placeholder={isEn ? 'Email or WhatsApp...' : 'Tu email o WhatsApp...'}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-sm text-[#0C2339] sm:w-64"
-                />
-                <button
-                  type="submit"
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#006A64] hover:bg-[#0C2339] text-white text-sm font-extrabold cursor-pointer whitespace-nowrap"
-                >
-                  {isEn ? 'Send guide' : 'Enviar guía'}
-                </button>
-              </form>
+              <div className="space-y-2 w-full lg:w-auto">
+                <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+                  <label htmlFor="home-guide-contact-top" className="sr-only">
+                    {isEn ? 'Email address' : 'Correo electrónico'}
+                  </label>
+                  <input
+                    id="home-guide-contact-top"
+                    type="email"
+                    required
+                    value={guideContact}
+                    onChange={(e) => setGuideContact(e.target.value)}
+                    placeholder={isEn ? 'Your email...' : 'Tu correo electrónico...'}
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-sm text-[#0C2339] sm:w-64"
+                  />
+                  <button
+                    type="submit"
+                    disabled={guideSubmitting}
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#006A64] hover:bg-[#0C2339] text-white text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
+                  >
+                    {guideSubmitting
+                      ? isEn ? 'Registering…' : 'Registrando…'
+                      : isEn ? 'Request free guide' : 'Solicitar guía gratis'}
+                  </button>
+                </form>
+                {guideError && (
+                  <p role="alert" className="text-xs font-bold text-rose-700 max-w-md">
+                    {guideError}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </section>
@@ -390,39 +486,64 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                       className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/15 p-3 space-y-2"
                     >
                       <p className="text-xs font-extrabold text-[#0C2339]">
-                        {isEn ? 'Quick Realtor alerts (2 fields)' : 'Alertas rápidas para Realtors (2 campos)'}
+                        {isEn ? 'Realtor updates & alerts (2 fields)' : 'Alertas para Realtors (2 campos)'}
+                      </p>
+                      <p className="text-[11px] text-[#486375]">
+                        {isEn
+                          ? 'Receive updates on Realtor web/content openings. '
+                          : 'Recibe avisos de disponibilidad para web y contenido. '}
+                        <a
+                          href="/privacidad"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate('/privacidad');
+                          }}
+                          className="font-bold text-[#006A64] underline"
+                        >
+                          {isEn ? 'Privacy' : 'Privacidad'}
+                        </a>
                       </p>
                       {realtorAlertSent ? (
                         <p role="status" className="text-xs font-bold text-[#006A64]">
-                          {isEn ? '✓ Alert preference saved.' : '✓ Preferencia de alertas guardada.'}
+                          {isEn ? '✓ Alert request registered.' : '✓ Solicitud de alertas registrada.'}
                         </p>
                       ) : (
-                        <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row gap-2">
-                          <input
-                            type="text"
-                            required
-                            aria-label={isEn ? 'Your name' : 'Tu nombre'}
-                            value={realtorName}
-                            onChange={(e) => setRealtorName(e.target.value)}
-                            placeholder={isEn ? 'Name' : 'Nombre'}
-                            className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
-                          />
-                          <input
-                            type="text"
-                            required
-                            aria-label={isEn ? 'Email or WhatsApp' : 'Email o WhatsApp'}
-                            value={realtorContact}
-                            onChange={(e) => setRealtorContact(e.target.value)}
-                            placeholder={isEn ? 'Email / WhatsApp' : 'Email / WhatsApp'}
-                            className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
-                          />
-                          <button
-                            type="submit"
-                            className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#006A64] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap"
-                          >
-                            {isEn ? 'Alert me' : 'Avisarme'}
-                          </button>
-                        </form>
+                        <>
+                          <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row gap-2">
+                            <input
+                              type="text"
+                              required
+                              aria-label={isEn ? 'Your name' : 'Tu nombre'}
+                              value={realtorName}
+                              onChange={(e) => setRealtorName(e.target.value)}
+                              placeholder={isEn ? 'Name' : 'Nombre'}
+                              className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                            />
+                            <input
+                              type="email"
+                              required
+                              aria-label={isEn ? 'Email address' : 'Correo electrónico'}
+                              value={realtorContact}
+                              onChange={(e) => setRealtorContact(e.target.value)}
+                              placeholder={isEn ? 'Email address' : 'Correo electrónico'}
+                              className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                            />
+                            <button
+                              type="submit"
+                              disabled={realtorSubmitting}
+                              className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#006A64] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
+                            >
+                              {realtorSubmitting
+                                ? isEn ? 'Saving…' : 'Enviando…'
+                                : isEn ? 'Request alerts' : 'Solicitar alertas'}
+                            </button>
+                          </form>
+                          {realtorError && (
+                            <p role="alert" className="text-[11px] font-bold text-rose-700">
+                              {realtorError}
+                            </p>
+                          )}
+                        </>
                       )}
                     </div>
                   )}

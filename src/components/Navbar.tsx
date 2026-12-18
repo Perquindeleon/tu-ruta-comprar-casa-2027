@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Menu, X, Calculator, CheckSquare, HelpCircle, BookOpen, Download, Globe, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { getCurrentIncentivesMonthBadge } from '../data/floridaBuildersData';
 
 interface NavbarProps {
   onNavigate: (sectionId: string) => void;
@@ -24,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang, r5 } = useLanguage();
   const isEn = lang === 'en';
+  const incentivesMonthBadge = getCurrentIncentivesMonthBadge(lang);
 
   const handleResetTrigger = onOpenResetModal || onResetSession;
 
@@ -95,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span>🏡 {isEn ? 'Florida New Homes' : 'Incentivos Florida'}</span>
                 <span className="bg-[#C7E7A4] text-emerald-950 text-[9px] px-1.5 py-0.5 rounded-full font-black uppercase">
-                  Nov 2026
+                  {incentivesMonthBadge}
                 </span>
               </button>
             )}
@@ -248,7 +250,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{isEn ? 'Florida New Homes & Incentives' : 'Casas Nuevas e Incentivos Florida'}</span>
               </span>
               <span className="bg-[#C7E7A4] text-emerald-950 text-[10px] px-2 py-0.5 rounded-full font-black">
-                Nov 2026
+                {incentivesMonthBadge}
               </span>
             </button>
           )}

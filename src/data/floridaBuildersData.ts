@@ -425,29 +425,81 @@ export const FLORIDA_BUILDERS_DATA: BuilderIncentive[] = [
   }
 ];
 
+export type OfferStatus = 'active' | 'pending' | 'expired';
+
+function parseIsoEndOfDay(rawDate: string | undefined): number | null {
+  if (!rawDate) return null;
+  const match = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(rawDate.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
+  return new Date(year, month - 1, day, 23, 59, 59, 999).getTime();
+}
+
+const PENDING_TEXT_REGEX = /confirmar|extensi[oó]n|venci[oó]|pendiente|pending|unconfirmed/i;
+
 /**
- * Checks whether an offer is active and has not reached its expiration date.
- * If expirationDate is omitted or today <= expirationDate (end of day local time), returns true.
+ * Classifies an incentive offer as active, pending confirmation, or expired
+ * using verified dates (expirationDate + contractDeadline) and status notes.
  */
-export function isOfferActive(offer: BuilderIncentive, referenceDate: Date = new Date()): boolean {
-  if (!offer.expirationDate) return true;
-  const parts = offer.expirationDate.split('-').map(Number);
-  if (parts.length !== 3) return true;
-  const [year, month, day] = parts;
-  const expiry = new Date(year, month - 1, day, 23, 59, 59, 999);
-  return expiry.getTime() >= referenceDate.getTime();
+export function classifyOfferStatus(
+  offer: BuilderIncentive,
+  referenceDate: Date = new Date()
+): OfferStatus {
+  const refMs = referenceDate.getTime();
+  const expiryMs = parseIsoEndOfDay(offer.expirationDate);
+  if (expiryMs === null) {
+    return 'pending';
+  }
+  if (expiryMs < refMs) {
+    return 'expired';
+  }
+
+  const contractMs = parseIsoEndOfDay(offer.contractDeadline);
+  if (contractMs !== null && contractMs < refMs) {
+    return 'pending';
+  }
+
+  const combinedText = `${offer.contractDeadline} ${offer.structureTag} ${offer.structureDesc} ${offer.promoName} ${offer.badge}`;
+  if (PENDING_TEXT_REGEX.test(combinedText)) {
+    return 'pending';
+  }
+
+  return 'active';
 }
 
 /**
- * Calculates remaining days until expiration.
+ * Checks whether an offer is strictly active (excludes expired and pending confirmation).
+ */
+export function isOfferActive(offer: BuilderIncentive, referenceDate: Date = new Date()): boolean {
+  return classifyOfferStatus(offer, referenceDate) === 'active';
+}
+
+/**
+ * Calculates remaining days until expiration for strictly active offers only.
+ * Pending confirmation and expired offers always return 0 (no active countdown).
  */
 export function getDaysRemaining(offer: BuilderIncentive, referenceDate: Date = new Date()): number {
-  if (!offer.expirationDate) return 0;
-  const parts = offer.expirationDate.split('-').map(Number);
-  if (parts.length !== 3) return 0;
-  const [year, month, day] = parts;
-  const expiry = new Date(year, month - 1, day, 23, 59, 59, 999);
-  const diffTime = expiry.getTime() - referenceDate.getTime();
+  if (classifyOfferStatus(offer, referenceDate) !== 'active') return 0;
+  const expiryMs = parseIsoEndOfDay(offer.expirationDate);
+  if (expiryMs === null) return 0;
+  const diffTime = expiryMs - referenceDate.getTime();
   if (diffTime <= 0) return 0;
   return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * Shared dynamic month/year label used by both Navbar and FloridaIncentivesPage.
+ */
+export function getCurrentIncentivesMonthBadge(
+  lang: 'es' | 'en',
+  referenceDate: Date = new Date()
+): string {
+  const raw = referenceDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', {
+    month: 'short',
+    year: 'numeric',
+  });
+  return raw.replace('.', '').replace(/^./, (ch) => ch.toUpperCase());
 }

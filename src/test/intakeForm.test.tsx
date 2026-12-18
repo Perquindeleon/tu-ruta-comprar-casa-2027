@@ -299,17 +299,15 @@ describe('Portal SSR markup and buyer storage isolation', () => {
   it('renders PrivacyPage with explicit /formulario vs local buyer guide distinction', () => {
     const html = renderToStaticMarkup(<PrivacyPage />);
 
-    expect(html).toContain('Perquin — Web y Contenido');
+    expect(html).toContain('Perquin de León');
+    expect(html).toContain('perquindeleon.com');
     expect(html).toContain('/formulario');
     expect(html).toContain('Cloudflare Pages / D1');
     expect(html).toContain('/propuesta/[token]');
-    expect(html).toContain('/panel');
+    expect(html).toContain('/api/ruta55/intake');
     expect(html).toContain('localStorage');
-    expect(html).toContain('/incentivos-florida');
-    expect(html).toContain('Contraseñas');
-    expect(html).toContain('Códigos de verificación');
-    expect(html).toContain('Documentos de identidad');
-    expect(html).toContain('Datos bancarios');
+    expect(html).toContain('Seguro Social (SSN)');
+    expect(html).toContain('info@perquindeleon.com');
     expect(html).not.toContain('tu_ruta_2027_data');
   });
 

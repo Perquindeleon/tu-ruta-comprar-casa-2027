@@ -28,6 +28,7 @@ import {
 import { 
   FLORIDA_BUILDERS_DATA, 
   BuilderIncentive, 
+  classifyOfferStatus,
   isOfferActive, 
   getDaysRemaining 
 } from '../data/floridaBuildersData';
@@ -174,9 +175,12 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
   
   const totalOffersCount = buildersData.length;
   const activeOffersCount = useMemo(() => {
-    return buildersData.filter((b) => isOfferActive(b, today)).length;
+    return buildersData.filter((b) => classifyOfferStatus(b, today) === 'active').length;
   }, [buildersData, today]);
-  const expiredOffersCount = totalOffersCount - activeOffersCount;
+  const pendingOffersCount = useMemo(() => {
+    return buildersData.filter((b) => classifyOfferStatus(b, today) === 'pending').length;
+  }, [buildersData, today]);
+  const expiredOffersCount = Math.max(0, totalOffersCount - activeOffersCount - pendingOffersCount);
 
   // Filtered & sorted builders
   const filteredBuilders = useMemo(() => {
@@ -560,7 +564,7 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
                       onChange={(e) => setHideExpired(e.target.checked)}
                       className="rounded text-[#2B7A55] focus:ring-[#2B7A55]"
                     />
-                    <span>{isEn ? 'Hide expired' : 'Ocultar vencidas'}</span>
+                    <span>{isEn ? 'Hide expired / pending' : 'Ocultar vencidas y por confirmar'}</span>
                   </label>
 
                   {/* Google Sheets Live Status Badge */}
@@ -697,8 +701,10 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredBuilders.map((b) => {
+                  const status = classifyOfferStatus(b, today);
                   const daysLeft = getDaysRemaining(b, today);
-                  const active = isOfferActive(b, today);
+                  const active = status === 'active';
+                  const isPending = status === 'pending';
 
                   // Color tag based on structure
                   let tagClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
@@ -709,7 +715,11 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
                     <div
                       key={b.id}
                       className={`bg-white rounded-2xl shadow-xs hover:shadow-md transition-all border flex flex-col justify-between overflow-hidden ${
-                        !active ? 'opacity-70 bg-slate-50/80 border-slate-200' : 'border-slate-200'
+                        status === 'expired'
+                          ? 'opacity-70 bg-slate-50/80 border-slate-200'
+                          : isPending
+                          ? 'border-amber-300 bg-amber-50/20'
+                          : 'border-slate-200'
                       }`}
                     >
                       <div className="p-5 space-y-4">
@@ -728,32 +738,56 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
                           </span>
                         </div>
 
-                        {/* Expiration Alert Box with Countdown */}
+                        {/* Expiration Alert Box with Countdown (only for strictly active offers) */}
                         <div className={`rounded-xl p-3 text-[11px] space-y-1 border ${
-                          !active
+                          status === 'expired'
                             ? 'bg-slate-100 text-slate-700 border-slate-300'
+                            : isPending
+                            ? 'bg-amber-50 text-amber-950 border-amber-300'
                             : daysLeft <= 7
                             ? 'bg-rose-50 text-rose-950 border-rose-300'
                             : 'bg-rose-50/70 text-rose-950 border-rose-200/80'
                         }`}>
-                          <div className="flex items-center justify-between font-bold">
+                          <div className="flex items-center justify-between gap-2 font-bold">
                             <span className="flex items-center gap-1.5">
-                              <Clock className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                              <span>{isEn ? `Deadline: ${b.contractDeadline}` : `Vence: ${b.contractDeadline}`}</span>
+                              <Clock className={`w-3.5 h-3.5 shrink-0 ${isPending ? 'text-amber-700' : 'text-rose-600'}`} />
+                              <span>
+                                {isEn
+                                  ? `Contract deadline: ${b.contractDeadline}`
+                                  : `Plazo de contrato: ${b.contractDeadline}`}
+                              </span>
                             </span>
                             {active ? (
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0 ${
                                 daysLeft <= 7 ? 'bg-rose-600 text-white animate-pulse' : 'bg-rose-100 text-rose-800'
                               }`}>
                                 {isEn ? `${daysLeft} days left` : `Quedan ${daysLeft} días`}
                               </span>
+                            ) : isPending ? (
+                              <span className="bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0">
+                                {isEn ? 'Pending confirmation' : 'Pendiente de confirmar'}
+                              </span>
                             ) : (
-                              <span className="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold">
+                              <span className="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">
                                 {isEn ? 'Expired' : 'Vencida'}
                               </span>
                             )}
                           </div>
-                          <p className="text-slate-600 pl-5 text-[10px] leading-tight">{b.closingDeadline}</p>
+                          <p className="text-slate-600 pl-5 text-[10px] leading-tight">
+                            {isEn ? `Closing / note: ${b.closingDeadline}` : `Cierre / nota: ${b.closingDeadline}`}
+                          </p>
+                          {isPending && b.link && (
+                            <p className="pl-5 text-[10px]">
+                              <a
+                                href={b.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-bold text-amber-900 underline"
+                              >
+                                {isEn ? 'Verify current terms on builder site ↗' : 'Confirmar vigencia en fuente oficial ↗'}
+                              </a>
+                            </p>
+                          )}
                         </div>
 
                         {/* Main Incentive Highlights */}
