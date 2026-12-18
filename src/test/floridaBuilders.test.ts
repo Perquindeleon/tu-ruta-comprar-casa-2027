@@ -3,6 +3,7 @@ import {
   FLORIDA_BUILDERS_DATA, 
   classifyOfferStatus,
   getCurrentIncentivesMonthBadge,
+  getLiveIncentivesReferenceDate,
   isOfferActive, 
   getDaysRemaining, 
   BuilderIncentive 
@@ -231,12 +232,11 @@ describe('Florida Builders Data & Expiration Logic', () => {
       env
     );
     expect(res1.status).toBe(201);
-    const data1 = (await res1.json()) as { stored?: boolean; id?: string; interest?: string };
-    expect(data1.stored).toBe(true);
-    expect(data1.id).toBeTruthy();
-    expect(data1.interest).toBe('guia_55_plus');
+    const data1 = (await res1.json()) as { accepted?: boolean; status?: string };
+    expect(data1.accepted).toBe(true);
+    expect(data1.status).toBe('registrada_pendiente_entrega');
 
-    // 2. Duplicate same contact + same interest -> blocked without losing record
+    // 2. Duplicate same contact + same interest -> silent dedup without exposing DB membership or internal IDs
     const resDup = await handleRuta55IntakeRequest(
       new Request('https://preview.example/api/ruta55/intake', {
         method: 'POST',
@@ -253,9 +253,13 @@ describe('Florida Builders Data & Expiration Logic', () => {
       env
     );
     expect(resDup.status).toBe(200);
-    const dataDup = (await resDup.json()) as { stored?: boolean; duplicate?: boolean };
-    expect(dataDup.stored).toBe(false);
-    expect(dataDup.duplicate).toBe(true);
+    const dataDup = (await resDup.json()) as { ok?: boolean; accepted?: boolean; duplicate?: boolean; id?: string; contactId?: string };
+    expect(dataDup.ok).toBe(true);
+    expect(dataDup.accepted).toBe(true);
+    expect(dataDup.duplicate).toBeUndefined();
+    expect(dataDup.id).toBeUndefined();
+    expect(dataDup.contactId).toBeUndefined();
+    expect(interestsTable.size).toBe(1);
 
     // 3. Same contact + second independent interest (realtor_alerts) -> stored cleanly without overwriting guia_55_plus
     const res2 = await handleRuta55IntakeRequest(
@@ -275,9 +279,9 @@ describe('Florida Builders Data & Expiration Logic', () => {
       env
     );
     expect(res2.status).toBe(201);
-    const data2 = (await res2.json()) as { stored?: boolean; interest?: string };
-    expect(data2.stored).toBe(true);
-    expect(data2.interest).toBe('realtor_alerts');
+    const data2 = (await res2.json()) as { accepted?: boolean; status?: string };
+    expect(data2.accepted).toBe(true);
+    expect(data2.status).toBe('registrada_pendiente_entrega');
     expect(interestsTable.size).toBe(2);
 
     // 4. Invalid contact -> 400 error
@@ -297,10 +301,17 @@ describe('Florida Builders Data & Expiration Logic', () => {
     expect(resBad.status).toBe(400);
   });
 
-  it('formats dynamic incentives menu badge without hardcoded month', () => {
+  it('formats dynamic incentives menu badge and updates automatically from Google Sheets dates', () => {
     const dec18 = new Date(2026, 11, 18, 12, 0, 0);
     expect(getCurrentIncentivesMonthBadge('es', dec18)).toBe('Dic 2026');
     expect(getCurrentIncentivesMonthBadge('en', dec18)).toBe('Dec 2026');
+
+    const jan2027Sheet = [
+      { ...FLORIDA_BUILDERS_DATA[0], expirationDate: '2027-01-31' },
+    ];
+    const syncedDate = getLiveIncentivesReferenceDate(jan2027Sheet, dec18);
+    expect(getCurrentIncentivesMonthBadge('es', syncedDate)).toBe('Ene 2027');
+    expect(getCurrentIncentivesMonthBadge('en', syncedDate)).toBe('Jan 2027');
   });
 
   it('redirects www.perquindeleon.com to apex perquindeleon.com preserving path and query', async () => {

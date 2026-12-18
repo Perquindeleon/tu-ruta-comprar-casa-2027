@@ -29,6 +29,8 @@ import {
   FLORIDA_BUILDERS_DATA, 
   BuilderIncentive, 
   classifyOfferStatus,
+  getCurrentIncentivesLongMonth,
+  getLiveIncentivesReferenceDate,
   isOfferActive, 
   getDaysRemaining 
 } from '../data/floridaBuildersData';
@@ -156,6 +158,14 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
         setBuildersData(parsed);
         setIsLiveConnected(true);
         setLastSyncTime(new Date());
+        if (typeof window !== 'undefined') {
+          const syncDate = getLiveIncentivesReferenceDate(parsed, new Date());
+          window.dispatchEvent(
+            new CustomEvent('incentives-month-sync', {
+              detail: { timestamp: syncDate.getTime() },
+            })
+          );
+        }
       }
     } catch (err) {
       console.warn('Google Sheet live sync failed, continuing with built-in data:', err);
@@ -169,9 +179,11 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
   }, []);
 
   const currentMonthYear = useMemo(() => {
-    const raw = today.toLocaleDateString(isEn ? 'en-US' : 'es-ES', { month: 'long', year: 'numeric' });
-    return raw.charAt(0).toUpperCase() + raw.slice(1);
-  }, [today, isEn]);
+    const refDate = isLiveConnected
+      ? getLiveIncentivesReferenceDate(buildersData, today)
+      : today;
+    return getCurrentIncentivesLongMonth(isEn ? 'en' : 'es', refDate);
+  }, [buildersData, isLiveConnected, today, isEn]);
   
   const totalOffersCount = buildersData.length;
   const activeOffersCount = useMemo(() => {

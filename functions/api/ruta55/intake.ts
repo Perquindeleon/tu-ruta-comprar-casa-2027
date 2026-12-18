@@ -367,15 +367,16 @@ export async function handleRuta55IntakeRequest(
         .first<{ id: string; status: string }>();
 
       if (existingInterest && existingInterest.status !== 'baja') {
-        return json({
-          ok: true,
-          stored: false,
-          duplicate: true,
-          status: 'already_registered',
-          id: existingInterest.id,
-          contactId: contactRow.id,
-          interest,
-        });
+        // Deduplicate silently in D1 without revealing DB membership or internal IDs publicly
+        return json(
+          {
+            ok: true,
+            accepted: true,
+            status: 'registrada_pendiente_entrega',
+            deliveryPending: true,
+          },
+          200
+        );
       }
 
       const interestId = existingInterest?.id || crypto.randomUUID();
@@ -424,14 +425,9 @@ export async function handleRuta55IntakeRequest(
       return json(
         {
           ok: true,
-          stored: true,
-          id: verified.id,
-          contactId: contactRow.id,
-          interest,
-          channel: parsedContact.channel,
+          accepted: true,
           status: verified.status,
           deliveryPending: true,
-          createdAt: verified.created_at,
         },
         201
       );

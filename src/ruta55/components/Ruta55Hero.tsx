@@ -18,12 +18,12 @@ export const Ruta55Hero: React.FC<Ruta55HeroProps> = ({
   return (
     <section
       aria-labelledby="ruta55-hero-title"
-      className="bg-[#FAFBF8] border-b border-[#0C2339]/10 py-5 sm:py-8 px-4 sm:px-6 lg:px-8"
+      className="bg-[#FAFBF8] border-b border-[#0C2339]/10 py-3 sm:py-8 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center">
         {/* Left column (first on mobile): Title + Immediate Search Form */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="space-y-2">
+        <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
+          <div className="space-y-1 sm:space-y-2">
             <h1
               id="ruta55-hero-title"
               className="text-2xl sm:text-4xl font-extrabold text-[#0C2339] tracking-tight leading-[1.15]"
@@ -32,7 +32,7 @@ export const Ruta55Hero: React.FC<Ruta55HeroProps> = ({
                 ? 'Find benefits for you or your family'
                 : 'Encuentra ayudas para ti o tu familia'}
             </h1>
-            <p className="text-base sm:text-lg text-[#486375] leading-relaxed">
+            <p className="text-[15px] sm:text-lg text-[#486375] leading-snug sm:leading-relaxed">
               {isEn
                 ? 'If you are 55 or older, explore options for food, housing, health care and other expenses.'
                 : 'Si tienes 55 años o más, explora opciones para alimentos, vivienda, salud y otros gastos.'}

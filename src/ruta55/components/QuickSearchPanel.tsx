@@ -140,7 +140,7 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
   };
 
   const quickFormContent = (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="space-y-2.5 sm:space-y-4">
       {/* Recipient toggle: Para mí / Para un familiar */}
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-extrabold uppercase tracking-wider text-[#486375] mr-1">
@@ -192,7 +192,7 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
 
       <div
         className={`grid grid-cols-1 sm:grid-cols-2 ${
-          variant === 'hero' ? 'gap-3' : 'lg:grid-cols-4 gap-4'
+          variant === 'hero' ? 'gap-2 sm:gap-3' : 'lg:grid-cols-4 gap-4'
         }`}
       >
         <div>
@@ -209,7 +209,7 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
               setEmptyCriteriaHint(false);
               onFiltersChange({ ...filters, jurisdiction: e.target.value });
             }}
-            className="w-full min-h-[48px] px-3.5 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-base"
+            className="w-full min-h-[44px] sm:min-h-[48px] px-3.5 py-1.5 sm:py-2 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-base"
           >
             <option value="">{t.search.jurisdictionPlaceholder}</option>
             {US_JURISDICTIONS.map((j) => (
@@ -326,10 +326,10 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
         </div>
       )}
 
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3 pt-0.5 sm:pt-1">
         <button
           type="submit"
-          className={`min-h-[52px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-xl text-base sm:text-lg font-extrabold shadow-xs transition-colors cursor-pointer ${
+          className={`min-h-[48px] sm:min-h-[52px] inline-flex items-center justify-center gap-2.5 px-7 py-2.5 sm:py-3 rounded-xl text-base sm:text-lg font-extrabold shadow-xs transition-colors cursor-pointer ${
             variant === 'hero'
               ? 'bg-[#F4AB24] hover:bg-[#e09b19] text-[#0C2339]'
               : 'bg-[#006A64] hover:bg-[#0C2339] text-white'

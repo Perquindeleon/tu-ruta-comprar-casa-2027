@@ -494,7 +494,25 @@ export function getDaysRemaining(offer: BuilderIncentive, referenceDate: Date = 
 }
 
 /**
- * Shared dynamic month/year label used by both Navbar and FloridaIncentivesPage (never hardcoded).
+ * Derives the effective reference month/year from live Google Sheets offers
+ * when available, falling back to the current date.
+ */
+export function getLiveIncentivesReferenceDate(
+  offers: BuilderIncentive[],
+  fallbackDate: Date = new Date()
+): Date {
+  let latestMs = 0;
+  for (const offer of offers) {
+    const ms = parseIsoEndOfDay(offer.expirationDate);
+    if (ms !== null && ms > latestMs) {
+      latestMs = ms;
+    }
+  }
+  return latestMs > 0 ? new Date(latestMs) : fallbackDate;
+}
+
+/**
+ * Shared dynamic month/year short label used by Navbar (never hardcoded).
  */
 export function getCurrentIncentivesMonthBadge(
   lang: 'es' | 'en',
@@ -505,4 +523,18 @@ export function getCurrentIncentivesMonthBadge(
     year: 'numeric',
   });
   return raw.replace('.', '').replace(/^./, (ch) => ch.toUpperCase());
+}
+
+/**
+ * Shared dynamic month/year long label used by FloridaIncentivesPage (never hardcoded).
+ */
+export function getCurrentIncentivesLongMonth(
+  lang: 'es' | 'en',
+  referenceDate: Date = new Date()
+): string {
+  const raw = referenceDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', {
+    month: 'long',
+    year: 'numeric',
+  });
+  return raw.replace(/^./, (ch) => ch.toUpperCase());
 }

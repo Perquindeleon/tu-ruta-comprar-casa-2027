@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Menu, X, Calculator, CheckSquare, HelpCircle, BookOpen, Download, Globe, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getCurrentIncentivesMonthBadge } from '../data/floridaBuildersData';
@@ -25,7 +25,21 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang, r5 } = useLanguage();
   const isEn = lang === 'en';
-  const incentivesMonthBadge = getCurrentIncentivesMonthBadge(lang);
+  const [syncedIncentivesDate, setSyncedIncentivesDate] = useState<Date | undefined>(undefined);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ timestamp?: number }>).detail;
+      if (detail?.timestamp) {
+        setSyncedIncentivesDate(new Date(detail.timestamp));
+      }
+    };
+    window.addEventListener('incentives-month-sync', handler);
+    return () => window.removeEventListener('incentives-month-sync', handler);
+  }, []);
+
+  const incentivesMonthBadge = getCurrentIncentivesMonthBadge(lang, syncedIncentivesDate);
 
   const handleResetTrigger = onOpenResetModal || onResetSession;
 

@@ -27,15 +27,11 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
   const [videoOpen, setVideoOpen] = useState(false);
   const [guideContact, setGuideContact] = useState('');
   const [guideSent, setGuideSent] = useState(false);
-  const [guideRecordId, setGuideRecordId] = useState<string | null>(null);
-  const [guideDuplicate, setGuideDuplicate] = useState(false);
   const [guideSubmitting, setGuideSubmitting] = useState(false);
   const [guideError, setGuideError] = useState<string | null>(null);
   const [realtorName, setRealtorName] = useState('');
   const [realtorContact, setRealtorContact] = useState('');
   const [realtorAlertSent, setRealtorAlertSent] = useState(false);
-  const [realtorRecordId, setRealtorRecordId] = useState<string | null>(null);
-  const [realtorDuplicate, setRealtorDuplicate] = useState(false);
   const [realtorSubmitting, setRealtorSubmitting] = useState(false);
   const [realtorError, setRealtorError] = useState<string | null>(null);
 
@@ -46,7 +42,6 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
     setGuideSubmitting(true);
     setGuideError(null);
     setGuideSent(false);
-    setGuideDuplicate(false);
     try {
       const res = await fetch('/api/ruta55/intake', {
         method: 'POST',
@@ -64,30 +59,24 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       });
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
+        accepted?: boolean;
         stored?: boolean;
-        duplicate?: boolean;
-        id?: string;
         status?: string;
         error?: string;
       };
-      if (data.duplicate) {
-        setGuideDuplicate(true);
-        setGuideRecordId(data.id || null);
-        return;
-      }
-      if (!res.ok || !data.ok || data.stored !== true) {
+      if (!res.ok || !data.ok || (data.accepted !== true && data.stored !== true)) {
         setGuideError(
           data.status === 'pending_privacy_approval'
             ? isEn
-              ? 'Delivery channel is not active yet in this environment (pending privacy approval). Your contact is preserved here; you can also write to info@perquindeleon.com.'
+              ? 'Delivery channel is not active yet in this environment. Your contact is preserved here; you can also write to info@perquindeleon.com.'
               : 'El canal de registro aún no está activo en este entorno. Conservamos tu dato en pantalla; también puedes escribir a info@perquindeleon.com.'
             : isEn
-              ? `${data.error || 'We could not save your request right now.'} Your input is still here — please verify your email or 10-digit phone.`
-              : `${data.error ? 'Verifica tu correo o teléfono (10 dígitos).' : 'No pudimos guardar tu solicitud en este momento.'} Conservamos tu dato en el campo para que reintentes.`
+              ? 'Please enter a valid email or 10-digit phone number. Your input is still here so you can retry.'
+              : 'Verifica tu correo o teléfono (10 dígitos). Conservamos tu dato en el campo para que reintentes.'
         );
         return;
       }
-      setGuideRecordId(data.id || null);
+      setGuideError(null);
       setGuideSent(true);
       setGuideContact('');
     } catch {
@@ -109,7 +98,6 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
     setRealtorSubmitting(true);
     setRealtorError(null);
     setRealtorAlertSent(false);
-    setRealtorDuplicate(false);
     try {
       const res = await fetch('/api/ruta55/intake', {
         method: 'POST',
@@ -128,18 +116,12 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       });
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
+        accepted?: boolean;
         stored?: boolean;
-        duplicate?: boolean;
-        id?: string;
         status?: string;
         error?: string;
       };
-      if (data.duplicate) {
-        setRealtorDuplicate(true);
-        setRealtorRecordId(data.id || null);
-        return;
-      }
-      if (!res.ok || !data.ok || data.stored !== true) {
+      if (!res.ok || !data.ok || (data.accepted !== true && data.stored !== true)) {
         setRealtorError(
           data.status === 'pending_privacy_approval'
             ? isEn
@@ -151,7 +133,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
         );
         return;
       }
-      setRealtorRecordId(data.id || null);
+      setRealtorError(null);
       setRealtorAlertSent(true);
       setRealtorName('');
       setRealtorContact('');
@@ -412,8 +394,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               </p>
               <p className="text-xs sm:text-sm text-[#486375]">
                 {isEn
-                  ? 'You will receive an educational summary of 55+ public assistance paths (not personalized financial or legal advice). '
-                  : 'Recibirás una guía educativa con pasos para consultar ayudas 55+ (no es asesoría financiera ni legal personalizada). '}
+                  ? 'You will receive an educational 55+ assistance guide by email or SMS/WhatsApp once the delivery channel is enabled (not personalized financial or legal advice). '
+                  : 'Recibirás una guía educativa con pasos para consultar ayudas 55+ por correo electrónico o mensaje/WhatsApp al habilitarse el canal de envío (no es asesoría financiera ni legal personalizada). '}
                 <a
                   href="/privacidad"
                   onClick={(e) => {
@@ -430,8 +412,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
             {guideSent ? (
               <p role="status" className="text-sm font-extrabold text-[#006A64] max-w-md">
                 {isEn
-                  ? `✓ Request saved (ID: ${guideRecordId?.slice(0, 8) || 'OK'}). Automatic guide delivery will be enabled once the email/SMS dispatch channel is activated.`
-                  : `✓ Solicitud guardada (ID: ${guideRecordId?.slice(0, 8) || 'OK'}). La entrega automática de la guía se habilitará al activar el canal de envío.`}
+                  ? '✓ Request received and pending delivery. Automated dispatch will be enabled once the delivery channel is activated.'
+                  : '✓ Solicitud recibida y pendiente de entrega. El envío automático se habilitará al activar el canal de envío.'}
               </p>
             ) : (
               <div className="space-y-2 w-full lg:w-auto">
@@ -444,7 +426,10 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     type="text"
                     required
                     value={guideContact}
-                    onChange={(e) => setGuideContact(e.target.value)}
+                    onChange={(e) => {
+                      setGuideContact(e.target.value);
+                      if (guideError) setGuideError(null);
+                    }}
                     placeholder={isEn ? 'Email or phone...' : 'Correo o teléfono...'}
                     className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-sm text-[#0C2339] sm:w-64"
                   />
@@ -458,13 +443,6 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                       : isEn ? 'Request free guide' : 'Solicitar guía gratis'}
                   </button>
                 </form>
-                {guideDuplicate && (
-                  <p role="status" className="text-xs font-bold text-[#006A64] max-w-md">
-                    {isEn
-                      ? `This contact is already registered for the 55+ guide (ID: ${guideRecordId?.slice(0, 8) || 'OK'}). No duplicate was created.`
-                      : `Este contacto ya estaba registrado para la guía 55+ (ID: ${guideRecordId?.slice(0, 8) || 'OK'}). No se creó duplicado.`}
-                  </p>
-                )}
                 {guideError && (
                   <p role="alert" className="text-xs font-bold text-rose-700 max-w-md">
                     {guideError}
@@ -552,8 +530,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                         {realtorAlertSent ? (
                           <p role="status" className="text-xs font-bold text-[#006A64]">
                             {isEn
-                              ? `✓ Alert request saved (ID: ${realtorRecordId?.slice(0, 8) || 'OK'}). You will be notified when dispatch is enabled.`
-                              : `✓ Solicitud guardada (ID: ${realtorRecordId?.slice(0, 8) || 'OK'}). Te avisaremos al activar el canal de envío.`}
+                              ? '✓ Alert request received and pending delivery. We will notify you once the dispatch channel is enabled.'
+                              : '✓ Solicitud recibida y pendiente de entrega. Te avisaremos al activar el canal de envío.'}
                           </p>
                         ) : (
                           <>
@@ -563,7 +541,10 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                                 required
                                 aria-label={isEn ? 'Your name' : 'Tu nombre'}
                                 value={realtorName}
-                                onChange={(e) => setRealtorName(e.target.value)}
+                                onChange={(e) => {
+                                  setRealtorName(e.target.value);
+                                  if (realtorError) setRealtorError(null);
+                                }}
                                 placeholder={isEn ? 'Name' : 'Nombre'}
                                 className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
                               />
@@ -572,7 +553,10 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                                 required
                                 aria-label={isEn ? 'Email or phone' : 'Correo o teléfono'}
                                 value={realtorContact}
-                                onChange={(e) => setRealtorContact(e.target.value)}
+                                onChange={(e) => {
+                                  setRealtorContact(e.target.value);
+                                  if (realtorError) setRealtorError(null);
+                                }}
                                 placeholder={isEn ? 'Email or phone' : 'Correo o teléfono'}
                                 className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
                               />
@@ -586,13 +570,6 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                                   : isEn ? 'Request alerts' : 'Solicitar alertas'}
                               </button>
                             </form>
-                            {realtorDuplicate && (
-                              <p role="status" className="text-[11px] font-bold text-[#006A64]">
-                                {isEn
-                                  ? `Already registered for Realtor alerts (ID: ${realtorRecordId?.slice(0, 8) || 'OK'}). No duplicate created.`
-                                  : `Ya estabas registrado para alertas Realtors (ID: ${realtorRecordId?.slice(0, 8) || 'OK'}). Sin duplicados.`}
-                              </p>
-                            )}
                             {realtorError && (
                               <p role="alert" className="text-[11px] font-bold text-rose-700">
                                 {realtorError}
