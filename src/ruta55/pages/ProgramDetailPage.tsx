@@ -44,7 +44,12 @@ import {
   Ruta55Language,
 } from '../types';
 import { formatLocalizedDate } from '../utils/dateFormat';
-import { humanizeAgeGuide, humanizeEditorialStatus, humanizeInternalText } from '../utils/humanizeCodes';
+import {
+  humanizeAgeGuide,
+  humanizeEditorialStatus,
+  humanizeFrequencyShort,
+  humanizeInternalText,
+} from '../utils/humanizeCodes';
 import { getOrganizedProgramGuide } from '../utils/programGuide';
 import { getJurisdictionAdaptedProgram } from '../utils/programTitles';
 import { recordAnonymousMetric } from '../services/searchTelemetry';
@@ -203,7 +208,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
     (isEn
       ? primaryFunding?.valueFrequencyEn || primaryFunding?.valueFrequencyEs
       : primaryFunding?.valueFrequencyEs) || '';
-  const frequencyText = humanizeInternalText(
+  const frequencyText = humanizeFrequencyShort(
     rawFrequency,
     lang,
     t.cards.unconfirmedFrequency,

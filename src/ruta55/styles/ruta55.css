@@ -6,6 +6,23 @@
   line-height: 1.6;
 }
 
+/* 55+ Accessibility Floor: ensure labels, badges, inputs, and selects stay readable (>=14-16px) without truncating selects */
+.ruta55-root .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.ruta55-root select,
+.ruta55-root input,
+.ruta55-root label {
+  font-size: 1rem;
+}
+
+.ruta55-root select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
 .ruta55-scale-normal {
   font-size: 1.125rem;
 }

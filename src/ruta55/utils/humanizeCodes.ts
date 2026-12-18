@@ -118,13 +118,71 @@ export function humanizeInternalText(
     return lang === 'en' ? direct.en : direct.es;
   }
 
+  // Strip internal operator/FIPS prefixes before returning
+  let cleaned = trimmed
+    .replace(/\b(?:RED_OPERADOR|ESTATAL_VIA_LOCAL|ESTATAL_CON_PROVEEDOR)\s*·\s*/gi, '')
+    .replace(/\s*·\s*(?:CONDADO|COUNTY|FIPS)\s*·?\s*\d{5}\b/gi, '')
+    .replace(/\bFIPS\s*:?\s*\d{5}\b/gi, '')
+    .replace(/\s*·\s*$/g, '')
+    .trim();
+
+  // Split concatenated bilingual strings like "Beneficio sujeto a reglas del programa / Program rules apply"
+  if (/beneficio sujeto a reglas del programa\s*\/\s*program rules apply/i.test(cleaned)) {
+    return lang === 'en' ? 'Program rules apply' : 'Beneficio sujeto a reglas del programa';
+  }
+
+  // Translate common Spanish-only sheet phrases when viewing in English
+  if (lang === 'en') {
+    cleaned = cleaned
+      .replace(/Sin mínimo de edad publicado/gi, 'No published minimum age')
+      .replace(/65\+\s*al 31 de diciembre del año fiscal/gi, '65+ as of Dec 31 of the tax year')
+      .replace(/Solo direcciones atendidas por APS/gi, 'APS service addresses only');
+  }
+
   // Replace embedded internal tokens if mixed inside a longer sentence
-  let cleaned = trimmed;
   for (const [code, labels] of Object.entries(INTERNAL_CODE_MAP)) {
     const tokenRegex = new RegExp(`\\b${code.replace(/[+]/g, '\\+')}\\b`, 'gi');
     if (tokenRegex.test(cleaned)) {
       cleaned = cleaned.replace(tokenRegex, lang === 'en' ? labels.en : labels.es);
     }
+  }
+  return cleaned;
+}
+
+/**
+ * Returns a short, scannable frequency label (e.g. Mensual, Anual, Pago único, Según uso)
+ * so the Frequency field never repeats long calculation paragraphs.
+ */
+export function humanizeFrequencyShort(
+  raw: string | null | undefined,
+  lang: Ruta55Language,
+  fallbackEs = 'Según reglas del programa',
+  fallbackEn = 'By program rules'
+): string {
+  const cleaned = humanizeInternalText(raw, lang, '', '');
+  if (!cleaned) return lang === 'en' ? fallbackEn : fallbackEs;
+
+  const lower = cleaned.toLowerCase();
+  if (lower.includes('mensual') || lower.includes('monthly') || lower.includes('cada mes')) {
+    return lang === 'en' ? 'Monthly' : 'Mensual';
+  }
+  if (lower.includes('anual') || lower.includes('annual') || lower.includes('cada año') || lower.includes('yearly')) {
+    return lang === 'en' ? 'Annual' : 'Anual';
+  }
+  if (lower.includes('único') || lower.includes('unico') || lower.includes('one-time') || lower.includes('one time')) {
+    return lang === 'en' ? 'One-time' : 'Pago único';
+  }
+  if (lower.includes('por viaje') || lower.includes('cada viaje') || lower.includes('según uso') || lower.includes('per trip') || lower.includes('usage')) {
+    return lang === 'en' ? 'Based on usage' : 'Según uso';
+  }
+  if (lower.includes('período') || lower.includes('periodo') || lower.includes('enrollment') || lower.includes('ciclo')) {
+    return lang === 'en' ? 'By enrollment period' : 'Según período';
+  }
+  if (lower.includes('continuo') || lower.includes('todo el año') || lower.includes('year-round') || lower.includes('ongoing')) {
+    return lang === 'en' ? 'Ongoing' : 'Continuo';
+  }
+  if (cleaned.length > 36) {
+    return lang === 'en' ? fallbackEn : fallbackEs;
   }
   return cleaned;
 }
@@ -161,7 +219,7 @@ export function humanizeEditorialStatus(
       };
     case 'APROBADO_CON_OBSERVACIONES':
       return {
-        label: lang === 'en' ? 'Approved with notes' : 'Aprobado con observaciones',
+        label: lang === 'en' ? 'Verified · check conditions' : 'Verificado · revisa condiciones',
         toneClass: 'bg-sky-100 text-sky-900 border-sky-300',
       };
     case 'EN_REVISION':

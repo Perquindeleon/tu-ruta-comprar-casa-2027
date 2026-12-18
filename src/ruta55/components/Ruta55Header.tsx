@@ -61,7 +61,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
   }> = [
     {
       view: 'landing',
-      label: t.nav.home === 'Home' ? 'Your Path 55+ home' : 'Inicio de Tu Ruta 55+',
+      label: t.nav.home === 'Home' ? 'Home' : 'Inicio',
       path: RUTA55_CONFIG.routes.home,
       icon: Home,
     },
@@ -135,15 +135,15 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
           <a
             href="/"
             aria-label={isEn ? 'Home — perquindeleon.com' : 'Inicio — perquindeleon.com'}
-            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2.5 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-xs sm:text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2.5 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{isEn ? 'Home' : 'Inicio'}</span>
           </a>
         </div>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Tu Ruta 55+" className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
+        {/* Desktop Nav (single line at 1280px+) */}
+        <nav aria-label="Tu Ruta 55+" className="hidden lg:flex items-center gap-1 shrink-0 whitespace-nowrap">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.view;
@@ -153,7 +153,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
                 type="button"
                 onClick={() => handleNavClick(item.path)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-xl text-sm xl:text-base font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-sm xl:text-base font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#0C2339] bg-white shadow-xs border-b-2 border-[#F4AB24]'
                     : 'text-[#486375] hover:text-[#0C2339] hover:bg-white/70'
@@ -255,7 +255,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
                     <Contrast className="w-4 h-4" aria-hidden="true" />
                     <span>{isEn ? 'High contrast' : 'Alto contraste'}</span>
                   </span>
-                  <span>{highContrast ? 'ON' : 'OFF'}</span>
+                  <span>{highContrast ? (isEn ? 'ON' : 'Activado') : (isEn ? 'OFF' : 'Desactivado')}</span>
                 </button>
               )}
             </div>

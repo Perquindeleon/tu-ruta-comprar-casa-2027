@@ -121,6 +121,12 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
     return () => window.removeEventListener('popstate', onPopState);
   }, [initialPathname]);
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && !initialPathname) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, initialPathname]);
+
   const navigate = (targetPath: string) => {
     if (typeof window !== 'undefined') {
       const hasQuery = targetPath.includes('?');
@@ -299,8 +305,8 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
       setTimeout(() => {
         document
           .getElementById('ruta55-results-section')
-          ?.scrollIntoView?.({ behavior: 'smooth' });
-      }, 60);
+          ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+      }, 100);
     }
   };
 
@@ -754,13 +760,6 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
-          <button
-            type="button"
-            onClick={handleClearAllFilters}
-            className="text-sm font-extrabold text-[#0C2339] underline cursor-pointer ml-1"
-          >
-            {t.search.clearButton}
-          </button>
         </div>
       )}
 

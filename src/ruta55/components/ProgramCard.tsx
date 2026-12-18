@@ -24,7 +24,11 @@ import {
 } from '../types';
 import { formatLocalizedDate } from '../utils/dateFormat';
 import { getProgramAvailabilityForJurisdiction } from '../utils/filterEngine';
-import { humanizeEditorialStatus, humanizeInternalText } from '../utils/humanizeCodes';
+import {
+  humanizeEditorialStatus,
+  humanizeFrequencyShort,
+  humanizeInternalText,
+} from '../utils/humanizeCodes';
 import { getJurisdictionAdaptedProgram } from '../utils/programTitles';
 import { buildCleanProgramShareUrl } from '../utils/share';
 import { CategoryIcon } from './CategoryIcon';
@@ -187,14 +191,20 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
 
   const isMunicipalProgram = program.programId === 'PR-BAY-AYUDA';
   const isLocalProgram =
-    program.programId === 'FL-OSCEOLA-SENIOR-HX' ||
-    program.programId === 'FL-STEPPING-STONE' ||
-    program.locations.some(
-      (l) => l.scope === 'PLAN_LOCAL' || l.scope === 'REFERENCIA_LOCAL'
-    );
+    !hasUs50Scope &&
+    (program.programId === 'FL-OSCEOLA-SENIOR-HX' ||
+      program.programId === 'FL-STEPPING-STONE' ||
+      program.locations.some(
+        (l) => l.scope === 'PLAN_LOCAL' || l.scope === 'REFERENCIA_LOCAL'
+      ));
 
   const cleanLocationText = humanizeInternalText(locationText, lang);
-  const cleanFrequencyText = humanizeInternalText(frequencyText, lang, t.cards.unconfirmedFrequency, t.cards.unconfirmedFrequency);
+  const cleanFrequencyText = humanizeFrequencyShort(
+    frequencyText,
+    lang,
+    t.cards.unconfirmedFrequency,
+    t.cards.unconfirmedFrequency
+  );
 
   return (
     <article className="bg-white rounded-2xl border border-[#0C2339]/12 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4 relative">
@@ -219,23 +229,17 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
               </span>
             )}
             {hasUs50Scope && (
-              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200">
-                {isEn ? 'All 50 states + D.C.' : '50 estados + D.C.'}
+              <span className="px-2.5 py-1 rounded-full text-sm font-bold bg-sky-50 text-sky-900 border border-sky-200">
+                {isEn ? 'Federal · All 50 states + D.C.' : 'Federal · 50 estados + D.C.'}
               </span>
             )}
             {(isMunicipalProgram || isLocalProgram) && (
-              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#0C2339]/8 text-[#0C2339] border border-[#0C2339]/15">
-                {isMunicipalProgram
-                  ? isEn
-                    ? 'Municipal'
-                    : 'Municipal'
-                  : isEn
-                    ? 'Local'
-                    : 'Local'}
+              <span className="px-2.5 py-1 rounded-full text-sm font-bold bg-[#0C2339]/8 text-[#0C2339] border border-[#0C2339]/15">
+                {isMunicipalProgram ? 'Municipal' : 'Local'}
               </span>
             )}
             <span
-              className={`px-3 py-1 rounded-full text-xs font-extrabold border ${
+              className={`px-3 py-1 rounded-full text-sm font-extrabold border ${
                 AVAILABILITY_STYLES[effectiveAvailability]
               }`}
             >

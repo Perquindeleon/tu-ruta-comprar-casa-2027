@@ -1180,7 +1180,10 @@ describe('Tu Ruta 55+ — FASE 1 Architecture & Core Verification', () => {
     expect(humanizeInternalText('US-50+DC', 'en')).not.toContain('US-50+DC');
     expect(humanizeInternalText('NULL', 'es')).not.toContain('NULL');
     expect(humanizeEditorialStatus('APROBADO_CON_OBSERVACIONES', 'es').label).toBe(
-      'Aprobado con observaciones'
+      'Verificado · revisa condiciones'
+    );
+    expect(validateSafeUrl('https://www.lifelinesupport.org/how-to-apply/?trk=abc')).toBe(
+      'https://www.lifelinesupport.org/how-to-apply/'
     );
   });
 
