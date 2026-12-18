@@ -1139,7 +1139,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
 
   return (
     <div
-      className={`ruta55-root min-h-screen flex flex-col pb-28 md:pb-0 ${scaleClass} ${
+      className={`ruta55-root min-h-screen flex flex-col ${scaleClass} ${
         highContrast ? 'ruta55-high-contrast' : ''
       }`}
     >

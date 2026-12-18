@@ -18,18 +18,34 @@ export interface Ruta55D1Database {
 interface IntakeEnv extends EmailConfigEnv {
   RUTA55_FORMS_ENABLED?: string;
   RUTA55_EMAIL_ENCRYPTION_KEY?: string;
+  ADMIN_SESSION_SECRET?: string;
   RUTA55_DB?: Ruta55D1Database;
 }
 
 export type IntakeKind =
+  | 'lead_capture'
   | 'alert_subscription'
   | 'missing_help'
   | 'report_incorrect'
   | 'general_contact';
 
+export type LeadInterest =
+  | 'guia_55_plus'
+  | 'realtor_alerts'
+  | 'newsletter'
+  | 'general_alerts';
+
 interface IntakePayload {
   kind: IntakeKind;
+  name?: string;
+  contact?: string;
   email?: string;
+  phone?: string;
+  channel?: 'email' | 'phone';
+  interest?: LeadInterest;
+  sourceForm?: string;
+  sourcePath?: string;
+  consentPurpose?: string;
   jurisdiction?: string;
   categories?: string[];
   programId?: string;
@@ -38,6 +54,37 @@ interface IntakePayload {
   language?: 'es' | 'en';
   consentGranted?: boolean;
   honeypot?: string; // Spam trap: must remain empty
+}
+
+function normalizeAndValidateContact(body: IntakePayload): {
+  normalized: string;
+  masked: string;
+  channel: 'email' | 'phone';
+} | null {
+  const raw = (body.contact || body.email || body.phone || '').trim();
+  if (!raw) return null;
+
+  if (raw.includes('@')) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return null;
+    const lower = raw.toLowerCase();
+    const [local, domain] = lower.split('@');
+    const maskedLocal =
+      local.length <= 2 ? `${local[0] || '*'}*` : `${local.slice(0, 2)}***`;
+    return {
+      normalized: lower,
+      masked: `${maskedLocal}@${domain}`,
+      channel: 'email',
+    };
+  }
+
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15) return null;
+  const masked = `***-***-${digits.slice(-4)}`;
+  return {
+    normalized: digits,
+    masked,
+    channel: 'phone',
+  };
 }
 
 function json(data: unknown, status = 200): Response {
@@ -187,6 +234,7 @@ export async function handleRuta55IntakeRequest(
   }
 
   const validKinds: IntakeKind[] = [
+    'lead_capture',
     'alert_subscription',
     'missing_help',
     'report_incorrect',
@@ -196,7 +244,30 @@ export async function handleRuta55IntakeRequest(
     return json({ ok: false, error: 'Invalid request kind' }, 400);
   }
 
-  if (body.kind === 'alert_subscription') {
+  if (body.kind === 'lead_capture') {
+    if (!body.consentGranted) {
+      return json(
+        { ok: false, error: 'Explicit consent is required.' },
+        400
+      );
+    }
+    const parsedContact = normalizeAndValidateContact(body);
+    if (!parsedContact) {
+      return json(
+        { ok: false, error: 'Valid email or 10-digit phone number is required.' },
+        400
+      );
+    }
+    const validInterests: LeadInterest[] = [
+      'guia_55_plus',
+      'realtor_alerts',
+      'newsletter',
+      'general_alerts',
+    ];
+    if (!body.interest || !validInterests.includes(body.interest)) {
+      return json({ ok: false, error: 'Valid interest is required.' }, 400);
+    }
+  } else if (body.kind === 'alert_subscription') {
     if (!body.consentGranted) {
       return json(
         { ok: false, error: 'Explicit consent is required for alert subscriptions.' },
@@ -237,6 +308,135 @@ export async function handleRuta55IntakeRequest(
   const lang = body.language === 'en' ? 'en' : 'es';
 
   try {
+    if (body.kind === 'lead_capture') {
+      const parsedContact = normalizeAndValidateContact(body)!;
+      const encKey = (
+        env.RUTA55_EMAIL_ENCRYPTION_KEY ||
+        env.ADMIN_SESSION_SECRET ||
+        ''
+      ).trim();
+      if (!encKey) {
+        return json(
+          { ok: false, stored: false, error: 'Encryption key not configured.' },
+          503
+        );
+      }
+      const contactHash = await sha256Hex(parsedContact.normalized);
+      const encryptedContact = await encryptEmailAesGcm(parsedContact.normalized, encKey);
+      const safeName = (body.name || '').trim().slice(0, 120);
+      const candidateContactId = crypto.randomUUID();
+
+      const contactWrite = await env.RUTA55_DB.prepare(
+        `INSERT INTO ruta55_contacts (id, name, contact_hash, contact_encrypted, contact_masked, channel, language)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(contact_hash) DO UPDATE SET
+           name = CASE WHEN excluded.name != '' THEN excluded.name ELSE ruta55_contacts.name END,
+           language = excluded.language,
+           updated_at = datetime('now')`
+      )
+        .bind(
+          candidateContactId,
+          safeName,
+          contactHash,
+          encryptedContact,
+          parsedContact.masked,
+          parsedContact.channel,
+          lang
+        )
+        .run();
+
+      if (contactWrite.success === false) {
+        return json({ ok: false, stored: false, error: 'Contact upsert failed.' }, 500);
+      }
+
+      const contactRow = await env.RUTA55_DB.prepare(
+        `SELECT id FROM ruta55_contacts WHERE contact_hash = ?`
+      )
+        .bind(contactHash)
+        .first<{ id: string }>();
+
+      if (!contactRow?.id) {
+        return json({ ok: false, stored: false, error: 'Contact verification failed.' }, 500);
+      }
+
+      const interest = body.interest!;
+      const existingInterest = await env.RUTA55_DB.prepare(
+        `SELECT id, status FROM ruta55_contact_interests WHERE contact_id = ? AND interest = ?`
+      )
+        .bind(contactRow.id, interest)
+        .first<{ id: string; status: string }>();
+
+      if (existingInterest && existingInterest.status !== 'baja') {
+        return json({
+          ok: true,
+          stored: false,
+          duplicate: true,
+          status: 'already_registered',
+          id: existingInterest.id,
+          contactId: contactRow.id,
+          interest,
+        });
+      }
+
+      const interestId = existingInterest?.id || crypto.randomUUID();
+      const sourceForm = (body.sourceForm || interest).trim().slice(0, 64);
+      const sourcePath = (body.sourcePath || '/').trim().slice(0, 120);
+      const consentPurpose = (body.consentPurpose || interest).trim().slice(0, 160);
+
+      const interestWrite = await env.RUTA55_DB.prepare(
+        `INSERT INTO ruta55_contact_interests (id, contact_id, interest, source_form, source_path, language, status, consent_granted, consent_purpose, consent_timestamp)
+         VALUES (?, ?, ?, ?, ?, ?, 'registrada_pendiente_entrega', 1, ?, datetime('now'))
+         ON CONFLICT(contact_id, interest) DO UPDATE SET
+           source_form = excluded.source_form,
+           source_path = excluded.source_path,
+           language = excluded.language,
+           status = 'registrada_pendiente_entrega',
+           consent_granted = 1,
+           consent_purpose = excluded.consent_purpose,
+           consent_timestamp = datetime('now'),
+           updated_at = datetime('now')`
+      )
+        .bind(
+          interestId,
+          contactRow.id,
+          interest,
+          sourceForm,
+          sourcePath,
+          lang,
+          consentPurpose
+        )
+        .run();
+
+      if (interestWrite.success === false || (interestWrite.meta?.changes ?? 1) < 1) {
+        return json({ ok: false, stored: false, error: 'Interest write failed.' }, 500);
+      }
+
+      const verified = await env.RUTA55_DB.prepare(
+        `SELECT id, status, created_at FROM ruta55_contact_interests WHERE id = ?`
+      )
+        .bind(interestId)
+        .first<{ id: string; status: string; created_at: string }>();
+
+      if (!verified?.id) {
+        return json({ ok: false, stored: false, error: 'Interest verification failed.' }, 500);
+      }
+
+      return json(
+        {
+          ok: true,
+          stored: true,
+          id: verified.id,
+          contactId: contactRow.id,
+          interest,
+          channel: parsedContact.channel,
+          status: verified.status,
+          deliveryPending: true,
+          createdAt: verified.created_at,
+        },
+        201
+      );
+    }
+
     if (body.kind === 'alert_subscription') {
       const encKey = env.RUTA55_EMAIL_ENCRYPTION_KEY?.trim();
       if (!encKey) {

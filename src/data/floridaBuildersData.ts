@@ -425,7 +425,7 @@ export const FLORIDA_BUILDERS_DATA: BuilderIncentive[] = [
   }
 ];
 
-export type OfferStatus = 'active' | 'pending' | 'expired';
+export type OfferStatus = 'active' | 'expired' | 'pending' | 'unverified_date';
 
 function parseIsoEndOfDay(rawDate: string | undefined): number | null {
   if (!rawDate) return null;
@@ -441,8 +441,11 @@ function parseIsoEndOfDay(rawDate: string | undefined): number | null {
 const PENDING_TEXT_REGEX = /confirmar|extensi[oó]n|venci[oó]|pendiente|pending|unconfirmed/i;
 
 /**
- * Classifies an incentive offer as active, pending confirmation, or expired
- * using verified dates (expirationDate + contractDeadline) and status notes.
+ * Classifies an incentive offer into the 4 editorial/validity states:
+ * - active (VIGENTE)
+ * - expired (VENCIDA)
+ * - pending (PENDIENTE DE CONFIRMACIÓN)
+ * - unverified_date (SIN FECHA VERIFICADA)
  */
 export function classifyOfferStatus(
   offer: BuilderIncentive,
@@ -451,7 +454,7 @@ export function classifyOfferStatus(
   const refMs = referenceDate.getTime();
   const expiryMs = parseIsoEndOfDay(offer.expirationDate);
   if (expiryMs === null) {
-    return 'pending';
+    return 'unverified_date';
   }
   if (expiryMs < refMs) {
     return 'expired';
@@ -491,13 +494,24 @@ export function getDaysRemaining(offer: BuilderIncentive, referenceDate: Date = 
 }
 
 /**
- * Shared dynamic month/year label used by both Navbar and FloridaIncentivesPage.
+ * Shared dynamic month/year label derived from verified dataset dates (never hardcoded).
  */
 export function getCurrentIncentivesMonthBadge(
   lang: 'es' | 'en',
-  referenceDate: Date = new Date()
+  referenceDate?: Date
 ): string {
-  const raw = referenceDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', {
+  let effectiveDate = referenceDate;
+  if (!effectiveDate) {
+    let latestMs = 0;
+    for (const item of FLORIDA_BUILDERS_DATA) {
+      const ms = parseIsoEndOfDay(item.expirationDate);
+      if (ms !== null && ms > latestMs) {
+        latestMs = ms;
+      }
+    }
+    effectiveDate = latestMs > 0 ? new Date(latestMs) : new Date();
+  }
+  const raw = effectiveDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', {
     month: 'short',
     year: 'numeric',
   });

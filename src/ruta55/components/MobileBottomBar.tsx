@@ -64,7 +64,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
   return (
     <nav
       aria-label={isEn ? 'Mobile bottom navigation' : 'Navegación móvil inferior'}
-      className="ruta55-no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-[#0C2339]/15 shadow-lg pb-[env(safe-area-inset-bottom)]"
+      className="ruta55-no-print md:hidden bg-white border-t-2 border-[#0C2339]/15 shadow-lg pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5">
         {items.map((item) => {

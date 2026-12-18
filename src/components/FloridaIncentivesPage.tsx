@@ -761,14 +761,18 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0 ${
                                 daysLeft <= 7 ? 'bg-rose-600 text-white animate-pulse' : 'bg-rose-100 text-rose-800'
                               }`}>
-                                {isEn ? `${daysLeft} days left` : `Quedan ${daysLeft} días`}
+                                {isEn ? `ACTIVE · ${daysLeft}d left` : `VIGENTE · Quedan ${daysLeft} días`}
+                              </span>
+                            ) : status === 'unverified_date' ? (
+                              <span className="bg-slate-200 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0">
+                                {isEn ? 'Unverified date' : 'Sin fecha verificada'}
                               </span>
                             ) : isPending ? (
-                              <span className="bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0">
-                                {isEn ? 'Pending confirmation' : 'Pendiente de confirmar'}
+                              <span className="bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0">
+                                {isEn ? 'Pending confirmation' : 'Pendiente de confirmación'}
                               </span>
                             ) : (
-                              <span className="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">
+                              <span className="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0">
                                 {isEn ? 'Expired' : 'Vencida'}
                               </span>
                             )}

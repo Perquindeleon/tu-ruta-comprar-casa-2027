@@ -44,7 +44,7 @@ migrations_dir = "migrations_ruta55"
 [env.preview.vars]
 RUTA55_CF_ACCESS_ENABLED = "true"
 RUTA55_PUBLICATION_ENABLED = "false"
-RUTA55_FORMS_ENABLED = "false"
+RUTA55_FORMS_ENABLED = "true"
 RUTA55_STATS_ENABLED = "false"
 RUTA55_EMAIL_ENABLED = "false"
 PUBLIC_BASE_URL = "https://tu-ruta-55-preview.tu-ruta-comprar-casa-2027.pages.dev/tu-ruta-55"

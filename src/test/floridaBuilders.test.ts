@@ -147,8 +147,154 @@ describe('Florida Builders Data & Expiration Logic', () => {
     expect(isOfferActive(expiredOffer, dec18)).toBe(false);
     expect(getDaysRemaining(expiredOffer, dec18)).toBe(0);
 
-    expect(classifyOfferStatus(missingDateOffer, dec18)).toBe('pending');
+    expect(classifyOfferStatus(missingDateOffer, dec18)).toBe('unverified_date');
     expect(isOfferActive(missingDateOffer, dec18)).toBe(false);
+    expect(getDaysRemaining(missingDateOffer, dec18)).toBe(0);
+  });
+
+  it('persists lead_capture contacts in D1, supports multiple interests per contact, and blocks duplicates', async () => {
+    const { handleRuta55IntakeRequest } = await import('../../functions/api/ruta55/intake');
+
+    const contactsTable = new Map<string, { id: string; name: string; contact_hash: string }>();
+    const interestsTable = new Map<string, { id: string; contact_id: string; interest: string; status: string; created_at: string }>();
+
+    const mockDb = {
+      prepare: (sql: string) => ({
+        bind: (...args: unknown[]) => ({
+          run: async () => {
+            if (sql.includes('INSERT INTO ruta55_contacts')) {
+              const [id, name, contactHash] = args as [string, string, string];
+              const existing = contactsTable.get(contactHash);
+              if (existing) {
+                if (name) existing.name = name;
+              } else {
+                contactsTable.set(contactHash, { id, name, contact_hash: contactHash });
+              }
+              return { success: true, meta: { changes: 1 } };
+            }
+            if (sql.includes('INSERT INTO ruta55_contact_interests')) {
+              const [id, contactId, interest] = args as [string, string, string];
+              interestsTable.set(`${contactId}:${interest}`, {
+                id,
+                contact_id: contactId,
+                interest,
+                status: 'registrada_pendiente_entrega',
+                created_at: '2026-12-18 12:00:00',
+              });
+              return { success: true, meta: { changes: 1 } };
+            }
+            return { success: true, meta: { changes: 1 } };
+          },
+          first: async <T = Record<string, unknown>>() => {
+            if (sql.includes('FROM ruta55_contacts WHERE contact_hash')) {
+              const [contactHash] = args as [string];
+              return (contactsTable.get(contactHash) as unknown as T) || null;
+            }
+            if (sql.includes('FROM ruta55_contact_interests WHERE contact_id')) {
+              const [contactId, interest] = args as [string, string];
+              return (interestsTable.get(`${contactId}:${interest}`) as unknown as T) || null;
+            }
+            if (sql.includes('FROM ruta55_contact_interests WHERE id')) {
+              const [id] = args as [string];
+              for (const row of interestsTable.values()) {
+                if (row.id === id) return row as unknown as T;
+              }
+              return null;
+            }
+            return null;
+          },
+          all: async () => ({ results: [] }),
+        }),
+      }),
+    };
+
+    const env = {
+      RUTA55_FORMS_ENABLED: 'true',
+      RUTA55_EMAIL_ENCRYPTION_KEY: 'test-key-fase-1',
+      RUTA55_DB: mockDb,
+    };
+
+    // 1. First interest: guia_55_plus
+    const res1 = await handleRuta55IntakeRequest(
+      new Request('https://preview.example/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'lead_capture',
+          contact: 'ficticio55@example.com',
+          interest: 'guia_55_plus',
+          sourceForm: 'home_guide_55',
+          language: 'es',
+          consentGranted: true,
+        }),
+      }),
+      env
+    );
+    expect(res1.status).toBe(201);
+    const data1 = (await res1.json()) as { stored?: boolean; id?: string; interest?: string };
+    expect(data1.stored).toBe(true);
+    expect(data1.id).toBeTruthy();
+    expect(data1.interest).toBe('guia_55_plus');
+
+    // 2. Duplicate same contact + same interest -> blocked without losing record
+    const resDup = await handleRuta55IntakeRequest(
+      new Request('https://preview.example/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'lead_capture',
+          contact: 'ficticio55@example.com',
+          interest: 'guia_55_plus',
+          sourceForm: 'home_guide_55',
+          language: 'es',
+          consentGranted: true,
+        }),
+      }),
+      env
+    );
+    expect(resDup.status).toBe(200);
+    const dataDup = (await resDup.json()) as { stored?: boolean; duplicate?: boolean };
+    expect(dataDup.stored).toBe(false);
+    expect(dataDup.duplicate).toBe(true);
+
+    // 3. Same contact + second independent interest (realtor_alerts) -> stored cleanly without overwriting guia_55_plus
+    const res2 = await handleRuta55IntakeRequest(
+      new Request('https://preview.example/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'lead_capture',
+          name: 'Agente Ficticio',
+          contact: 'ficticio55@example.com',
+          interest: 'realtor_alerts',
+          sourceForm: 'home_realtor_alerts',
+          language: 'es',
+          consentGranted: true,
+        }),
+      }),
+      env
+    );
+    expect(res2.status).toBe(201);
+    const data2 = (await res2.json()) as { stored?: boolean; interest?: string };
+    expect(data2.stored).toBe(true);
+    expect(data2.interest).toBe('realtor_alerts');
+    expect(interestsTable.size).toBe(2);
+
+    // 4. Invalid contact -> 400 error
+    const resBad = await handleRuta55IntakeRequest(
+      new Request('https://preview.example/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'lead_capture',
+          contact: 'no-valido',
+          interest: 'guia_55_plus',
+          consentGranted: true,
+        }),
+      }),
+      env
+    );
+    expect(resBad.status).toBe(400);
   });
 
   it('formats dynamic incentives menu badge without hardcoded month', () => {
