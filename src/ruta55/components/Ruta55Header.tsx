@@ -364,7 +364,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
                   <Contrast className="w-4 h-4" aria-hidden="true" />
                   <span>{isEn ? 'High contrast' : 'Alto contraste'}</span>
                 </span>
-                <span>{highContrast ? 'ON' : 'OFF'}</span>
+                <span>{highContrast ? (isEn ? 'ON' : 'Activado') : (isEn ? 'OFF' : 'Desactivado')}</span>
               </button>
             )}
           </div>

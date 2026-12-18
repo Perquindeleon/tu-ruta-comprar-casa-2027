@@ -8,8 +8,8 @@
 
 /* 55+ Accessibility Floor: ensure labels, badges, inputs, and selects stay readable (>=14-16px) without truncating selects */
 .ruta55-root .text-xs {
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: 0.875rem !important;
+  line-height: 1.4 !important;
 }
 
 .ruta55-root select,

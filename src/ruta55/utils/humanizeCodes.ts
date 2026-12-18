@@ -121,9 +121,10 @@ export function humanizeInternalText(
   // Strip internal operator/FIPS prefixes before returning
   let cleaned = trimmed
     .replace(/\b(?:RED_OPERADOR|ESTATAL_VIA_LOCAL|ESTATAL_CON_PROVEEDOR)\s*·\s*/gi, '')
-    .replace(/\s*·\s*(?:CONDADO|COUNTY|FIPS)\s*·?\s*\d{5}\b/gi, '')
-    .replace(/\bFIPS\s*:?\s*\d{5}\b/gi, '')
-    .replace(/\s*·\s*$/g, '')
+    .replace(/\s*·?\s*\b(?:CONDADO|COUNTY)\s*·?\s*\d{5}\b/gi, '')
+    .replace(/\s*·?\s*\bFIPS\s*:?\s*\d{5}\b/gi, '')
+    .replace(/^\s*·\s*|\s*·\s*$/g, '')
+    .replace(/\s*·\s*·\s*/g, ' · ')
     .trim();
 
   // Split concatenated bilingual strings like "Beneficio sujeto a reglas del programa / Program rules apply"
@@ -134,8 +135,10 @@ export function humanizeInternalText(
   // Translate common Spanish-only sheet phrases when viewing in English
   if (lang === 'en') {
     cleaned = cleaned
-      .replace(/Sin mínimo de edad publicado/gi, 'No published minimum age')
+      .replace(/Sin mínim[oa] de edad publicad[oa]/gi, 'No published minimum age')
+      .replace(/Sin edad mínima publicada/gi, 'No published minimum age')
       .replace(/65\+\s*al 31 de diciembre del año fiscal/gi, '65+ as of Dec 31 of the tax year')
+      .replace(/solo compañías participantes de la CPUC/gi, 'CPUC participating utilities only')
       .replace(/Solo direcciones atendidas por APS/gi, 'APS service addresses only');
   }
 

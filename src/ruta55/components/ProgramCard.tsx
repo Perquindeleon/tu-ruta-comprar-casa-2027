@@ -134,7 +134,12 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
   const localRouteNote = selectedJurisdiction ? adapted.guidance : '';
 
   const primaryFunding = program.funding[0];
-  const benefitType = primaryFunding?.benefitType || t.detail.no;
+  const benefitType = humanizeInternalText(
+    primaryFunding?.benefitType || t.detail.no,
+    lang,
+    t.detail.no,
+    t.detail.no
+  );
   const frequencyText =
     (isEn
       ? primaryFunding?.valueFrequencyEn || primaryFunding?.valueFrequencyEs
