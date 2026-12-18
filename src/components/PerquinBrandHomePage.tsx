@@ -54,12 +54,21 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           consentGranted: true,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        stored?: boolean;
+        status?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || data.stored !== true) {
         setGuideError(
-          isEn
-            ? 'We could not register your request right now. Your input is still here — please check your email or write to info@perquindeleon.com.'
-            : 'No pudimos registrar tu solicitud en este momento. Tus datos siguen en el campo: verifica tu correo o escribe a info@perquindeleon.com.'
+          data.status === 'pending_privacy_approval'
+            ? isEn
+              ? 'Delivery channel is not active yet in this environment (pending privacy approval). Your email is preserved here; you can also write to info@perquindeleon.com.'
+              : 'El canal de envío aún no está activo en este entorno (pendiente de revisión de privacidad). Conservamos tu correo en pantalla; también puedes escribir a info@perquindeleon.com.'
+            : isEn
+              ? 'We could not register your request right now. Your input is still here — please check your email or write to info@perquindeleon.com.'
+              : 'No pudimos registrar tu solicitud en este momento. Tus datos siguen en el campo: verifica tu correo o escribe a info@perquindeleon.com.'
         );
         return;
       }
@@ -96,12 +105,21 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           consentGranted: true,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        stored?: boolean;
+        status?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || data.stored !== true) {
         setRealtorError(
-          isEn
-            ? 'Could not register realtor alerts right now. Your fields are preserved; use /formulario or info@perquindeleon.com.'
-            : 'No pudimos registrar tus alertas ahora. Conservamos tus datos; usa /formulario o escribe a info@perquindeleon.com.'
+          data.status === 'pending_privacy_approval'
+            ? isEn
+              ? 'Alerts channel is not active yet in this environment (pending privacy approval). Your name and email are preserved here; use /formulario or info@perquindeleon.com.'
+              : 'El canal de alertas aún no está activo en este entorno (pendiente de revisión de privacidad). Conservamos tu nombre y correo; usa /formulario o escribe a info@perquindeleon.com.'
+            : isEn
+              ? 'Could not register realtor alerts right now. Your fields are preserved; use /formulario or info@perquindeleon.com.'
+              : 'No pudimos registrar tus alertas ahora. Conservamos tus datos; usa /formulario o escribe a info@perquindeleon.com.'
         );
         return;
       }
@@ -441,133 +459,161 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {tools.map((tool) => (
-              <a
-                key={tool.id}
-                href={tool.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(tool.path);
-                }}
-                className={`group rounded-3xl p-6 flex flex-col justify-between gap-5 border-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24] ${
-                  tool.featured
-                    ? 'bg-white border-[#F4AB24] shadow-md hover:shadow-lg'
-                    : 'bg-white border-[#0C2339]/12 shadow-xs hover:border-[#006A64] hover:shadow-md'
-                }`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-extrabold ${
-                        tool.featured
-                          ? 'bg-[#F4AB24]/25 text-[#0C2339]'
-                          : 'bg-[#E8F4F1] text-[#006A64]'
-                      }`}
-                    >
-                      {tool.badge}
-                    </span>
-                    {tool.icon}
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C2339] group-hover:text-[#006A64] transition-colors">
-                    {tool.problemTitle}
-                  </h3>
-                  <p className="text-sm font-extrabold text-[#006A64]">
-                    {tool.toolName}
-                  </p>
-                  <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
-                    {tool.desc}
-                  </p>
-                </div>
+            {tools.map((tool) => {
+              const cardClassName = `group rounded-3xl p-6 flex flex-col justify-between gap-5 border-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24] ${
+                tool.featured
+                  ? 'bg-white border-[#F4AB24] shadow-md hover:shadow-lg'
+                  : 'bg-white border-[#0C2339]/12 shadow-xs hover:border-[#006A64] hover:shadow-md'
+              }`;
 
-                <div className="space-y-3 pt-3 border-t border-[#0C2339]/10">
-                  {tool.id === 'realtors' && (
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/15 p-3 space-y-2"
-                    >
-                      <p className="text-xs font-extrabold text-[#0C2339]">
-                        {isEn ? 'Realtor updates & alerts (2 fields)' : 'Alertas para Realtors (2 campos)'}
-                      </p>
-                      <p className="text-[11px] text-[#486375]">
-                        {isEn
-                          ? 'Receive updates on Realtor web/content openings. '
-                          : 'Recibe avisos de disponibilidad para web y contenido. '}
+              const cardContent = (
+                <>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-extrabold ${
+                          tool.featured
+                            ? 'bg-[#F4AB24]/25 text-[#0C2339]'
+                            : 'bg-[#E8F4F1] text-[#006A64]'
+                        }`}
+                      >
+                        {tool.badge}
+                      </span>
+                      {tool.icon}
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C2339] group-hover:text-[#006A64] transition-colors">
+                      {tool.problemTitle}
+                    </h3>
+                    <p className="text-sm font-extrabold text-[#006A64]">
+                      {tool.toolName}
+                    </p>
+                    <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
+                      {tool.desc}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 pt-3 border-t border-[#0C2339]/10">
+                    {tool.id === 'realtors' && (
+                      <div className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/15 p-3 space-y-2">
+                        <p className="text-xs font-extrabold text-[#0C2339]">
+                          {isEn ? 'Realtor updates & alerts (2 fields)' : 'Alertas para Realtors (2 campos)'}
+                        </p>
+                        <p className="text-[11px] text-[#486375]">
+                          {isEn
+                            ? 'Receive updates on Realtor web/content openings. '
+                            : 'Recibe avisos de disponibilidad para web y contenido. '}
+                          <a
+                            href="/privacidad"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate('/privacidad');
+                            }}
+                            className="font-bold text-[#006A64] underline"
+                          >
+                            {isEn ? 'Privacy' : 'Privacidad'}
+                          </a>
+                        </p>
+                        {realtorAlertSent ? (
+                          <p role="status" className="text-xs font-bold text-[#006A64]">
+                            {isEn ? '✓ Alert request registered.' : '✓ Solicitud de alertas registrada.'}
+                          </p>
+                        ) : (
+                          <>
+                            <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row gap-2">
+                              <input
+                                type="text"
+                                required
+                                aria-label={isEn ? 'Your name' : 'Tu nombre'}
+                                value={realtorName}
+                                onChange={(e) => setRealtorName(e.target.value)}
+                                placeholder={isEn ? 'Name' : 'Nombre'}
+                                className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                              />
+                              <input
+                                type="email"
+                                required
+                                aria-label={isEn ? 'Email address' : 'Correo electrónico'}
+                                value={realtorContact}
+                                onChange={(e) => setRealtorContact(e.target.value)}
+                                placeholder={isEn ? 'Email address' : 'Correo electrónico'}
+                                className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                              />
+                              <button
+                                type="submit"
+                                disabled={realtorSubmitting}
+                                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#006A64] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
+                              >
+                                {realtorSubmitting
+                                  ? isEn ? 'Saving…' : 'Enviando…'
+                                  : isEn ? 'Request alerts' : 'Solicitar alertas'}
+                              </button>
+                            </form>
+                            {realtorError && (
+                              <p role="alert" className="text-[11px] font-bold text-rose-700">
+                                {realtorError}
+                              </p>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs font-semibold text-[#486375]">
+                        {tool.id === 'realtors'
+                          ? isEn
+                            ? 'Full questionnaire (qualified only)'
+                            : 'Cuestionario largo (solo calificados)'
+                          : tool.shortNote}
+                      </span>
+                      {tool.id === 'realtors' ? (
                         <a
-                          href="/privacidad"
+                          href={tool.path}
                           onClick={(e) => {
                             e.preventDefault();
-                            onNavigate('/privacidad');
+                            onNavigate(tool.path);
                           }}
-                          className="font-bold text-[#006A64] underline"
+                          className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors bg-[#0C2339] hover:bg-[#006A64] text-white"
                         >
-                          {isEn ? 'Privacy' : 'Privacidad'}
+                          {tool.cta}
                         </a>
-                      </p>
-                      {realtorAlertSent ? (
-                        <p role="status" className="text-xs font-bold text-[#006A64]">
-                          {isEn ? '✓ Alert request registered.' : '✓ Solicitud de alertas registrada.'}
-                        </p>
                       ) : (
-                        <>
-                          <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row gap-2">
-                            <input
-                              type="text"
-                              required
-                              aria-label={isEn ? 'Your name' : 'Tu nombre'}
-                              value={realtorName}
-                              onChange={(e) => setRealtorName(e.target.value)}
-                              placeholder={isEn ? 'Name' : 'Nombre'}
-                              className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
-                            />
-                            <input
-                              type="email"
-                              required
-                              aria-label={isEn ? 'Email address' : 'Correo electrónico'}
-                              value={realtorContact}
-                              onChange={(e) => setRealtorContact(e.target.value)}
-                              placeholder={isEn ? 'Email address' : 'Correo electrónico'}
-                              className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
-                            />
-                            <button
-                              type="submit"
-                              disabled={realtorSubmitting}
-                              className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#006A64] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
-                            >
-                              {realtorSubmitting
-                                ? isEn ? 'Saving…' : 'Enviando…'
-                                : isEn ? 'Request alerts' : 'Solicitar alertas'}
-                            </button>
-                          </form>
-                          {realtorError && (
-                            <p role="alert" className="text-[11px] font-bold text-rose-700">
-                              {realtorError}
-                            </p>
-                          )}
-                        </>
+                        <span
+                          className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors ${
+                            tool.featured
+                              ? 'bg-[#006A64] group-hover:bg-[#0C2339] text-white'
+                              : 'bg-[#0C2339] group-hover:bg-[#006A64] text-white'
+                          }`}
+                        >
+                          {tool.cta}
+                        </span>
                       )}
                     </div>
-                  )}
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-[#486375]">
-                      {tool.id === 'realtors'
-                        ? isEn
-                          ? 'Full questionnaire (qualified only)'
-                          : 'Cuestionario largo (solo calificados)'
-                        : tool.shortNote}
-                    </span>
-                    <span
-                      className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors ${
-                        tool.featured
-                          ? 'bg-[#006A64] group-hover:bg-[#0C2339] text-white'
-                          : 'bg-[#0C2339] group-hover:bg-[#006A64] text-white'
-                      }`}
-                    >
-                      {tool.cta}
-                    </span>
                   </div>
-                </div>
-              </a>
-            ))}
+                </>
+              );
+
+              if (tool.id === 'realtors') {
+                return (
+                  <article key={tool.id} className={cardClassName}>
+                    {cardContent}
+                  </article>
+                );
+              }
+
+              return (
+                <a
+                  key={tool.id}
+                  href={tool.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(tool.path);
+                  }}
+                  className={cardClassName}
+                >
+                  {cardContent}
+                </a>
+              );
+            })}
           </div>
         </section>
 
