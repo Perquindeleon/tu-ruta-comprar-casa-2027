@@ -250,9 +250,12 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           t.detail.needsConfirmation
         );
 
+  const cleanAreaOrAgency = primaryLocation?.areaOrAgency
+    ? humanizeInternalText(primaryLocation.areaOrAgency, lang)
+    : '';
   const locationLabel = primaryLocation
     ? `${humanizeInternalText(primaryLocation.jurisdiction, lang)}${
-        primaryLocation.areaOrAgency ? ` · ${primaryLocation.areaOrAgency}` : ''
+        cleanAreaOrAgency ? ` · ${cleanAreaOrAgency}` : ''
       }`
     : isEn
       ? 'Coverage under review'
@@ -307,7 +310,11 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
               <span className="font-bold text-[#0C2339]">
                 {isEn ? 'Responsible office:' : 'Oficina responsable:'}{' '}
               </span>
-              {primaryLocation.areaOrAgency || primaryFunding?.responsible || t.detail.needsConfirmation}
+              {cleanAreaOrAgency ||
+                (primaryFunding?.responsible
+                  ? humanizeInternalText(primaryFunding.responsible, lang)
+                  : '') ||
+                t.detail.needsConfirmation}
             </p>
           )}
         </div>
@@ -468,7 +475,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-extrabold text-[#0C2339]">
                   {humanizeInternalText(loc.jurisdiction, lang)}
-                  {loc.areaOrAgency ? ` — ${loc.areaOrAgency}` : ''}
+                  {loc.areaOrAgency ? ` — ${humanizeInternalText(loc.areaOrAgency, lang)}` : ''}
                 </span>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E8F4F1] text-[#006A64]">
                   {humanizeInternalText(loc.scope, lang)}
