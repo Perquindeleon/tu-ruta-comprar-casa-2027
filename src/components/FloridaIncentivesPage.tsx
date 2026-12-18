@@ -31,9 +31,11 @@ import {
   classifyOfferStatus,
   getCurrentIncentivesLongMonth,
   getLiveIncentivesReferenceDate,
+  isIncentivesDataPendingReview,
   isOfferActive, 
   getDaysRemaining 
 } from '../data/floridaBuildersData';
+import { setCachedLiveIncentivesDate } from '../utils/incentivesDateSync';
 import { parseGoogleSheetBuildersCSV } from '../utils/csvParser';
 import { useLanguage } from '../context/LanguageContext';
 import { APP_CONFIG } from '../data/config';
@@ -158,14 +160,8 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
         setBuildersData(parsed);
         setIsLiveConnected(true);
         setLastSyncTime(new Date());
-        if (typeof window !== 'undefined') {
-          const syncDate = getLiveIncentivesReferenceDate(parsed, new Date());
-          window.dispatchEvent(
-            new CustomEvent('incentives-month-sync', {
-              detail: { timestamp: syncDate.getTime() },
-            })
-          );
-        }
+        const syncDate = getLiveIncentivesReferenceDate(parsed, new Date());
+        setCachedLiveIncentivesDate(syncDate);
       }
     } catch (err) {
       console.warn('Google Sheet live sync failed, continuing with built-in data:', err);
@@ -178,12 +174,17 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
     fetchLiveSheetData();
   }, []);
 
+  const verifiedDataDate = useMemo(() => {
+    return getLiveIncentivesReferenceDate(buildersData, today);
+  }, [buildersData, today]);
+
+  const isMonthlyReviewPending = useMemo(() => {
+    return isIncentivesDataPendingReview(verifiedDataDate, today);
+  }, [verifiedDataDate, today]);
+
   const currentMonthYear = useMemo(() => {
-    const refDate = isLiveConnected
-      ? getLiveIncentivesReferenceDate(buildersData, today)
-      : today;
-    return getCurrentIncentivesLongMonth(isEn ? 'en' : 'es', refDate);
-  }, [buildersData, isLiveConnected, today, isEn]);
+    return getCurrentIncentivesLongMonth(isEn ? 'en' : 'es', verifiedDataDate);
+  }, [verifiedDataDate, isEn]);
   
   const totalOffersCount = buildersData.length;
   const activeOffersCount = useMemo(() => {
@@ -350,6 +351,11 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 {currentMonthYear}
               </span>
+              {isMonthlyReviewPending && (
+                <span className="bg-amber-500/20 text-amber-200 border border-amber-400/40 text-[10px] px-2 py-0.5 rounded-full font-semibold">
+                  {isEn ? 'Monthly review pending' : 'Revisión mensual pendiente'}
+                </span>
+              )}
             </div>
           </div>
 

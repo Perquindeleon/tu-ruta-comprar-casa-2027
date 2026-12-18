@@ -17,6 +17,7 @@ export interface Ruta55D1Database {
 
 interface IntakeEnv extends EmailConfigEnv {
   RUTA55_FORMS_ENABLED?: string;
+  RUTA55_CF_ACCESS_ENABLED?: string;
   RUTA55_EMAIL_ENCRYPTION_KEY?: string;
   ADMIN_SESSION_SECRET?: string;
   RUTA55_DB?: Ruta55D1Database;
@@ -310,9 +311,10 @@ export async function handleRuta55IntakeRequest(
   try {
     if (body.kind === 'lead_capture') {
       const parsedContact = normalizeAndValidateContact(body)!;
+      const isPreviewEnv = env.RUTA55_CF_ACCESS_ENABLED?.trim().toLowerCase() === 'true';
       const encKey = (
         env.RUTA55_EMAIL_ENCRYPTION_KEY ||
-        env.ADMIN_SESSION_SECRET ||
+        (isPreviewEnv ? env.ADMIN_SESSION_SECRET : '') ||
         ''
       ).trim();
       if (!encKey) {

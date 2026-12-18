@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Menu, X, Calculator, CheckSquare, HelpCircle, BookOpen, Download, Globe, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getCurrentIncentivesMonthBadge } from '../data/floridaBuildersData';
+import {
+  getCurrentIncentivesMonthBadge,
+  isIncentivesDataPendingReview,
+} from '../data/floridaBuildersData';
+import {
+  fetchSharedLiveIncentivesDate,
+  getInitialIncentivesDate,
+} from '../utils/incentivesDateSync';
 
 interface NavbarProps {
   onNavigate: (sectionId: string) => void;
@@ -25,10 +32,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang, r5 } = useLanguage();
   const isEn = lang === 'en';
-  const [syncedIncentivesDate, setSyncedIncentivesDate] = useState<Date | undefined>(undefined);
+  const [syncedIncentivesDate, setSyncedIncentivesDate] = useState<Date>(() =>
+    getInitialIncentivesDate()
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    let active = true;
+    fetchSharedLiveIncentivesDate().then((d) => {
+      if (active) setSyncedIncentivesDate(d);
+    });
     const handler = (e: Event) => {
       const detail = (e as CustomEvent<{ timestamp?: number }>).detail;
       if (detail?.timestamp) {
@@ -36,10 +49,16 @@ export const Navbar: React.FC<NavbarProps> = ({
       }
     };
     window.addEventListener('incentives-month-sync', handler);
-    return () => window.removeEventListener('incentives-month-sync', handler);
+    return () => {
+      active = false;
+      window.removeEventListener('incentives-month-sync', handler);
+    };
   }, []);
 
-  const incentivesMonthBadge = getCurrentIncentivesMonthBadge(lang, syncedIncentivesDate);
+  const incentivesPendingReview = isIncentivesDataPendingReview(syncedIncentivesDate);
+  const incentivesMonthBadge = `${getCurrentIncentivesMonthBadge(lang, syncedIncentivesDate)}${
+    incentivesPendingReview ? (isEn ? ' · Review' : ' · Rev.') : ''
+  }`;
 
   const handleResetTrigger = onOpenResetModal || onResetSession;
 

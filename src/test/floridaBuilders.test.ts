@@ -4,6 +4,7 @@ import {
   classifyOfferStatus,
   getCurrentIncentivesMonthBadge,
   getLiveIncentivesReferenceDate,
+  isIncentivesDataPendingReview,
   isOfferActive, 
   getDaysRemaining, 
   BuilderIncentive 
@@ -312,6 +313,11 @@ describe('Florida Builders Data & Expiration Logic', () => {
     const syncedDate = getLiveIncentivesReferenceDate(jan2027Sheet, dec18);
     expect(getCurrentIncentivesMonthBadge('es', syncedDate)).toBe('Ene 2027');
     expect(getCurrentIncentivesMonthBadge('en', syncedDate)).toBe('Jan 2027');
+
+    // Pending review detection when calendar month advances beyond verified sheet month
+    const nov2026 = new Date(2026, 10, 30, 12, 0, 0);
+    expect(isIncentivesDataPendingReview(nov2026, dec18)).toBe(true);
+    expect(isIncentivesDataPendingReview(dec18, dec18)).toBe(false);
   });
 
   it('redirects www.perquindeleon.com to apex perquindeleon.com preserving path and query', async () => {

@@ -538,3 +538,16 @@ export function getCurrentIncentivesLongMonth(
   });
   return raw.replace(/^./, (ch) => ch.toUpperCase());
 }
+
+/**
+ * Returns true if the current calendar month is after the latest verified
+ * Google Sheets data month (signals that a monthly review is pending).
+ */
+export function isIncentivesDataPendingReview(
+  verifiedDate: Date,
+  calendarNow: Date = new Date()
+): boolean {
+  const verifiedYm = verifiedDate.getFullYear() * 12 + verifiedDate.getMonth();
+  const currentYm = calendarNow.getFullYear() * 12 + calendarNow.getMonth();
+  return currentYm > verifiedYm;
+}
