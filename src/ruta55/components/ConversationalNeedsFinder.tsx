@@ -203,7 +203,7 @@ export const ConversationalNeedsFinder: React.FC<
                     {isEn ? need.labelEn : need.labelEs}
                   </span>
                   <span
-                    className={`block text-xs mt-0.5 truncate ${
+                    className={`block text-sm mt-0.5 leading-snug ${
                       isSelected ? 'text-[#E8F4F1]' : 'text-[#486375]'
                     }`}
                   >

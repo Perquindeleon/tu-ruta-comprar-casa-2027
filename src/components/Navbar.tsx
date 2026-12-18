@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Menu, X, Calculator, CheckSquare, HelpCircle, BookOpen, Download, Globe, RotateCcw } from 'lucide-react';
-import { APP_CONFIG } from '../data/config';
 import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
@@ -46,33 +45,28 @@ export const Navbar: React.FC<NavbarProps> = ({
     <nav className="sticky top-0 z-50 bg-[#102C46] text-white shadow-md">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2 min-h-[4.5rem] py-2">
-          {/* Brand Logo & Name + 1-tap Home Link */}
-          <div className="flex items-center gap-2 shrink-0">
-            <a
-              href="/"
-              className="flex items-center space-x-2 shrink-0 cursor-pointer py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] rounded-lg px-1"
+          {/* Brand Area Marker (1st place) + secondary signature + ← Inicio */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleNavClick('inicio')}
+              className="flex flex-col items-start text-left shrink-0 cursor-pointer py-1 px-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
-              <img
-                src="/perquin-portrait.webp"
-                alt="Perquin de León"
-                className="w-9 h-9 xl:w-10 xl:h-10 shrink-0 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-sm"
-              />
-              <div>
-                <span className="font-extrabold tracking-wide text-sm xl:text-base block text-white leading-tight whitespace-nowrap">
-                  {APP_CONFIG.brandName}
-                </span>
-                <span className="text-[11px] xl:text-xs text-[#C7E7A4] font-medium block whitespace-nowrap">
-                  {isEn ? 'Homebuying 2027' : 'Comprar Casa 2027'}
-                </span>
-              </div>
-            </a>
+              <span className="font-extrabold tracking-wide text-sm sm:text-base block text-white leading-tight whitespace-nowrap">
+                {isEn ? 'Homebuying 2027' : 'Comprar Casa 2027'}
+              </span>
+              <span className="hidden sm:block text-[11px] xl:text-xs text-[#C7E7A4] font-medium leading-tight whitespace-nowrap">
+                {isEn ? 'By Perquin de León' : 'Por Perquin de León'}
+              </span>
+            </button>
 
             <a
               href="/"
-              className="inline-flex items-center gap-1 min-h-[44px] px-2.5 py-1.5 rounded-lg bg-[#0B1E30] hover:bg-[#1C4368] border border-[#F4AB24]/40 text-xs font-extrabold text-[#F4AB24] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+              aria-label={isEn ? 'Home — perquindeleon.com' : 'Inicio — perquindeleon.com'}
+              className="inline-flex items-center gap-1 min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#0B1E30] hover:bg-[#1C4368] border border-[#F4AB24]/40 text-xs sm:text-sm font-extrabold text-[#F4AB24] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{isEn ? "Perquin’s home" : 'Inicio de Perquin'}</span>
+              <span>{isEn ? 'Home' : 'Inicio'}</span>
             </a>
           </div>
 
@@ -124,8 +118,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Header Actions & Mobile/Tablet Menu Toggle */}
           <div className="flex items-center space-x-1.5 xl:space-x-2 shrink-0">
-            {/* Tablet & Desktop Actions: Language Switcher & Generate PDF */}
-            <div className="hidden sm:flex items-center space-x-1.5 xl:space-x-2 shrink-0">
+            {/* Desktop Actions: Language Switcher & Generate PDF */}
+            <div className="hidden lg:flex items-center space-x-1.5 xl:space-x-2 shrink-0">
               {/* Language Switcher Pill */}
               <div
                 role="group"
@@ -179,40 +173,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
-            {/* Compact Mobile Actions (< 640px): Reset & Language Toggle */}
-            <div className="flex items-center space-x-1.5 sm:hidden">
-              {handleResetTrigger && (
-                <button
-                  type="button"
-                  onClick={handleResetTrigger}
-                  title={isEn ? 'New simulation' : 'Nueva simulación'}
-                  aria-label={isEn ? 'Start new simulation' : 'Nueva simulación'}
-                  className="p-1.5 bg-[#0B1E30] border border-[#1C4368] text-[#C7E7A4] rounded-lg cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setLang(isEn ? 'es' : 'en')}
-                aria-label={isEn ? 'Switch to Spanish' : 'Cambiar a Inglés'}
-                className="inline-flex items-center space-x-1 bg-[#0B1E30] border border-[#C7E7A4]/40 text-[#C7E7A4] px-2.5 py-1.5 rounded-lg text-xs font-bold"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                <span>{isEn ? 'ES' : 'EN'}</span>
-              </button>
-            </div>
-
             {/* Single Mobile & Tablet Menu Toggle (< 1024px) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={isEn ? 'Open navigation menu' : 'Abrir menú de navegación'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-[#1C4368] focus:outline-none focus:ring-2 focus:ring-[#C7E7A4]"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-[#1C4368] bg-[#0B1E30] text-white text-xs sm:text-sm font-extrabold hover:bg-[#1C4368] focus:outline-none focus:ring-2 focus:ring-[#F4AB24]"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+              <span>{isEn ? 'Menu' : 'Menú'}</span>
             </button>
           </div>
         </div>

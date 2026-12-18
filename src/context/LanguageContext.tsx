@@ -1,6 +1,28 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Language } from '../types';
 import { getR5Copy, R5_COPY_ES, R5Copy } from '../data/config';
+
+const SITE_LANG_STORAGE_KEY = 'perquin_site_lang_v1';
+
+function readStoredLanguage(): Language | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const saved = window.localStorage.getItem(SITE_LANG_STORAGE_KEY);
+    if (saved === 'es' || saved === 'en') return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+function persistLanguage(next: Language): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SITE_LANG_STORAGE_KEY, next);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 interface LanguageContextType {
   lang: Language;
@@ -19,11 +41,35 @@ const LanguageContext = createContext<LanguageContextType>({
 export const LanguageProvider: React.FC<{
   children: React.ReactNode;
   initialLang?: Language;
-}> = ({ children, initialLang = 'es' }) => {
-  const [lang, setLang] = useState<Language>(initialLang);
+}> = ({ children, initialLang }) => {
+  const [lang, setLangState] = useState<Language>(() => {
+    if (initialLang) return initialLang;
+    return readStoredLanguage() ?? 'es';
+  });
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
+  }, [lang]);
+
+  const setLang = (next: Language) => {
+    persistLanguage(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = next;
+    }
+    setLangState(next);
+  };
 
   const toggleLang = () => {
-    setLang((prev) => (prev === 'es' ? 'en' : 'es'));
+    setLangState((prev) => {
+      const next: Language = prev === 'es' ? 'en' : 'es';
+      persistLanguage(next);
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = next;
+      }
+      return next;
+    });
   };
 
   const r5 = getR5Copy(lang);

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -25,6 +25,34 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
   const { lang, setLang } = useLanguage();
   const isEn = lang === 'en';
   const [videoOpen, setVideoOpen] = useState(false);
+  const [guideContact, setGuideContact] = useState('');
+  const [guideSent, setGuideSent] = useState(false);
+  const [realtorName, setRealtorName] = useState('');
+  const [realtorContact, setRealtorContact] = useState('');
+  const [realtorAlertSent, setRealtorAlertSent] = useState(false);
+
+  const handleGuideSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!guideContact.trim()) return;
+    setGuideSent(true);
+    setGuideContact('');
+  };
+
+  const handleRealtorAlertSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!realtorName.trim() || !realtorContact.trim()) return;
+    setRealtorAlertSent(true);
+    setRealtorName('');
+    setRealtorContact('');
+  };
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.lang = lang;
+    document.title = isEn
+      ? 'Perquin de León | Free Tools for Homebuying, Retirement 50+, and Benefits 55+'
+      : 'Perquin de León | Herramientas Gratuitas: Tu Ruta 55+, Comprar Casa y Plan 50+';
+  }, [lang, isEn]);
 
   React.useEffect(() => {
     document.title = isEn
@@ -252,6 +280,51 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           </div>
         </section>
 
+        {/* P1-5: Guía gratis 55+ + Sígueme row */}
+        <section
+          aria-label={isEn ? 'Free 55+ guide and social links' : 'Guía gratis 55+ y redes sociales'}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8"
+        >
+          <div className="bg-[#FFF9EC] rounded-2xl border border-[#F4AB24]/50 p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-xl">
+              <p className="text-base font-extrabold text-[#0C2339]">
+                {isEn ? 'Get the free 55+ guide by email or WhatsApp' : 'Recibe la guía gratis 55+ por email o WhatsApp'}
+              </p>
+              <p className="text-xs sm:text-sm text-[#486375]">
+                {isEn
+                  ? 'Educational information only — not personalized financial or legal advice.'
+                  : 'Contenido educativo e informativo, no asesoría financiera ni legal personalizada.'}
+              </p>
+            </div>
+            {guideSent ? (
+              <p role="status" className="text-sm font-extrabold text-[#006A64]">
+                {isEn ? '✓ Request saved. We will send the guide soon.' : '✓ Solicitud guardada. Te enviaremos la guía pronto.'}
+              </p>
+            ) : (
+              <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+                <label htmlFor="home-guide-contact-top" className="sr-only">
+                  {isEn ? 'Email or WhatsApp' : 'Email o WhatsApp'}
+                </label>
+                <input
+                  id="home-guide-contact-top"
+                  type="text"
+                  required
+                  value={guideContact}
+                  onChange={(e) => setGuideContact(e.target.value)}
+                  placeholder={isEn ? 'Email or WhatsApp...' : 'Tu email o WhatsApp...'}
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-sm text-[#0C2339] sm:w-64"
+                />
+                <button
+                  type="submit"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#006A64] hover:bg-[#0C2339] text-white text-sm font-extrabold cursor-pointer whitespace-nowrap"
+                >
+                  {isEn ? 'Send guide' : 'Enviar guía'}
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+
         {/* Problem-First Tool Cards: "¿Qué necesitas resolver hoy?" */}
         <section
           aria-labelledby="perquin-tools-heading"
@@ -310,19 +383,67 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#0C2339]/10">
-                  <span className="text-xs font-semibold text-[#486375]">
-                    {tool.shortNote}
-                  </span>
-                  <span
-                    className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors ${
-                      tool.featured
-                        ? 'bg-[#006A64] group-hover:bg-[#0C2339] text-white'
-                        : 'bg-[#0C2339] group-hover:bg-[#006A64] text-white'
-                    }`}
-                  >
-                    {tool.cta}
-                  </span>
+                <div className="space-y-3 pt-3 border-t border-[#0C2339]/10">
+                  {tool.id === 'realtors' && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/15 p-3 space-y-2"
+                    >
+                      <p className="text-xs font-extrabold text-[#0C2339]">
+                        {isEn ? 'Quick Realtor alerts (2 fields)' : 'Alertas rápidas para Realtors (2 campos)'}
+                      </p>
+                      {realtorAlertSent ? (
+                        <p role="status" className="text-xs font-bold text-[#006A64]">
+                          {isEn ? '✓ Alert preference saved.' : '✓ Preferencia de alertas guardada.'}
+                        </p>
+                      ) : (
+                        <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row gap-2">
+                          <input
+                            type="text"
+                            required
+                            aria-label={isEn ? 'Your name' : 'Tu nombre'}
+                            value={realtorName}
+                            onChange={(e) => setRealtorName(e.target.value)}
+                            placeholder={isEn ? 'Name' : 'Nombre'}
+                            className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                          />
+                          <input
+                            type="text"
+                            required
+                            aria-label={isEn ? 'Email or WhatsApp' : 'Email o WhatsApp'}
+                            value={realtorContact}
+                            onChange={(e) => setRealtorContact(e.target.value)}
+                            placeholder={isEn ? 'Email / WhatsApp' : 'Email / WhatsApp'}
+                            className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                          />
+                          <button
+                            type="submit"
+                            className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#006A64] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap"
+                          >
+                            {isEn ? 'Alert me' : 'Avisarme'}
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold text-[#486375]">
+                      {tool.id === 'realtors'
+                        ? isEn
+                          ? 'Full questionnaire (qualified only)'
+                          : 'Cuestionario largo (solo calificados)'
+                        : tool.shortNote}
+                    </span>
+                    <span
+                      className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors ${
+                        tool.featured
+                          ? 'bg-[#006A64] group-hover:bg-[#0C2339] text-white'
+                          : 'bg-[#0C2339] group-hover:bg-[#006A64] text-white'
+                      }`}
+                    >
+                      {tool.cta}
+                    </span>
+                  </div>
                 </div>
               </a>
             ))}
@@ -349,21 +470,9 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               </h2>
               <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
                 {isEn
-                  ? 'Press play to watch our short walkthrough with subtitles. Nothing loads until you press play.'
-                  : 'Pulsa el botón para reproducir la guía breve con subtítulos en español. El video solo carga cuando tú decides verlo.'}
+                  ? 'Press play on the preview card to watch our short walkthrough with Spanish subtitles. Nothing loads until you press play.'
+                  : 'Pulsa reproducir en la tarjeta de vista previa para ver la guía breve con subtítulos en español. El video solo carga cuando tú decides verlo.'}
               </p>
-              {!videoOpen && (
-                <button
-                  type="button"
-                  onClick={() => setVideoOpen(true)}
-                  className="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-[#0C2339] hover:bg-[#006A64] text-white text-sm sm:text-base font-extrabold cursor-pointer shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24]"
-                >
-                  <Play className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
-                  <span>
-                    {isEn ? 'Watch how to use Your Path 55+' : 'Ver cómo se usa Tu Ruta 55+'}
-                  </span>
-                </button>
-              )}
             </div>
 
             <div className="w-full md:w-[320px] shrink-0">
@@ -379,9 +488,12 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     alt="Perquin de León — Ver cómo se usa Tu Ruta 55+"
                     className="w-full h-52 object-cover object-top grayscale group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-[#0C2339]/35 group-hover:bg-[#0C2339]/25 flex items-center justify-center transition-colors">
+                  <div className="absolute inset-0 bg-[#0C2339]/40 group-hover:bg-[#0C2339]/25 flex flex-col items-center justify-center gap-2 transition-colors p-3">
                     <span className="w-14 h-14 rounded-full bg-[#F4AB24] text-[#0C2339] flex items-center justify-center shadow-lg">
                       <Play className="w-6 h-6 ml-0.5" aria-hidden="true" />
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#0C2339]/85 text-white text-xs font-extrabold">
+                      {isEn ? 'Play with subtitles' : 'Reproducir con subtítulos'}
                     </span>
                   </div>
                 </button>
@@ -391,7 +503,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     controls
                     autoPlay
                     playsInline
-                    preload="none"
+                    preload="metadata"
                     poster="/perquin-portrait.webp"
                     className="w-full max-h-[420px] mx-auto"
                   >
@@ -407,6 +519,36 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 </div>
               )}
             </div>
+          </div>
+
+          {/* P1-5: Sígueme + Guía gratis 55+ después del video */}
+          <div className="mt-6 bg-white rounded-2xl border border-[#0C2339]/12 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-sm font-extrabold text-[#0C2339]">
+                {isEn ? 'Follow me:' : 'Sígueme:'}
+              </span>
+              {[
+                { label: 'YouTube', href: 'https://www.youtube.com/@perquindeleon' },
+                { label: 'Instagram', href: 'https://www.instagram.com/perquindeleon' },
+                { label: 'TikTok', href: 'https://www.tiktok.com/@perquindeleon' },
+                { label: 'Facebook', href: 'https://www.facebook.com/perquindeleon' },
+              ].map((soc) => (
+                <a
+                  key={soc.label}
+                  href={soc.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[40px] inline-flex items-center px-3 py-1.5 rounded-xl bg-[#FAFBF8] hover:bg-[#E8F4F1] border border-[#0C2339]/15 text-xs sm:text-sm font-bold text-[#006A64]"
+                >
+                  {soc.label}
+                </a>
+              ))}
+            </div>
+            <p className="text-xs text-[#486375]">
+              {isEn
+                ? 'Educational content only — not personalized financial or legal advice.'
+                : 'Contenido educativo e informativo, no asesoría personalizada.'}
+            </p>
           </div>
         </section>
       </main>

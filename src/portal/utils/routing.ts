@@ -5,7 +5,8 @@ export type AppRoute =
   | 'propuesta'
   | 'plan50'
   | 'ruta55'
-  | 'buyer';
+  | 'buyer'
+  | 'not_found';
 
 export function normalizePathname(pathname: string): string {
   const cleaned = pathname.trim().toLowerCase();
@@ -42,7 +43,9 @@ export function resolveAppRoute(pathname: string): AppRoute {
   if (normalized === '/privacidad') return 'privacidad';
   if (normalized === '/panel') return 'panel';
   if (normalized === '/propuesta') return 'propuesta';
-  if (normalized === '/plan-financiero-50') return 'plan50';
+  if (normalized === '/plan-financiero-50' || normalized === '/plan-financiero') {
+    return 'plan50';
+  }
   if (
     normalized === '/tu-ruta-55' ||
     normalized.startsWith('/tu-ruta-55/') ||
@@ -51,10 +54,16 @@ export function resolveAppRoute(pathname: string): AppRoute {
   ) {
     return 'ruta55';
   }
-  if (normalized === '/comprar-casa' || normalized.startsWith('/comprar-casa/')) {
+  if (
+    normalized === '/' ||
+    normalized === '/comprar-casa' ||
+    normalized.startsWith('/comprar-casa/') ||
+    normalized === '/incentivos-florida' ||
+    normalized.startsWith('/incentivos-florida/')
+  ) {
     return 'buyer';
   }
   if (extractProposalToken(pathname) !== null) return 'propuesta';
   if (/^\/propuesta\/[^/]+$/i.test(normalized)) return 'propuesta';
-  return 'buyer';
+  return 'not_found';
 }

@@ -25,7 +25,11 @@
 .plan50-wizard .p50-note { font-size: 1rem; color: #334155; margin: 1rem 0; }
 .plan50-wizard .p50-error { color: #991b1b; font-size: 1rem; margin-top: .5rem; font-weight: 650; }
 .plan50-wizard .p50-error-summary { border: 2px solid #b91c1c; padding: 1rem; border-radius: .5rem; margin: 1rem 0; }
-.plan50-wizard progress { display: block; accent-color: #2b7a55; width: 100%; height: 1rem; margin: .8rem 0 1.4rem; }
+.plan50-wizard .p50-progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: .95rem; font-weight: 700; color: #0c2339; margin-bottom: .45rem; }
+.plan50-wizard .p50-progress-track { width: 100%; height: .75rem; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 0 0 1.4rem; }
+.plan50-wizard .p50-progress-fill { height: 100%; background: linear-gradient(90deg, #2b7a55, #102c46); border-radius: 999px; transition: width 260ms ease; }
+@media (prefers-reduced-motion: reduce) { .plan50-wizard .p50-progress-fill { transition: none; } }
+.plan50-wizard h1, .plan50-wizard h2, .plan50-wizard input, .plan50-wizard select { scroll-margin-top: 6.5rem; }
 .plan50-wizard fieldset { min-width: 0; }
 .plan50-wizard .p50-debt { padding: 1rem; border: 1px solid #94a3b8; border-radius: .7rem; margin: 1.5rem 0; }
 .plan50-wizard dl { margin: 1rem 0; }

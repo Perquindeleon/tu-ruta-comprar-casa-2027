@@ -34,12 +34,28 @@ function asStr(value: unknown): string {
   return '';
 }
 
+const TRACKING_QUERY_PARAMS = new Set([
+  'trk',
+  'fbclid',
+  'gclid',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+]);
+
 export function validateSafeUrl(rawUrl: unknown): string {
   const str = asStr(rawUrl);
   if (!str) return '';
   try {
     const parsed = new URL(str);
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      for (const param of Array.from(parsed.searchParams.keys())) {
+        if (TRACKING_QUERY_PARAMS.has(param.toLowerCase())) {
+          parsed.searchParams.delete(param);
+        }
+      }
       return parsed.toString();
     }
     return '';

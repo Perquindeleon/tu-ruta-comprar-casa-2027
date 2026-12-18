@@ -360,6 +360,23 @@ export const DiagnosticModule: React.FC<DiagnosticModuleProps> = ({
 
         {/* Diagnostic Results Card (Sticky on desktop) */}
         <div className="lg:col-span-5 sticky top-24 space-y-6">
+          {answeredCount === 0 ? (
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-3">
+              <span className="inline-block text-xs uppercase font-extrabold tracking-wider px-3 py-1 rounded-full bg-[#E8F4F1] text-[#006A64]">
+                {isEn ? 'Pending answers' : 'Pendiente de respuestas'}
+              </span>
+              <h3 className="text-xl font-bold text-[#102C46] leading-snug">
+                {isEn
+                  ? 'Answer the questions to see your guidance result'
+                  : 'Responde las preguntas para ver tu diagnóstico orientativo'}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {isEn
+                  ? 'Your readiness status and concrete next steps will appear here as soon as you answer the first question.'
+                  : 'Tu nivel de preparación y las acciones concretas recomendadas aparecerán aquí en cuanto respondas la primera pregunta.'}
+              </p>
+            </div>
+          ) : (
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7">
             {/* Header Badge */}
             <div className="flex items-center justify-between mb-4">
@@ -421,6 +438,7 @@ export const DiagnosticModule: React.FC<DiagnosticModuleProps> = ({
               <ArrowRight className="w-4 h-4 text-[#C7E7A4]" />
             </button>
           </div>
+          )}
 
           {/* Transparency Disclaimer */}
           <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start space-x-2.5">

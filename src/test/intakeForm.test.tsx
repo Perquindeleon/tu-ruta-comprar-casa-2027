@@ -65,7 +65,7 @@ describe('Portal routing isolation', () => {
     expect(resolveAppRoute('/')).toBe('buyer');
     expect(resolveAppRoute('/incentivos-florida')).toBe('buyer');
     expect(resolveAppRoute('/incentivos-florida/')).toBe('buyer');
-    expect(resolveAppRoute('/desconocida')).toBe('buyer');
+    expect(resolveAppRoute('/desconocida')).toBe('not_found');
   });
 });
 

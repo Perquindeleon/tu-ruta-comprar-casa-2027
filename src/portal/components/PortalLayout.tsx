@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowLeft, ClipboardList, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowLeft, ClipboardList, Menu, ShieldCheck, X } from 'lucide-react';
 
 export interface PortalLayoutProps {
   title?: string;
@@ -18,78 +18,144 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
   maxWidthClass = 'max-w-4xl',
   children,
 }) => {
+  const [isEn, setIsEn] = useState<boolean>(
+    () => typeof document !== 'undefined' && document.documentElement.lang === 'en'
+  );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleTogglePortalLang = () => {
+    const nextEn = !isEn;
+    setIsEn(nextEn);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = nextEn ? 'en' : 'es';
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800">
       <header className="no-print sticky top-0 z-40 bg-[#102C46] text-white shadow-md border-b border-[#1C4368]">
         <nav
-          aria-label="Navegación del portal profesional"
-          className="no-print max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          aria-label={isEn ? 'Realtor portal navigation' : 'Navegación del portal profesional'}
+          className="no-print max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3"
         >
-          <div className="flex items-center gap-2.5 flex-wrap">
+          {/* Left: Area marker (1st place) + secondary signature + ← Inicio */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
-              href="/"
-              className="flex items-center space-x-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] min-h-[44px]"
+              href="/formulario"
+              className="flex flex-col items-start rounded-lg px-1 py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] shrink-0"
             >
-              <img
-                src="/perquin-portrait.webp"
-                alt="Perquin de León"
-                className="w-10 h-10 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-sm shrink-0"
-              />
-              <div>
-                <span className="font-extrabold tracking-wide text-sm sm:text-base block text-white leading-tight">
-                  Perquin de León
-                </span>
-                <span className="text-[11px] sm:text-xs text-[#C7E7A4] font-medium block">
-                  Perquin — Web y Contenido
-                </span>
-              </div>
+              <span className="font-extrabold tracking-wide text-sm sm:text-base text-white leading-tight whitespace-nowrap">
+                {isEn ? 'Realtors Portal' : 'Portal Realtors'}
+              </span>
+              <span className="hidden sm:block text-[11px] text-[#C7E7A4] font-medium leading-tight whitespace-nowrap">
+                {isEn ? 'By Perquin de León' : 'Por Perquin de León'}
+              </span>
             </a>
 
             <a
               href="/"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-extrabold text-[#F4AB24] bg-[#0B1E30] border border-[#F4AB24]/40 hover:bg-[#1C4368] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+              aria-label={isEn ? 'Home — perquindeleon.com' : 'Inicio — perquindeleon.com'}
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold text-[#F4AB24] bg-[#0B1E30] border border-[#F4AB24]/40 hover:bg-[#1C4368] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
-              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-              <span>Inicio de Perquin</span>
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{isEn ? 'Home' : 'Inicio'}</span>
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Desktop nav + language */}
+          <div className="hidden md:flex items-center gap-2">
             <a
               href="/formulario"
               aria-current={activeRoute === 'formulario' ? 'page' : undefined}
-              className={`inline-flex items-center space-x-1.5 px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center space-x-1.5 px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
                 activeRoute === 'formulario'
                   ? 'bg-[#2B7A55] text-white border border-[#C7E7A4]/50'
                   : 'text-slate-200 hover:text-white hover:bg-[#1C4368]'
               }`}
             >
-              <ClipboardList className="w-4 h-4 text-[#C7E7A4]" />
-              <span>Cuestionario</span>
+              <ClipboardList className="w-4 h-4 text-[#C7E7A4]" aria-hidden="true" />
+              <span>{isEn ? 'Questionnaire' : 'Cuestionario'}</span>
             </a>
 
             <a
               href="/privacidad"
               aria-current={activeRoute === 'privacidad' ? 'page' : undefined}
-              className={`inline-flex items-center space-x-1.5 px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center space-x-1.5 px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
                 activeRoute === 'privacidad'
                   ? 'bg-[#2B7A55] text-white border border-[#C7E7A4]/50'
                   : 'text-slate-200 hover:text-white hover:bg-[#1C4368]'
               }`}
             >
-              <ShieldCheck className="w-4 h-4 text-[#C7E7A4]" />
-              <span>Privacidad</span>
+              <ShieldCheck className="w-4 h-4 text-[#C7E7A4]" aria-hidden="true" />
+              <span>{isEn ? 'Privacy' : 'Privacidad'}</span>
             </a>
 
             <a
               href="/comprar-casa"
-              className="inline-flex items-center space-x-1.5 px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold text-[#C7E7A4] bg-[#0B1E30] border border-[#1C4368] hover:bg-[#1C4368] hover:text-white transition-colors"
+              className="inline-flex items-center space-x-1.5 px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold text-[#C7E7A4] bg-[#0B1E30] border border-[#1C4368] hover:bg-[#1C4368] hover:text-white transition-colors whitespace-nowrap"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Ir a la guía de compradores</span>
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>{isEn ? 'Buyer guide' : 'Guía de compradores'}</span>
             </a>
+
+            <button
+              type="button"
+              onClick={handleTogglePortalLang}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1E30] border border-[#1C4368] text-white text-xs font-bold cursor-pointer hover:bg-[#1C4368] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            >
+              <span>{isEn ? 'Español' : 'English'}</span>
+            </button>
           </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={isEn ? 'Menu' : 'Menú'}
+            className="md:hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-[#1C4368] bg-[#0B1E30] text-white text-xs font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+            <span>{isEn ? 'Menu' : 'Menú'}</span>
+          </button>
         </nav>
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-[#1C4368] bg-[#0B1E30] px-4 py-3 space-y-2">
+            <p className="text-xs font-semibold text-[#C7E7A4]">
+              {isEn ? 'By Perquin de León' : 'Por Perquin de León'}
+            </p>
+            <a
+              href="/formulario"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-[#1C4368]"
+            >
+              {isEn ? 'Questionnaire' : 'Cuestionario'}
+            </a>
+            <a
+              href="/privacidad"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-[#1C4368]"
+            >
+              {isEn ? 'Privacy' : 'Privacidad'}
+            </a>
+            <a
+              href="/comprar-casa"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full px-3 py-2.5 rounded-lg text-sm font-semibold text-[#C7E7A4] hover:bg-[#1C4368]"
+            >
+              {isEn ? 'Go to buyer guide' : 'Ir a la guía de compradores'}
+            </a>
+            <button
+              type="button"
+              onClick={handleTogglePortalLang}
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#102C46] border border-[#1C4368] text-white text-sm font-bold cursor-pointer"
+            >
+              <span>{isEn ? 'Español' : 'English'}</span>
+            </button>
+          </div>
+        )}
       </header>
 
       <main className="flex-1">
