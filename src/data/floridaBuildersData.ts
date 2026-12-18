@@ -494,24 +494,13 @@ export function getDaysRemaining(offer: BuilderIncentive, referenceDate: Date = 
 }
 
 /**
- * Shared dynamic month/year label derived from verified dataset dates (never hardcoded).
+ * Shared dynamic month/year label used by both Navbar and FloridaIncentivesPage (never hardcoded).
  */
 export function getCurrentIncentivesMonthBadge(
   lang: 'es' | 'en',
-  referenceDate?: Date
+  referenceDate: Date = new Date()
 ): string {
-  let effectiveDate = referenceDate;
-  if (!effectiveDate) {
-    let latestMs = 0;
-    for (const item of FLORIDA_BUILDERS_DATA) {
-      const ms = parseIsoEndOfDay(item.expirationDate);
-      if (ms !== null && ms > latestMs) {
-        latestMs = ms;
-      }
-    }
-    effectiveDate = latestMs > 0 ? new Date(latestMs) : new Date();
-  }
-  const raw = effectiveDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', {
+  const raw = referenceDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', {
     month: 'short',
     year: 'numeric',
   });
