@@ -89,8 +89,23 @@ export const SurvivalQuestionnaire: React.FC<Props> = ({onBackToOverview}) => {
       </div>
     </div>}
     {!reset && (result ? <FinancialDashboard draft={draft} onEdit={target=>{setResult(null);setStep(target);setErrors({});}}/> : <form className="p50-panel" noValidate autoComplete="off" onSubmit={submit}>
-      <p>{t.step} {step+1} {t.of} 6</p>
-      <progress value={step+1} max={6} aria-label={`${t.step} ${step+1} ${t.of} 6`}/>
+      <div className="p50-progress-meta">
+        <span>{t.step} {step+1} {t.of} 6</span>
+        <span>{Math.round(((step + 1) / 6) * 100)}%</span>
+      </div>
+      <div
+        className="p50-progress-track"
+        role="progressbar"
+        aria-valuenow={step + 1}
+        aria-valuemin={1}
+        aria-valuemax={6}
+        aria-label={`${t.step} ${step+1} ${t.of} 6`}
+      >
+        <div
+          className="p50-progress-fill"
+          style={{ width: `${((step + 1) / 6) * 100}%` }}
+        />
+      </div>
       <h1 ref={titleRef} tabIndex={-1}>{steps[step].title}</h1>
       {Object.keys(errors).length>0 && <div className="p50-error-summary" role="alert" tabIndex={-1} ref={errorRef}>
         <p>{t.errors}</p>{errors.debtCoverage && <p>{t.debtCoverage}</p>}

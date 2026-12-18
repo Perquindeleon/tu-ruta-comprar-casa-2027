@@ -396,9 +396,9 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
             type="button"
             onClick={() => onToggleFavorite(program.programId)}
             aria-pressed={isFavorite}
-            className={`min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 text-sm sm:text-base font-bold transition-colors cursor-pointer ${
+            className={`min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 text-sm sm:text-base font-bold motion-safe:transition-all motion-safe:duration-200 cursor-pointer ${
               isFavorite
-                ? 'border-[#F4AB24] bg-[#F4AB24]/25 text-[#0C2339]'
+                ? 'border-[#F4AB24] bg-[#F4AB24]/25 text-[#0C2339] ring-2 ring-[#F4AB24]/45 shadow-xs'
                 : 'border-[#0C2339]/20 bg-white hover:bg-[#FAFBF8] text-[#0C2339]'
             }`}
           >

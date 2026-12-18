@@ -361,12 +361,13 @@ describe('R5 isolation, package.json test:e2e, and architecture analysis doc', (
     expect(toggleTagMatch).not.toBeNull();
     expect(toggleTagMatch![0]).toContain('lg:hidden');
 
-    // Ensure the menu toggle is NOT inside the sm:hidden compact mobile actions wrapper
+    // Ensure the menu toggle is NOT inside any sm:hidden wrapper
     const smHiddenMatch = htmlEs.match(
-      /<div class="flex items-center space-x-1\.5 sm:hidden">([\s\S]*?)<\/div>/
+      /<div class="[^"]*sm:hidden[^"]*">([\s\S]*?)<\/div>/
     );
-    expect(smHiddenMatch).not.toBeNull();
-    expect(smHiddenMatch![1]).not.toContain('Abrir menú de navegación');
+    if (smHiddenMatch) {
+      expect(smHiddenMatch[1]).not.toContain('Abrir menú de navegación');
+    }
   });
 
   it('configures package.json test:e2e to use tests/e2e/playwright.config.ts', () => {

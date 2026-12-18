@@ -93,6 +93,8 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
     onNavigate(path);
   };
 
+  const isEn = t.nav.home === 'Home';
+
   return (
     <header className="ruta55-no-print bg-[#FAFBF8] border-b border-[#0C2339]/15 sticky top-0 z-40">
       <a
@@ -112,43 +114,36 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
       )}
 
       {/* Single compact, editorial navigation bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <a
-            href="/"
-            aria-label={t.nav.home === 'Home' ? 'Perquin de León — Perquin’s home' : 'Perquin de León — Inicio de Perquin'}
-            className="flex items-center gap-2 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2 sm:px-2.5 py-1 min-h-[44px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
-          >
-            <img
-              src="/perquin-portrait.webp"
-              alt="Perquin de León"
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover object-top grayscale border border-[#F4AB24] shrink-0"
-            />
-            <span className="hidden md:inline text-xs font-extrabold text-[#0C2339] whitespace-nowrap">
-              Perquin de León
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#006A64] whitespace-nowrap">
-              <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{t.nav.home === 'Home' ? 'Perquin’s home' : 'Inicio de Perquin'}</span>
-            </span>
-          </a>
-
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 sm:gap-3">
+        {/* Left: Full unclipped Ruta 55+ Logo (1st place) + secondary signature + ← Inicio */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => handleNavClick(RUTA55_CONFIG.routes.home)}
-            className="flex items-center gap-2 text-left cursor-pointer group min-w-0"
-            aria-label={t.brand.officialLogoPlaceholder}
+            className="flex flex-col items-start text-left cursor-pointer group shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            aria-label={isEn ? 'Your Path 55+ home' : 'Inicio de Tu Ruta 55+'}
           >
             <Ruta55Logo
-              className="h-7 sm:h-9 w-auto max-w-[130px] sm:max-w-[180px] shrink-0"
+              className="h-8 sm:h-10 lg:h-11 w-auto"
               alt={t.brand.name}
             />
-            <span className="sr-only">{t.brand.name}</span>
+            <span className="hidden sm:block text-[11px] font-semibold text-[#486375] leading-none mt-0.5 whitespace-nowrap">
+              {isEn ? 'By Perquin de León' : 'Por Perquin de León'}
+            </span>
           </button>
+
+          <a
+            href="/"
+            aria-label={isEn ? 'Home — perquindeleon.com' : 'Inicio — perquindeleon.com'}
+            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2.5 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-xs sm:text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>{isEn ? 'Home' : 'Inicio'}</span>
+          </a>
         </div>
 
         {/* Desktop Nav */}
-        <nav aria-label="Tu Ruta 55+" className="hidden lg:flex items-center gap-1">
+        <nav aria-label="Tu Ruta 55+" className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.view;
@@ -158,14 +153,14 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
                 type="button"
                 onClick={() => handleNavClick(item.path)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-base font-bold transition-colors cursor-pointer ${
+                className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-xl text-sm xl:text-base font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'text-[#0C2339] bg-white shadow-xs border-b-2 border-[#F4AB24]'
                     : 'text-[#486375] hover:text-[#0C2339] hover:bg-white/70'
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 ${isActive ? 'text-[#006A64]' : ''}`}
+                  className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#006A64]' : ''}`}
                   aria-hidden="true"
                 />
                 <span>{item.label}</span>
@@ -179,23 +174,23 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
           })}
         </nav>
 
-        {/* Compact Accessibility & Language Controls */}
+        {/* Right: Desktop Accessibility & Language Controls + Mobile Menu Button */}
         <div className="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
           <button
             type="button"
             onClick={() => setA11yOpen((v) => !v)}
             aria-expanded={a11yOpen}
             aria-label={t.nav.textSizeLabel}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#0C2339]/25 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-xs sm:text-sm font-bold cursor-pointer"
+            className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#0C2339]/25 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <Sliders className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
-            <span>{t.nav.home === 'Home' ? 'Text' : 'Letra'}</span>
+            <span>{isEn ? 'Text' : 'Letra'}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleLanguage}
-            className="min-h-[44px] inline-flex items-center gap-1.5 bg-[#0C2339] hover:bg-[#006A64] text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+            className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 bg-[#0C2339] hover:bg-[#006A64] text-white px-3 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
             <span>{t.nav.languageToggle}</span>
@@ -205,18 +200,19 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
-            aria-label="Menu"
-            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] cursor-pointer"
+            aria-label={isEn ? 'Menu' : 'Menú'}
+            className="lg:hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+            <span>{isEn ? 'Menu' : 'Menú'}</span>
           </button>
 
-          {/* Compact Accessibility Popover */}
+          {/* Compact Accessibility Popover (Desktop) */}
           {a11yOpen && (
             <div
               role="dialog"
               aria-label={t.nav.textSizeLabel}
-              className="absolute right-0 top-12 z-50 w-64 bg-white rounded-2xl shadow-xl border-2 border-[#0C2339]/15 p-4 space-y-3"
+              className="hidden lg:block absolute right-0 top-12 z-50 w-64 bg-white rounded-2xl shadow-xl border-2 border-[#0C2339]/15 p-4 space-y-3"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-extrabold text-[#0C2339]">
@@ -257,7 +253,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
                 >
                   <span className="inline-flex items-center gap-2">
                     <Contrast className="w-4 h-4" aria-hidden="true" />
-                    <span>Alto contraste</span>
+                    <span>{isEn ? 'High contrast' : 'Alto contraste'}</span>
                   </span>
                   <span>{highContrast ? 'ON' : 'OFF'}</span>
                 </button>
@@ -267,20 +263,27 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
         </div>
       </div>
 
-      {/* Mobile Nav Drawer */}
+      {/* Mobile Nav Drawer (includes Language + Text Size + High Contrast) */}
       {mobileMenuOpen && (
         <nav
           aria-label="Tu Ruta 55+ Mobile"
-          className="lg:hidden border-t border-[#0C2339]/10 bg-white px-4 py-3 space-y-1.5"
+          className="lg:hidden border-t border-[#0C2339]/10 bg-white px-4 py-3 space-y-2"
         >
-          <button
-            type="button"
-            onClick={onBackToMainHub}
-            className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold text-[#486375] hover:bg-[#FAFBF8] cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>{t.brand.backToHub}</span>
-          </button>
+          <div className="flex items-center justify-between pb-2 border-b border-[#0C2339]/10 text-xs font-semibold text-[#486375]">
+            <span>{isEn ? 'By Perquin de León' : 'Por Perquin de León'}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onBackToMainHub();
+              }}
+              className="inline-flex items-center gap-1 font-extrabold text-[#006A64] cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t.brand.backToHub}</span>
+            </button>
+          </div>
+
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.view;
@@ -308,6 +311,63 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
               </button>
             );
           })}
+
+          {/* Language & Accessibility inside Mobile Menu */}
+          <div className="pt-2 mt-2 border-t border-[#0C2339]/10 space-y-2.5">
+            <button
+              type="button"
+              onClick={onToggleLanguage}
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#0C2339] hover:bg-[#006A64] text-white px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+            >
+              <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
+              <span>{t.nav.languageToggle}</span>
+            </button>
+
+            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAFBF8] border border-[#0C2339]/15">
+              <span className="text-sm font-extrabold text-[#0C2339]">
+                {t.nav.textSizeLabel}
+              </span>
+              <div className="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={onDecreaseText}
+                  disabled={!canDecreaseText}
+                  aria-label={t.nav.textSizeDecrease}
+                  className="min-h-[40px] min-w-[40px] rounded-lg border border-[#0C2339]/20 bg-white font-bold text-sm disabled:opacity-40 cursor-pointer"
+                >
+                  A-
+                </button>
+                <button
+                  type="button"
+                  onClick={onIncreaseText}
+                  disabled={!canIncreaseText}
+                  aria-label={t.nav.textSizeIncrease}
+                  className="min-h-[40px] min-w-[40px] rounded-lg border border-[#0C2339]/20 bg-white font-bold text-base disabled:opacity-40 cursor-pointer"
+                >
+                  A+
+                </button>
+              </div>
+            </div>
+
+            {onToggleHighContrast && (
+              <button
+                type="button"
+                onClick={onToggleHighContrast}
+                aria-pressed={highContrast}
+                className={`w-full min-h-[44px] inline-flex items-center justify-between px-4 py-2.5 rounded-xl border text-sm font-bold cursor-pointer ${
+                  highContrast
+                    ? 'bg-[#0C2339] text-[#F4AB24] border-[#0C2339]'
+                    : 'bg-[#FAFBF8] text-[#0C2339] border-[#0C2339]/20'
+                }`}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Contrast className="w-4 h-4" aria-hidden="true" />
+                  <span>{isEn ? 'High contrast' : 'Alto contraste'}</span>
+                </span>
+                <span>{highContrast ? 'ON' : 'OFF'}</span>
+              </button>
+            )}
+          </div>
         </nav>
       )}
     </header>

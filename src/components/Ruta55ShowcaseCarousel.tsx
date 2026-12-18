@@ -153,8 +153,8 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
 
             <p className="text-sm text-[#486375] font-medium">
               {isEn
-                ? 'Also active in Puerto Rico, New York, New Jersey, and Texas.'
-                : 'También disponible en Puerto Rico, Nueva York, Nueva Jersey y Texas.'}
+                ? 'Explore federal assistance across all 50 states and Washington, D.C., and check available options by location, including Puerto Rico.'
+                : 'Explora ayudas federales en los 50 estados y Washington, D. C., y consulta las opciones disponibles según tu ubicación, incluido Puerto Rico.'}
             </p>
           </div>
         )}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   Calculator as CalcIcon, 
   ExternalLink, 
@@ -41,6 +41,49 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
   const isEn = lang === 'en';
 
   const outputs: CalculatorOutputs = calculateRealMortgage(inputs);
+  const [displayedMonthlyTotal, setDisplayedMonthlyTotal] = useState<number>(outputs.monthlyTotalPayment);
+  const [paymentPulse, setPaymentPulse] = useState(false);
+  const prevPaymentRef = useRef<number>(outputs.monthlyTotalPayment);
+
+  useEffect(() => {
+    const target = outputs.monthlyTotalPayment;
+    const startVal = prevPaymentRef.current;
+    if (startVal === target) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      prevPaymentRef.current = target;
+      setDisplayedMonthlyTotal(target);
+      return;
+    }
+
+    setPaymentPulse(true);
+    const pulseTimer = window.setTimeout(() => setPaymentPulse(false), 360);
+    const startTime = performance.now();
+    const duration = 220;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayedMonthlyTotal(Math.round(startVal + (target - startVal) * eased));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        prevPaymentRef.current = target;
+        setDisplayedMonthlyTotal(target);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(pulseTimer);
+    };
+  }, [outputs.monthlyTotalPayment]);
 
   // Helper to compute realistic Florida / Conforming PMI when down payment is under 20%
   const computeAutoPMI = (loan: number, downPct: number): number => {
@@ -1184,8 +1227,12 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
               <span className="text-xs uppercase font-extrabold tracking-wider text-[#C7E7A4] block mb-1">
                 {isEn ? 'Estimated Total Monthly Payment' : 'Pago Mensual Total Estimado'}
               </span>
-              <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-                {formatCurrency(outputs.monthlyTotalPayment)}
+              <div
+                className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-3 tabular-nums motion-safe:transition-colors motion-safe:duration-300 ${
+                  paymentPulse ? 'text-[#C7E7A4]' : 'text-white'
+                }`}
+              >
+                {formatCurrency(displayedMonthlyTotal)}
                 <span className="text-sm font-normal text-slate-300 ml-1">{isEn ? '/ mo' : '/ mes'}</span>
               </div>
 
