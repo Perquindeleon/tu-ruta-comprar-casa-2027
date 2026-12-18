@@ -23,7 +23,8 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
   const items = [
     {
       id: 'home',
-      label: isEn ? 'Home' : 'Inicio',
+      label: isEn ? 'Directory' : 'Directorio',
+      ariaLabel: isEn ? 'Your Path 55+ directory' : 'Directorio de Tu Ruta 55+',
       icon: Home,
       active: activeView === 'landing',
       onClick: () => onNavigate(RUTA55_CONFIG.routes.home),
@@ -52,7 +53,8 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
     },
     {
       id: 'more',
-      label: isEn ? 'More' : 'Más',
+      label: isEn ? 'Guide' : 'Cómo funciona',
+      ariaLabel: isEn ? 'How it works' : 'Cómo funciona',
       icon: HelpCircle,
       active: activeView === 'how-it-works',
       onClick: () => onNavigate(RUTA55_CONFIG.routes.howItWorks),
@@ -72,13 +74,14 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
               key={item.id}
               type="button"
               onClick={item.onClick}
+              aria-label={(item as { ariaLabel?: string }).ariaLabel || item.label}
               aria-current={item.active ? 'page' : undefined}
-              className={`min-h-[56px] py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold relative cursor-pointer ${
+              className={`min-h-[58px] py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-xs leading-tight font-extrabold relative cursor-pointer ${
                 item.active ? 'text-[#006A64] bg-[#E8F4F1]/60' : 'text-[#0C2339]'
               }`}
             >
-              <Icon className="w-5 h-5" aria-hidden="true" />
-              <span className="truncate max-w-full">{item.label}</span>
+              <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span className="text-center break-words">{item.label}</span>
               {typeof item.badge === 'number' && item.badge > 0 && (
                 <span className="absolute top-1 right-2 px-1.5 py-0.2 rounded-full text-[10px] bg-[#006A64] text-white">
                   {item.badge}

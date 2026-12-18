@@ -102,7 +102,7 @@ describe('M3 Routing and case-preserving proposal tokens', () => {
     expect(resolveAppRoute('/propuesta')).toBe('propuesta');
     expect(resolveAppRoute('/propuesta/')).toBe('propuesta');
     expect(resolveAppRoute('/propuesta/%20')).toBe('propuesta');
-    expect(resolveAppRoute('/propuesta/a/b')).toBe('buyer');
+    expect(resolveAppRoute('/propuesta/a/b')).toBe('not_found');
   });
 });
 

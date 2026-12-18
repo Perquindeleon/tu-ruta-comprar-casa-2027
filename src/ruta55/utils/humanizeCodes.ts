@@ -199,6 +199,11 @@ export function humanizeAgeGuide(
   const clean = (rawAge ?? '').trim();
   if (!clean) return lang === 'en' ? fallbackEn : fallbackEs;
   const upper = clean.toUpperCase();
+  if (upper === 'MEDICARE' || upper.startsWith('MEDICARE /')) {
+    return lang === 'en'
+      ? 'Medicare beneficiaries (65+ or eligible)'
+      : 'Personas con Medicare (65+ o elegibles)';
+  }
   if (upper === 'HOGAR' || upper === 'HOUSEHOLD' || upper === 'POR HOGAR') {
     return lang === 'en'
       ? 'All ages (based on household rules)'

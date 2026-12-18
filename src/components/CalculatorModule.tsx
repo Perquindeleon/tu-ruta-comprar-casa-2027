@@ -1479,7 +1479,7 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
         {/* Rate Scenarios Comparison Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
           {rateScenarios.map((sc, idx) => {
-            const isBase = idx === 0;
+            const isBase = idx === 1;
             const scenarioName = isEn 
               ? `Scenario ${idx + 1} (${sc.rate.toFixed(2)}%)` 
               : `Escenario ${idx + 1} (${sc.rate.toFixed(2)}%)`;

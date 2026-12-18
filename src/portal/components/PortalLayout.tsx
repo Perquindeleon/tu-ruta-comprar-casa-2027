@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ClipboardList, Globe, Menu, ShieldCheck, X } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
+import { ArrowLeft, ClipboardList, Menu, ShieldCheck, X } from 'lucide-react';
 
 export interface PortalLayoutProps {
   title?: string;
@@ -19,9 +18,18 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
   maxWidthClass = 'max-w-4xl',
   children,
 }) => {
-  const { lang, setLang } = useLanguage();
-  const isEn = lang === 'en';
+  const [isEn, setIsEn] = useState<boolean>(
+    () => typeof document !== 'undefined' && document.documentElement.lang === 'en'
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleTogglePortalLang = () => {
+    const nextEn = !isEn;
+    setIsEn(nextEn);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = nextEn ? 'en' : 'es';
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800">
@@ -92,10 +100,9 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
 
             <button
               type="button"
-              onClick={() => setLang(isEn ? 'es' : 'en')}
+              onClick={handleTogglePortalLang}
               className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1E30] border border-[#1C4368] text-white text-xs font-bold cursor-pointer hover:bg-[#1C4368] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
-              <Globe className="w-3.5 h-3.5 text-[#F4AB24]" aria-hidden="true" />
               <span>{isEn ? 'Español' : 'English'}</span>
             </button>
           </div>
@@ -142,10 +149,9 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
             </a>
             <button
               type="button"
-              onClick={() => setLang(isEn ? 'es' : 'en')}
+              onClick={handleTogglePortalLang}
               className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#102C46] border border-[#1C4368] text-white text-sm font-bold cursor-pointer"
             >
-              <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
               <span>{isEn ? 'Español' : 'English'}</span>
             </button>
           </div>

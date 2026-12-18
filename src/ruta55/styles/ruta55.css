@@ -23,6 +23,16 @@
   text-overflow: ellipsis;
 }
 
+.ruta55-root [id],
+.ruta55-root h1,
+.ruta55-root h2,
+.ruta55-root button,
+.ruta55-root input,
+.ruta55-root select {
+  scroll-margin-top: 6.5rem;
+  scroll-margin-bottom: 5.5rem;
+}
+
 .ruta55-scale-normal {
   font-size: 1.125rem;
 }

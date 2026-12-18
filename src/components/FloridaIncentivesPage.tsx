@@ -104,16 +104,27 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
   // Live Google Sheet sync state
   const [buildersData, setBuildersData] = useState<BuilderIncentive[]>(FLORIDA_BUILDERS_DATA);
   const [isLiveConnected, setIsLiveConnected] = useState<boolean>(false);
-  const [isLoadingLive, setIsLoadingLive] = useState<boolean>(false);
+  const [isLoadingLive, setIsLoadingLive] = useState<boolean>(true);
   const [lastSyncTime, setLastSyncTime] = useState<Date | null>(null);
 
-  // Extract all unique counties detected in dataset
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.lang = lang;
+    document.title = isEn
+      ? 'Florida Builder Incentives | Perquin de León'
+      : 'Incentivos de Constructoras en Florida | Perquin de León';
+  }, [lang, isEn]);
+
+  // Extract all unique counties detected in dataset (sanitized)
   const detectedCounties = useMemo(() => {
     const set = new Set<string>();
     buildersData.forEach((b) => {
       b.counties.forEach((c) => {
-        const trimmed = c.trim();
-        if (trimmed) set.add(trimmed);
+        const cleaned = c
+          .replace(/^Statewide\s*\(/i, '')
+          .replace(/[()]/g, '')
+          .trim();
+        if (cleaned) set.add(cleaned);
       });
     });
     return Array.from(set).sort((a, b) => a.localeCompare(b));
@@ -410,7 +421,7 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
                     id="fl-search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={isEn ? 'Search builder, city or county (Lennar, Tampa, Orlando...)' : 'Buscar constructora, ciudad o condado (Lennar, Tampa, Orlando...)'}
+                    placeholder={isEn ? 'Search builder, city or county (Tampa, Orlando, Pulte...)' : 'Buscar constructora, ciudad o condado (Tampa, Orlando, Pulte...)'}
                     className="w-full text-xs sm:text-sm border border-slate-300 rounded-xl pl-9 pr-8 py-2.5 focus:ring-2 focus:ring-[#2B7A55] focus:outline-none"
                   />
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -655,7 +666,14 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
             )}
 
             {/* Builders Cards Grid */}
-            {filteredBuilders.length === 0 ? (
+            {isLoadingLive && !isLiveConnected ? (
+              <div className="py-16 text-center text-slate-600 bg-white rounded-2xl border border-slate-200 p-8">
+                <RefreshCw className="w-10 h-10 text-[#2B7A55] mx-auto mb-3 animate-spin" aria-hidden="true" />
+                <p className="font-bold text-slate-800 text-base">
+                  {isEn ? 'Loading live Florida builder incentives…' : 'Cargando incentivos vigentes en Florida…'}
+                </p>
+              </div>
+            ) : filteredBuilders.length === 0 ? (
               <div className="py-16 text-center text-slate-500 bg-white rounded-2xl border border-slate-200 p-8">
                 <AlertTriangle className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                 <p className="font-bold text-slate-800 text-base">

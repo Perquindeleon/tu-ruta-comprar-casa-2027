@@ -595,6 +595,13 @@ const AppRouter: React.FC = () => {
     route === 'propuesta' ? (extractProposalToken(pathname) ?? '') : '';
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && normalizePathname(pathname) === '/plan-financiero') {
+      window.history.replaceState(null, '', `/plan-financiero-50${window.location.search || ''}`);
+      setPathname('/plan-financiero-50');
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     if (
       typeof document !== 'undefined' &&
       route !== 'buyer' &&
@@ -679,6 +686,46 @@ const AppRouter: React.FC = () => {
       <Suspense fallback={<PortalLoadingFallback />}>
         <PerquinBrandHomePage onNavigate={navigateToPortalPath} />
       </Suspense>
+    );
+  }
+
+  if (route === 'not_found') {
+    const isEnNotFound = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAFBF8] text-[#0C2339] px-4 py-12 text-center">
+        <div className="max-w-lg w-full bg-white rounded-3xl border-2 border-[#0C2339]/15 p-8 shadow-sm space-y-5">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#F4AB24]/20 text-[#0C2339] text-sm font-extrabold">
+            404
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0C2339]">
+            {isEnNotFound ? 'Page not found' : 'Página no encontrada'}
+          </h1>
+          <p className="text-base text-[#486375]">
+            {isEnNotFound
+              ? 'The link you opened does not match an active page on perquindeleon.com.'
+              : 'El enlace que abriste no corresponde a una página activa de perquindeleon.com.'}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href="/"
+              className="min-h-[48px] inline-flex items-center px-5 py-2.5 rounded-xl bg-[#0C2339] text-white font-bold text-base hover:bg-[#006A64]"
+            >
+              {isEnNotFound ? '← Home (perquindeleon.com)' : '← Inicio (perquindeleon.com)'}
+            </a>
+            <a
+              href="/tu-ruta-55"
+              className="min-h-[48px] inline-flex items-center px-5 py-2.5 rounded-xl bg-[#F4AB24] text-[#0C2339] font-extrabold text-base hover:bg-[#e59b12]"
+            >
+              {isEnNotFound ? 'Your Path 55+' : 'Tu Ruta 55+'}
+            </a>
+          </div>
+          <div className="pt-3 border-t border-[#0C2339]/10 flex flex-wrap justify-center gap-4 text-sm font-bold text-[#006A64]">
+            <a href="/comprar-casa" className="underline">{isEnNotFound ? 'Homebuying 2027' : 'Comprar Casa 2027'}</a>
+            <a href="/plan-financiero-50" className="underline">{isEnNotFound ? 'Plan 50+' : 'Plan 50+'}</a>
+            <a href="/formulario" className="underline">Realtors</a>
+          </div>
+        </div>
+      </div>
     );
   }
 

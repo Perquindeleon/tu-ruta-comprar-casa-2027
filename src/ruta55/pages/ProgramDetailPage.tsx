@@ -584,9 +584,17 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
                 {editorialBadge.label}
               </span>
             )}
-            <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#E8F4F1] text-[#006A64] border border-[#006A64]/30">
-              {t.availability[program.availabilityStatus]}
-            </span>
+            {program.availabilityStatus === 'pending_verification' && program.checkedOn ? (
+              <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#E8F4F1] text-[#006A64] border border-[#006A64]/30">
+                {isEn
+                  ? `Verified ${formatLocalizedDate(program.checkedOn, lang)} · confirm local availability`
+                  : `Verificado el ${formatLocalizedDate(program.checkedOn, lang)} · disponibilidad local por confirmar`}
+              </span>
+            ) : (
+              <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#E8F4F1] text-[#006A64] border border-[#006A64]/30">
+                {t.availability[program.availabilityStatus]}
+              </span>
+            )}
             {activeJurisdiction && (
               <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#0C2339] text-[#F4AB24]">
                 {activeJurisdiction}
@@ -594,7 +602,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
             )}
           </div>
 
-          {program.checkedOn && (
+          {program.checkedOn && program.availabilityStatus !== 'pending_verification' && (
             <span className="text-xs font-semibold text-[#486375]">
               {isEn ? 'Verified:' : 'Comprobado:'}{' '}
               {formatLocalizedDate(program.checkedOn, lang)}
@@ -1229,7 +1237,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
             <span>{t.detail.actions.printSheet}</span>
           </button>
 
-          {onReportIncorrect && (
+          {onReportIncorrect ? (
             <button
               type="button"
               onClick={() => onReportIncorrect(program.programId)}
@@ -1238,6 +1246,16 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
               <Flag className="w-4 h-4" aria-hidden="true" />
               <span>{isEn ? 'Report incorrect info' : 'Reportar información incorrecta'}</span>
             </button>
+          ) : (
+            <a
+              href={`mailto:info@perquindeleon.com?subject=${encodeURIComponent(
+                isEn ? `Report correction: ${program.programId}` : `Reportar corrección: ${program.programId}`
+              )}`}
+              className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#0C2339]/20 bg-white hover:bg-[#FAFBF8] text-[#486375] hover:text-[#0C2339] text-sm font-bold"
+            >
+              <Flag className="w-4 h-4" aria-hidden="true" />
+              <span>{isEn ? 'Report incorrect info' : 'Reportar información incorrecta'}</span>
+            </a>
           )}
         </div>
       </section>

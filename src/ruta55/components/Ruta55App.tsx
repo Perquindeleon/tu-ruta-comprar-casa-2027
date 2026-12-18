@@ -987,25 +987,44 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
             </div>
           )}
 
+          {visiblePrograms.length > 0 && visiblePrograms.length <= 3 && (
+            <div className="rounded-2xl border border-[#0C2339]/15 bg-[#FFF9EC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-[#0C2339]">
+                {isEn
+                  ? 'Want to see more options? Try clearing the keyword or changing the category.'
+                  : '¿Quieres ver más opciones? Prueba ampliar quitando la palabra clave o cambiando la categoría.'}
+              </p>
+              <button
+                type="button"
+                onClick={handleClearAllFilters}
+                className="min-h-[40px] px-4 py-1.5 rounded-xl bg-white border border-[#0C2339]/20 text-sm font-extrabold text-[#006A64] hover:bg-[#E8F4F1] cursor-pointer shrink-0"
+              >
+                {isEn ? 'Broaden search' : 'Ampliar búsqueda'}
+              </button>
+            </div>
+          )}
+
           {!personalizedApplied && (() => {
             const activeJur =
               filters.jurisdiction || personalizedProfile.jurisdiction;
-            const confirmed = visiblePrograms.filter(
-              (p) =>
-                getProgramAvailabilityForJurisdiction(p, activeJur) !==
-                'pending_verification'
-            );
-            const pendingAvailability = visiblePrograms.filter(
-              (p) =>
-                getProgramAvailabilityForJurisdiction(p, activeJur) ===
-                'pending_verification'
-            );
             const hasKeyword = filters.keyword.trim() !== '';
-            const directConfirmed = hasKeyword
-              ? confirmed.filter((p) => isDirectKeywordMatch(p, filters.keyword))
-              : confirmed;
+            const confirmed = hasKeyword
+              ? visiblePrograms.filter((p) => isDirectKeywordMatch(p, filters.keyword))
+              : visiblePrograms.filter(
+                  (p) =>
+                    getProgramAvailabilityForJurisdiction(p, activeJur) !==
+                    'pending_verification'
+                );
+            const pendingAvailability = hasKeyword
+              ? []
+              : visiblePrograms.filter(
+                  (p) =>
+                    getProgramAvailabilityForJurisdiction(p, activeJur) ===
+                    'pending_verification'
+                );
+            const directConfirmed = confirmed;
             const complementaryConfirmed = hasKeyword
-              ? confirmed.filter((p) => !isDirectKeywordMatch(p, filters.keyword))
+              ? visiblePrograms.filter((p) => !isDirectKeywordMatch(p, filters.keyword))
               : [];
             return (
               <div className="space-y-8">
@@ -1120,7 +1139,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
 
   return (
     <div
-      className={`ruta55-root min-h-screen flex flex-col pb-20 md:pb-0 ${scaleClass} ${
+      className={`ruta55-root min-h-screen flex flex-col pb-28 md:pb-0 ${scaleClass} ${
         highContrast ? 'ruta55-high-contrast' : ''
       }`}
     >

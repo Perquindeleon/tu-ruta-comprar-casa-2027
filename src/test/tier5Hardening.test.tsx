@@ -264,7 +264,7 @@ describe('Tier 5 — BUG-3 Empty-token /propuesta routing & ClientProposalPage e
     expect(extractProposalToken('/propuesta')).toBeNull();
     expect(extractProposalToken('/propuesta/')).toBeNull();
     expect(extractProposalToken('/propuesta/%20')).toBeNull();
-    expect(resolveAppRoute('/propuesta/a/b')).toBe('buyer');
+    expect(resolveAppRoute('/propuesta/a/b')).toBe('not_found');
 
     const html = renderToStaticMarkup(<ClientProposalPage token="" />);
     expect(html).toContain('El enlace de propuesta no es válido o está incompleto.');
