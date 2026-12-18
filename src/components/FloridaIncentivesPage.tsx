@@ -539,7 +539,9 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
                 {/* Status Meta, Live Sheets & Reset */}
                 <div className="flex flex-wrap items-center gap-3 text-slate-600">
                   <span className="text-[11px]">
-                    {isEn ? (
+                    {isLoadingLive && !isLiveConnected ? (
+                      <span>{isEn ? 'Syncing live offers…' : 'Sincronizando ofertas vigentes…'}</span>
+                    ) : isEn ? (
                       <>
                         <strong className="text-[#2B7A55] font-extrabold">{filteredBuilders.length}</strong> of {totalOffersCount} offers ({activeOffersCount} active)
                       </>
