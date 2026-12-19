@@ -580,7 +580,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                             ? 'bg-[#FFBC32]/25 text-[#071B33]'
                             : tool.provisional
                               ? 'bg-slate-200/80 text-slate-700'
-                              : 'bg-[#E8F4F1] text-[#008F91]'
+                              : 'bg-[#E8F4F1] text-[#006A64]'
                         }`}
                       >
                         {tool.badge}
@@ -591,11 +591,11 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                       {tool.logo}
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#071B33] group-hover:text-[#008F91] transition-colors">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#071B33] group-hover:text-[#006A64] transition-colors">
                       {tool.problemTitle}
                     </h3>
                     {tool.id !== 'retiro' && (
-                      <p className="text-sm font-bold text-[#008F91]">
+                      <p className="text-sm font-bold text-[#006A64]">
                         {tool.toolName}
                       </p>
                     )}
@@ -617,8 +617,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                         <span
                           className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors whitespace-nowrap ${
                             tool.featured
-                              ? 'bg-[#008F91] group-hover:bg-[#071B33] text-white'
-                              : 'bg-[#071B33] group-hover:bg-[#008F91] text-white'
+                              ? 'bg-[#006A64] group-hover:bg-[#071B33] text-white'
+                              : 'bg-[#071B33] group-hover:bg-[#006A64] text-white'
                           }`}
                         >
                           {tool.cta}
@@ -657,7 +657,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           {/* Secondary Professional Area: Servicios para Realtors (kept outside the 4 main tools) */}
           <article className="rounded-3xl bg-white border-2 border-[#071B33]/12 p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#008F91] text-xs font-extrabold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#006A64] text-xs font-extrabold">
                 <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{isEn ? 'FOR REAL ESTATE AGENTS' : 'PARA AGENTES INMOBILIARIOS'}</span>
               </div>
@@ -674,7 +674,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     e.preventDefault();
                     onNavigate('/privacidad');
                   }}
-                  className="font-bold text-[#008F91] underline"
+                  className="font-bold text-[#006A64] hover:text-[#071B33] underline"
                 >
                   {isEn ? 'Privacy' : 'Privacidad'}
                 </a>
@@ -683,7 +683,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 
             <div className="w-full lg:w-auto space-y-3">
               {realtorAlertSent ? (
-                <p role="status" className="text-xs font-bold text-[#008F91]">
+                <p role="status" className="text-xs font-bold text-[#006A64]">
                   {isEn
                     ? '✓ Alert request received and pending delivery. We will notify you once the dispatch channel is enabled.'
                     : '✓ Solicitud recibida y pendiente de entrega. Te avisaremos al activar el canal de envío.'}
@@ -733,7 +733,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                   <button
                     type="submit"
                     disabled={realtorSubmitting}
-                    className="min-h-[44px] px-4 py-2 rounded-lg bg-[#008F91] hover:bg-[#071B33] text-white text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
+                    className="min-h-[44px] px-4 py-2 rounded-lg bg-[#006A64] hover:bg-[#071B33] text-white text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
                   >
                     {realtorSubmitting
                       ? isEn ? 'Saving…' : 'Enviando…'
@@ -753,7 +753,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     e.preventDefault();
                     onNavigate('/formulario');
                   }}
-                  className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold bg-[#071B33] hover:bg-[#008F91] text-white"
+                  className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold bg-[#071B33] hover:bg-[#006A64] text-white"
                 >
                   {isEn ? 'Go to Realtor Portal →' : 'Ir al Portal Realtors →'}
                 </a>
