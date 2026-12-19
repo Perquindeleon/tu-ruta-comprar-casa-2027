@@ -18,6 +18,7 @@ import type {
   IntakeAnswers,
   ProjectStatus,
 } from '../types.ts';
+import { getIntakeCopy } from '../utils/intakeI18n.ts';
 import {
   MAX_INTAKE_ANSWER_LENGTH,
   POR_DEFINIR_VALUE,
@@ -103,15 +104,26 @@ function getInputClassName(hasError: boolean): string {
   }`;
 }
 
-export const IntakeFormPage: React.FC = () => {
-  const [isEn, setIsEn] = useState<boolean>(
-    () => typeof document !== 'undefined' && document.documentElement.lang === 'en'
-  );
+export interface IntakeFormPageProps {
+  initialLang?: 'es' | 'en';
+}
+
+export const IntakeFormPage: React.FC<IntakeFormPageProps> = ({ initialLang }) => {
+  const [isEn, setIsEn] = useState<boolean>(() => {
+    if (initialLang) return initialLang === 'en';
+    return typeof document !== 'undefined' && document.documentElement.lang === 'en';
+  });
   const [step, setStep] = useState<IntakeWizardStep>(1);
 
   useEffect(() => {
+    if (initialLang) {
+      setIsEn(initialLang === 'en');
+    }
+  }, [initialLang]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (document.documentElement.lang === 'en') {
+    if (!initialLang && document.documentElement.lang === 'en') {
       setIsEn(true);
     }
     const handler = (e: Event) => {
@@ -122,7 +134,9 @@ export const IntakeFormPage: React.FC = () => {
     };
     window.addEventListener('portal-lang-change', handler);
     return () => window.removeEventListener('portal-lang-change', handler);
-  }, []);
+  }, [initialLang]);
+
+  const copy = getIntakeCopy(isEn);
   const [formState, setFormState] = useState<IntakeFormState>(() =>
     createEmptyIntakeState()
   );
@@ -549,7 +563,7 @@ export const IntakeFormPage: React.FC = () => {
                   {isEn ? (
                     <>
                       It takes about <strong>15–20 minutes</strong>. With these answers we will prepare an initial proposal with your mini-site, reels, scope, and timeline. If you do not have an item yet, write{' '}
-                      <strong className="text-[#215D41]">"por definir"</strong>.
+                      <strong className="text-[#215D41]">"{copy.tbdValue}"</strong>.
                     </>
                   ) : (
                     <>
@@ -655,7 +669,7 @@ export const IntakeFormPage: React.FC = () => {
                     onChange={(e) =>
                       updateContactField('whatsapp', e.target.value)
                     }
-                    placeholder="Ej.: +1 809 555 0199"
+                    placeholder={copy.whatsappPlaceholder}
                     aria-invalid={Boolean(fieldErrors.whatsapp)}
                     aria-describedby={
                       fieldErrors.whatsapp ? 'error-whatsapp' : undefined
@@ -672,7 +686,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-marca"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Marca o nombre profesional{' '}
+                    {copy.marcaLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('marca')}
@@ -684,7 +698,7 @@ export const IntakeFormPage: React.FC = () => {
                   maxLength={MAX_INTAKE_ANSWER_LENGTH}
                   value={formState.answers.marca}
                   onChange={(e) => updateAnswerField('marca', e.target.value)}
-                  placeholder='Ej.: Duarte Living SD (o "por definir")'
+                  placeholder={copy.marcaPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.marca'])}
                   aria-describedby={
                     fieldErrors['answers.marca']
@@ -696,8 +710,7 @@ export const IntakeFormPage: React.FC = () => {
                   )}
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  Nombre comercial, firma personal o marca con la que te conocen
-                  tus clientes.
+                  {copy.marcaHint}
                 </p>
                 {renderFieldError('answers.marca')}
               </div>
@@ -712,7 +725,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-ofertaPrioritaria"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Oferta prioritaria <span className="text-red-600">*</span>
+                    {copy.ofertaLabel} <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('ofertaPrioritaria')}
                 </div>
@@ -725,7 +738,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('ofertaPrioritaria', e.target.value)
                   }
-                  placeholder="Ej.: Apartamentos verificados en Piantini y Naco desde USD 185,000, o asesoría personalizada para compradores."
+                  placeholder={copy.ofertaPlaceholder}
                   aria-invalid={Boolean(
                     fieldErrors['answers.ofertaPrioritaria']
                   )}
@@ -739,9 +752,7 @@ export const IntakeFormPage: React.FC = () => {
                   )}
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  Indica una propiedad verificada o tu servicio principal. Si aún
-                  no tienes inventario autorizado para publicar, podemos partir de
-                  una página de presentación y asesoría.
+                  {copy.ofertaHint}
                 </p>
                 {renderFieldError('answers.ofertaPrioritaria')}
               </div>
@@ -752,7 +763,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-publico"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Comprador ideal / público prioritario{' '}
+                    {copy.publicoLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('publico')}
@@ -764,7 +775,7 @@ export const IntakeFormPage: React.FC = () => {
                   maxLength={MAX_INTAKE_ANSWER_LENGTH}
                   value={formState.answers.publico}
                   onChange={(e) => updateAnswerField('publico', e.target.value)}
-                  placeholder="Ej.: Familias jóvenes que buscan primera vivienda o dominicanos en el exterior interesados en invertir."
+                  placeholder={copy.publicoPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.publico'])}
                   aria-describedby={
                     fieldErrors['answers.publico']
@@ -784,7 +795,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-zona"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Zonas prioritarias <span className="text-red-600">*</span>
+                    {copy.zonaLabel} <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('zona')}
                 </div>
@@ -795,7 +806,7 @@ export const IntakeFormPage: React.FC = () => {
                   maxLength={MAX_INTAKE_ANSWER_LENGTH}
                   value={formState.answers.zona}
                   onChange={(e) => updateAnswerField('zona', e.target.value)}
-                  placeholder="Ej.: Piantini, Naco, Evaristo Morales o Santo Domingo Este"
+                  placeholder={copy.zonaPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.zona'])}
                   aria-describedby={
                     fieldErrors['answers.zona']
@@ -815,7 +826,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-presupuestoComprador"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Presupuesto estimado del comprador{' '}
+                    {copy.presupuestoCompradorLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('presupuestoComprador')}
@@ -829,7 +840,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('presupuestoComprador', e.target.value)
                   }
-                  placeholder='Ej.: USD 160,000 - USD 320,000 (o "por definir")'
+                  placeholder={copy.presupuestoCompradorPlaceholder}
                   aria-invalid={Boolean(
                     fieldErrors['answers.presupuestoComprador']
                   )}
@@ -843,8 +854,7 @@ export const IntakeFormPage: React.FC = () => {
                   )}
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  Rango aproximado del comprador que quieres atraer en este
-                  piloto.
+                  {copy.presupuestoCompradorHint}
                 </p>
                 {renderFieldError('answers.presupuestoComprador')}
               </div>
@@ -859,7 +869,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-pruebaConfianza"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Pruebas de confianza y respaldo{' '}
+                    {copy.pruebaConfianzaLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('pruebaConfianza')}
@@ -873,7 +883,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('pruebaConfianza', e.target.value)
                   }
-                  placeholder="Ej.: 5 años asesorando en Santo Domingo, certificaciones, testimonios autorizados o acompañamiento legal/hipotecario."
+                  placeholder={copy.pruebaConfianzaPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.pruebaConfianza'])}
                   aria-describedby={
                     fieldErrors['answers.pruebaConfianza']
@@ -885,7 +895,7 @@ export const IntakeFormPage: React.FC = () => {
                   )}
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  Solo datos verificables que podamos respaldar con autorización.
+                  {copy.pruebaConfianzaHint}
                 </p>
                 {renderFieldError('answers.pruebaConfianza')}
               </div>
@@ -896,7 +906,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-tono"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Tono y dirección visual{' '}
+                    {copy.tonoLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('tono')}
@@ -908,7 +918,7 @@ export const IntakeFormPage: React.FC = () => {
                   maxLength={MAX_INTAKE_ANSWER_LENGTH}
                   value={formState.answers.tono}
                   onChange={(e) => updateAnswerField('tono', e.target.value)}
-                  placeholder="Ej.: Cercano, profesional, claro y elegante, sin exageraciones."
+                  placeholder={copy.tonoPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.tono'])}
                   aria-describedby={
                     fieldErrors['answers.tono']
@@ -928,7 +938,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-materiales"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Materiales disponibles (fotos, logo, enlaces){' '}
+                    {copy.materialesLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('materiales')}
@@ -938,11 +948,9 @@ export const IntakeFormPage: React.FC = () => {
                 <div className="mb-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-start gap-2">
                   <Lock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                   <p className="leading-relaxed">
-                    Comparte solo enlaces o descripciones de fotos, logo o
-                    testimonios autorizados.{' '}
+                    {copy.materialesSecurityLead}{' '}
                     <strong>
-                      Nunca envíes contraseñas, códigos de verificación,
-                      documentos de identidad ni datos bancarios.
+                      {copy.materialesSecurityStrong}
                     </strong>
                   </p>
                 </div>
@@ -956,7 +964,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('materiales', e.target.value)
                   }
-                  placeholder='Ej.: Carpeta en Drive con logo y 8 fotos autorizadas, o "por definir" para enviarlos después.'
+                  placeholder={copy.materialesPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.materiales'])}
                   aria-describedby={
                     fieldErrors['answers.materiales']
@@ -980,7 +988,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-accionPrincipal"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Acción principal que quieres lograr{' '}
+                    {copy.accionPrincipalLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('accionPrincipal')}
@@ -994,7 +1002,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('accionPrincipal', e.target.value)
                   }
-                  placeholder="Ej.: Que escriban por WhatsApp para agendar llamada de calificación"
+                  placeholder={copy.accionPrincipalPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.accionPrincipal'])}
                   aria-describedby={
                     fieldErrors['answers.accionPrincipal']
@@ -1014,7 +1022,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-atencionContactos"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Atención de contactos y horarios{' '}
+                    {copy.atencionContactosLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('atencionContactos')}
@@ -1028,7 +1036,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('atencionContactos', e.target.value)
                   }
-                  placeholder="Ej.: Yo misma respondo WhatsApp de lunes a sábado de 9:00 a. m. a 6:00 p. m."
+                  placeholder={copy.atencionContactosPlaceholder}
                   aria-invalid={Boolean(
                     fieldErrors['answers.atencionContactos']
                   )}
@@ -1050,7 +1058,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-presupuestoProyecto"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Presupuesto de referencia para el piloto{' '}
+                    {copy.presupuestoProyectoLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('presupuestoProyecto')}
@@ -1064,7 +1072,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('presupuestoProyecto', e.target.value)
                   }
-                  placeholder='Ej.: USD 300 - USD 500 o "por definir"'
+                  placeholder={copy.presupuestoProyectoPlaceholder}
                   aria-invalid={Boolean(
                     fieldErrors['answers.presupuestoProyecto']
                   )}
@@ -1078,10 +1086,7 @@ export const IntakeFormPage: React.FC = () => {
                   )}
                 />
                 <p className="mt-1 text-xs text-slate-600">
-                  Es únicamente una referencia orientativa para dimensionar el
-                  piloto. La propuesta formal, sus costos y los gastos externos
-                  se revisan y aprueban por separado antes de asumir cualquier
-                  compromiso.
+                  {copy.presupuestoProyectoHint}
                 </p>
                 {renderFieldError('answers.presupuestoProyecto')}
               </div>
@@ -1092,7 +1097,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-aprobador"
                     className="block text-sm font-bold text-[#102C46]"
                   >
-                    Persona responsable de aprobar{' '}
+                    {copy.aprobadorLabel}{' '}
                     <span className="text-red-600">*</span>
                   </label>
                   {renderPorDefinirButton('aprobador')}
@@ -1106,7 +1111,7 @@ export const IntakeFormPage: React.FC = () => {
                   onChange={(e) =>
                     updateAnswerField('aprobador', e.target.value)
                   }
-                  placeholder="Ej.: Camila Duarte (titular de la marca)"
+                  placeholder={copy.aprobadorPlaceholder}
                   aria-invalid={Boolean(fieldErrors['answers.aprobador'])}
                   aria-describedby={
                     fieldErrors['answers.aprobador']
@@ -1124,17 +1129,16 @@ export const IntakeFormPage: React.FC = () => {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#2B7A55] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  Al enviar este cuestionario, tus datos de contacto y las 12
-                  respuestas se envían a <strong>Perquin — Web y Contenido</strong>{' '}
-                  para elaborar tu propuesta y gestionar revisiones. Consulta los
-                  detalles en nuestra{' '}
+                  {copy.privacyLead}{' '}
+                  <strong>{copy.privacyBrand}</strong>{' '}
+                  {copy.privacyMiddle}{' '}
                   <a
                     href="/privacidad"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center min-h-[44px] py-1 font-bold text-[#102C46] underline hover:text-[#2B7A55]"
                   >
-                    Política de privacidad
+                    {copy.privacyLinkText}
                   </a>
                   .
                 </p>

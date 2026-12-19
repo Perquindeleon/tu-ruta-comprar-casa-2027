@@ -55,7 +55,7 @@ export const Ruta55Hero: React.FC<Ruta55HeroProps> = ({
 
         {/* Right column (below form on mobile): Responsive WebP photograph */}
         <div className="lg:col-span-5">
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg bg-[#E8F4F1]">
+          <div className="relative aspect-[4/3] min-h-[220px] rounded-3xl overflow-hidden shadow-lg bg-[#E8F4F1]">
             <picture>
               <source
                 type="image/webp"
@@ -68,8 +68,15 @@ export const Ruta55Hero: React.FC<Ruta55HeroProps> = ({
                 width={1280}
                 height={960}
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 fetchPriority="high"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (!img.dataset.fallbackApplied) {
+                    img.dataset.fallbackApplied = '1';
+                    img.src = '/ruta55-hero-640.webp';
+                  }
+                }}
                 className="w-full h-full object-cover object-center block"
               />
             </picture>

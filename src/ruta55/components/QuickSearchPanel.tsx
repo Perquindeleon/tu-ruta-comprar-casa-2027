@@ -61,6 +61,7 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
   const [ageDraft, setAgeDraft] = useState(filters.age);
   const [ageError, setAgeError] = useState<string | null>(null);
   const [emptyCriteriaHint, setEmptyCriteriaHint] = useState(false);
+  const [showMoreHeroFilters, setShowMoreHeroFilters] = useState(false);
 
   const isForFamily =
     profile.recipient === 'partner' ||
@@ -252,7 +253,31 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
           )}
         </div>
 
-        <div>
+        {variant === 'hero' && (
+          <div className="sm:hidden">
+            <button
+              type="button"
+              onClick={() => setShowMoreHeroFilters((v) => !v)}
+              aria-expanded={showMoreHeroFilters}
+              className="min-h-[44px] w-full flex items-center justify-between px-3.5 py-2 rounded-xl border border-[#0C2339]/20 bg-[#FAFBF8] text-sm font-bold text-[#0C2339] cursor-pointer"
+            >
+              <span>
+                {isEn
+                  ? 'More filters (category or keyword)'
+                  : 'Más filtros (categoría o palabra clave)'}
+              </span>
+              <span className="text-[#006A64] font-extrabold">
+                {showMoreHeroFilters ? '−' : '+'}
+              </span>
+            </button>
+          </div>
+        )}
+
+        <div
+          className={
+            variant === 'hero' && !showMoreHeroFilters ? 'hidden sm:block' : 'block'
+          }
+        >
           <label
             htmlFor={`${variant}-quick-category`}
             className="block text-sm font-bold text-[#0C2339] mb-1"
@@ -283,7 +308,11 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
           </select>
         </div>
 
-        <div>
+        <div
+          className={
+            variant === 'hero' && !showMoreHeroFilters ? 'hidden sm:block' : 'block'
+          }
+        >
           <label
             htmlFor={`${variant}-quick-keyword`}
             className="block text-sm font-bold text-[#0C2339] mb-1"
