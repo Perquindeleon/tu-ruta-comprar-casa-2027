@@ -13,7 +13,9 @@ import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { ResetModal } from './components/ResetModal';
 import { AssistantChatbot } from './components/AssistantChatbot';
-import { FloridaIncentivesPage } from './components/FloridaIncentivesPage';
+const FloridaIncentivesPage = lazy(() =>
+  import('./components/FloridaIncentivesPage').then((m) => ({ default: m.FloridaIncentivesPage }))
+);
 import { CheckCircle2 } from 'lucide-react';
 
 import { DiagnosticAnswers, CalculatorInputs } from './types';
@@ -43,16 +45,21 @@ const PerquinBrandHomePage = lazy(() =>
   import('./components/PerquinBrandHomePage').then((m) => ({ default: m.PerquinBrandHomePage }))
 );
 
-const PortalLoadingFallback: React.FC = () => (
-  <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
-    <div className="text-center space-y-2">
-      <div className="w-10 h-10 mx-auto rounded-lg bg-[#102C46] border border-[#C7E7A4]/40 flex items-center justify-center font-bold text-[#C7E7A4]">
-        PL
+const PortalLoadingFallback: React.FC = () => {
+  const isEn = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
+      <div className="text-center space-y-2">
+        <div className="w-10 h-10 mx-auto rounded-lg bg-[#102C46] border border-[#C7E7A4]/40 flex items-center justify-center font-bold text-[#C7E7A4]">
+          PL
+        </div>
+        <p className="text-sm font-medium text-slate-600">
+          {isEn ? 'Loading portal...' : 'Cargando portal...'}
+        </p>
       </div>
-      <p className="text-sm font-medium text-slate-600">Cargando portal...</p>
     </div>
-  </div>
-);
+  );
+};
 
 const STORAGE_KEY = 'tu_ruta_2027_data';
 

@@ -61,7 +61,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
   }> = [
     {
       view: 'landing',
-      label: t.nav.home === 'Home' ? 'Home' : 'Inicio',
+      label: t.nav.home === 'Home' ? 'Tu Ruta 55+ Home' : 'Inicio de Tu Ruta 55+',
       path: RUTA55_CONFIG.routes.home,
       icon: Home,
     },
@@ -134,11 +134,11 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
 
           <a
             href="/"
-            aria-label={isEn ? 'Home — perquindeleon.com' : 'Inicio — perquindeleon.com'}
-            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2.5 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            aria-label={isEn ? 'Back to Perquin — perquindeleon.com' : 'Volver a Perquin — perquindeleon.com'}
+            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2.5 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-xs sm:text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{isEn ? 'Home' : 'Inicio'}</span>
+            <span>{isEn ? 'Back to Perquin' : 'Volver a Perquin'}</span>
           </a>
         </div>
 
@@ -280,7 +280,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
               className="inline-flex items-center gap-1 font-extrabold text-[#006A64] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{t.brand.backToHub}</span>
+              <span>{isEn ? 'Back to Perquin' : 'Volver a Perquin'}</span>
             </button>
           </div>
 

@@ -345,4 +345,103 @@ describe('Florida Builders Data & Expiration Logic', () => {
     } as any);
     expect(resApex.status).toBe(200);
   });
+
+  it('recovers cleanly after a simulated HTTP 503 failure without creating duplicate contacts', async () => {
+    const { handleRuta55IntakeRequest } = await import('../../functions/api/ruta55/intake');
+
+    const contacts = new Map<string, { id: string; contact_hash: string }>();
+    const interests = new Map<string, { id: string; contact_id: string; interest: string; status: string }>();
+
+    const resilientDb = {
+      prepare: (sql: string) => ({
+        bind: (...args: unknown[]) => ({
+          run: async () => {
+            if (sql.includes('INSERT INTO ruta55_contacts')) {
+              const [id, , contactHash] = args as [string, string, string];
+              if (!contacts.has(contactHash)) {
+                contacts.set(contactHash, { id, contact_hash: contactHash });
+              }
+              return { success: true, meta: { changes: 1 } };
+            }
+            if (sql.includes('INSERT INTO ruta55_contact_interests')) {
+              const [id, contactId, interest] = args as [string, string, string];
+              interests.set(`${contactId}:${interest}`, {
+                id,
+                contact_id: contactId,
+                interest,
+                status: 'registrada_pendiente_entrega',
+              });
+              return { success: true, meta: { changes: 1 } };
+            }
+            return { success: true, meta: { changes: 1 } };
+          },
+          first: async <T = Record<string, unknown>>() => {
+            if (sql.includes('FROM ruta55_contacts WHERE contact_hash')) {
+              const [hash] = args as [string];
+              return (contacts.get(hash) as unknown as T) || null;
+            }
+            if (sql.includes('FROM ruta55_contact_interests WHERE contact_id')) {
+              const [contactId, interest] = args as [string, string];
+              return (interests.get(`${contactId}:${interest}`) as unknown as T) || null;
+            }
+            if (sql.includes('FROM ruta55_contact_interests WHERE id')) {
+              const [id] = args as [string];
+              for (const row of interests.values()) {
+                if (row.id === id) return row as unknown as T;
+              }
+              return null;
+            }
+            return null;
+          },
+          all: async () => ({ results: [] }),
+        }),
+      }),
+    };
+
+    const payload = {
+      kind: 'lead_capture',
+      name: 'Retry User EN',
+      contact: 'retry-en@example.com',
+      interest: 'guia_55_plus',
+      sourceForm: 'home_guide_55',
+      language: 'en',
+      consentGranted: true,
+    };
+
+    // 1. Outage: missing DB returns 503 cleanly (0 rows stored)
+    const res503 = await handleRuta55IntakeRequest(
+      new Request('https://preview.example/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }),
+      { RUTA55_FORMS_ENABLED: 'true', RUTA55_EMAIL_ENCRYPTION_KEY: 'key-503-test' }
+    );
+    expect(res503.status).toBe(503);
+    expect(interests.size).toBe(0);
+
+    // 2. Recovery: DB comes online -> retry stores exactly 1 row (201)
+    const res201 = await handleRuta55IntakeRequest(
+      new Request('https://preview.example/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }),
+      { RUTA55_FORMS_ENABLED: 'true', RUTA55_EMAIL_ENCRYPTION_KEY: 'key-503-test', RUTA55_DB: resilientDb }
+    );
+    expect(res201.status).toBe(201);
+    expect(interests.size).toBe(1);
+
+    // 3. Re-submit same payload -> no duplicates created
+    const resDup = await handleRuta55IntakeRequest(
+      new Request('https://preview.example/api/ruta55/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }),
+      { RUTA55_FORMS_ENABLED: 'true', RUTA55_EMAIL_ENCRYPTION_KEY: 'key-503-test', RUTA55_DB: resilientDb }
+    );
+    expect(resDup.status).toBe(200);
+    expect(interests.size).toBe(1);
+  });
 });

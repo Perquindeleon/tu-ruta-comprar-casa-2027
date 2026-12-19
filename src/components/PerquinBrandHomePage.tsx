@@ -6,9 +6,11 @@ import {
   Globe,
   Home,
   Mail,
+  Menu,
   Play,
   ShieldCheck,
   TrendingUp,
+  X,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Ruta55ShowcaseCarousel } from './Ruta55ShowcaseCarousel';
@@ -24,6 +26,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 }) => {
   const { lang, setLang } = useLanguage();
   const isEn = lang === 'en';
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const [guideContact, setGuideContact] = useState('');
   const [guideSent, setGuideSent] = useState(false);
@@ -249,13 +252,13 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
             <img
               src="/perquin-portrait.webp"
               alt="Perquin de León"
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-xs shrink-0 transition-transform duration-200 group-hover:scale-105"
+              className="w-11 h-11 sm:w-16 sm:h-16 rounded-full object-cover object-top grayscale border-2 border-[#F4AB24] shadow-xs shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
-            <div>
-              <span className="block text-xl sm:text-2xl font-extrabold text-[#0C2339] leading-tight tracking-tight">
+            <div className="min-w-0">
+              <span className="block text-lg sm:text-2xl font-extrabold text-[#0C2339] leading-tight tracking-tight truncate">
                 Perquin de León
               </span>
-              <span className="block text-xs sm:text-sm font-semibold text-[#486375]">
+              <span className="block text-xs sm:text-sm font-semibold text-[#486375] truncate">
                 perquindeleon.com
               </span>
             </div>
@@ -303,19 +306,100 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               }}
               className="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold"
             >
-              {isEn ? 'Realtors' : 'Realtors'}
+              {isEn ? 'Realtor Services' : 'Servicios para Realtors'}
+            </a>
+            <a
+              href="mailto:info@perquindeleon.com"
+              className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-xl hover:bg-white text-[#0C2339] text-sm font-bold"
+            >
+              {isEn ? 'Contact' : 'Contacto'}
             </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setLang(isEn ? 'es' : 'en')}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0C2339] text-white text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
-          >
-            <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
-            <span>{isEn ? 'Español' : 'English'}</span>
-          </button>
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setLang(isEn ? 'es' : 'en')}
+              aria-label={isEn ? 'Switch language to Spanish' : 'Cambiar idioma a inglés'}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-[#0C2339] text-white text-xs sm:text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            >
+              <Globe className="w-4 h-4 text-[#F4AB24] shrink-0" aria-hidden="true" />
+              <span>{isEn ? 'Español' : 'English'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="perquin-mobile-menu"
+              aria-label={isEn ? 'Open navigation menu' : 'Abrir menú de navegación'}
+              className="md:hidden min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Menu className="w-4 h-4" aria-hidden="true" />
+              )}
+              <span>{isEn ? 'Menu' : 'Menú'}</span>
+            </button>
+          </div>
         </div>
+
+        {/* Accessible Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            id="perquin-mobile-menu"
+            aria-label={isEn ? 'Mobile navigation' : 'Navegación móvil'}
+            className="md:hidden border-t border-[#0C2339]/15 bg-white px-4 py-3 space-y-1.5 shadow-md"
+          >
+            {[
+              { path: '/' as const, label: isEn ? 'Home' : 'Inicio', highlight: false },
+              { path: '/tu-ruta-55' as const, label: isEn ? 'Your Path 55+' : 'Tu Ruta 55+', highlight: true },
+              { path: '/comprar-casa' as const, label: isEn ? 'Homebuying 2027' : 'Comprar Casa', highlight: false },
+              { path: '/plan-financiero-50' as const, label: isEn ? 'Financial Plan 50+' : 'Plan Financiero 50+', highlight: false },
+              { path: '/formulario' as const, label: isEn ? 'Realtor Services' : 'Servicios para Realtors', highlight: false },
+            ].map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  onNavigate(item.path);
+                }}
+                className={`min-h-[44px] w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-base font-extrabold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] ${
+                  item.highlight
+                    ? 'bg-[#F4AB24]/25 text-[#0C2339] border border-[#F4AB24]'
+                    : 'text-[#0C2339] hover:bg-[#FAFBF8]'
+                }`}
+              >
+                <span>{item.label}</span>
+                <ArrowRight className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
+              </a>
+            ))}
+            <a
+              href="mailto:info@perquindeleon.com"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[44px] w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-base font-bold text-[#0C2339] hover:bg-[#FAFBF8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
+                <span>{isEn ? 'Contact (info@perquindeleon.com)' : 'Contacto (info@perquindeleon.com)'}</span>
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setLang(isEn ? 'es' : 'en');
+                setMobileMenuOpen(false);
+              }}
+              className="min-h-[44px] w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0C2339] text-white text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            >
+              <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
+              <span>{isEn ? 'Cambiar a Español' : 'Switch to English'}</span>
+            </button>
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">

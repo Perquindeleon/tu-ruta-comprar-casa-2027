@@ -28,6 +28,13 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
     setIsEn(nextEn);
     if (typeof document !== 'undefined') {
       document.documentElement.lang = nextEn ? 'en' : 'es';
+      try {
+        window.dispatchEvent(
+          new CustomEvent('portal-lang-change', { detail: { lang: nextEn ? 'en' : 'es' } })
+        );
+      } catch {
+        // Ignore in SSR
+      }
     }
   };
 
@@ -54,11 +61,11 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
 
             <a
               href="/"
-              aria-label={isEn ? 'Home — perquindeleon.com' : 'Inicio — perquindeleon.com'}
+              aria-label={isEn ? 'Back to Perquin — perquindeleon.com' : 'Volver a Perquin — perquindeleon.com'}
               className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold text-[#F4AB24] bg-[#0B1E30] border border-[#F4AB24]/40 hover:bg-[#1C4368] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{isEn ? 'Home' : 'Inicio'}</span>
+              <span>{isEn ? 'Back to Perquin' : 'Volver a Perquin'}</span>
             </a>
           </div>
 
