@@ -161,7 +161,7 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
                 searchingForFamilyMember: false,
               })
             }
-            className={`min-h-[38px] px-3.5 py-1 rounded-lg text-sm font-extrabold cursor-pointer transition-colors ${
+            className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-sm font-extrabold cursor-pointer transition-colors ${
               !isForFamily
                 ? 'bg-[#0C2339] text-white'
                 : 'text-[#0C2339] hover:bg-white'
@@ -179,7 +179,7 @@ export const QuickSearchPanel: React.FC<QuickSearchPanelProps> = ({
                 searchingForFamilyMember: true,
               })
             }
-            className={`min-h-[38px] px-3.5 py-1 rounded-lg text-sm font-extrabold cursor-pointer transition-colors ${
+            className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-sm font-extrabold cursor-pointer transition-colors ${
               isForFamily
                 ? 'bg-[#006A64] text-white'
                 : 'text-[#0C2339] hover:bg-white'

@@ -560,10 +560,21 @@ export const IntakeFormPage: React.FC = () => {
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm flex items-start gap-2.5">
                 <Lock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  <strong>Aviso de seguridad:</strong> No pedimos contraseñas,
-                  códigos de verificación, documentos de identidad ni datos
-                  bancarios. Si más adelante trabajamos juntos, preferimos
-                  permisos de colaborador en lugar de contraseñas compartidas.
+                  {isEn ? (
+                    <>
+                      <strong>Security notice:</strong> We never ask for passwords,
+                      verification codes, government IDs, or bank details. If we
+                      work together later, we prefer collaborator permissions
+                      instead of shared passwords.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Aviso de seguridad:</strong> No pedimos contraseñas,
+                      códigos de verificación, documentos de identidad ni datos
+                      bancarios. Si más adelante trabajamos juntos, preferimos
+                      permisos de colaborador en lugar de contraseñas compartidas.
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -572,7 +583,7 @@ export const IntakeFormPage: React.FC = () => {
                   htmlFor="intake-name"
                   className="block text-sm font-bold text-[#102C46] mb-1.5"
                 >
-                  Nombre completo <span className="text-red-600">*</span>
+                  {isEn ? 'Full name' : 'Nombre completo'} <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="intake-name"
@@ -582,7 +593,7 @@ export const IntakeFormPage: React.FC = () => {
                   maxLength={120}
                   value={formState.name}
                   onChange={(e) => updateContactField('name', e.target.value)}
-                  placeholder="Ej.: Camila Duarte"
+                  placeholder={isEn ? 'e.g., Camila Duarte' : 'Ej.: Camila Duarte'}
                   aria-invalid={Boolean(fieldErrors.name)}
                   aria-describedby={
                     fieldErrors.name ? 'error-name' : undefined
@@ -598,7 +609,7 @@ export const IntakeFormPage: React.FC = () => {
                     htmlFor="intake-email"
                     className="block text-sm font-bold text-[#102C46] mb-1.5"
                   >
-                    Correo electrónico <span className="text-red-600">*</span>
+                    {isEn ? 'Email address' : 'Correo electrónico'} <span className="text-red-600">*</span>
                   </label>
                   <input
                     id="intake-email"
@@ -609,7 +620,7 @@ export const IntakeFormPage: React.FC = () => {
                     maxLength={254}
                     value={formState.email}
                     onChange={(e) => updateContactField('email', e.target.value)}
-                    placeholder="tu@correo.com"
+                    placeholder={isEn ? 'you@email.com' : 'tu@correo.com'}
                     aria-invalid={Boolean(fieldErrors.email)}
                     aria-describedby={
                       fieldErrors.email ? 'error-email' : undefined

@@ -7,7 +7,9 @@ import { CalculatorModule } from './components/CalculatorModule';
 import { ChecklistModule } from './components/ChecklistModule';
 import { AssistanceModule } from './components/AssistanceModule';
 import { EducationModule } from './components/EducationModule';
-import { PdfExportModule } from './components/PdfExportModule';
+const PdfExportModule = lazy(() =>
+  import('./components/PdfExportModule').then((m) => ({ default: m.PdfExportModule }))
+);
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';

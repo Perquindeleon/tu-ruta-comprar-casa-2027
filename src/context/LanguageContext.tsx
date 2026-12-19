@@ -43,8 +43,11 @@ export const LanguageProvider: React.FC<{
   initialLang?: Language;
 }> = ({ children, initialLang }) => {
   const [lang, setLangState] = useState<Language>(() => {
-    if (initialLang) return initialLang;
-    return readStoredLanguage() ?? 'es';
+    const resolved = initialLang ?? readStoredLanguage() ?? 'es';
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = resolved;
+    }
+    return resolved;
   });
 
   useEffect(() => {

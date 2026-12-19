@@ -108,7 +108,7 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-extrabold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-extrabold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
         >
           {paused ? (
             <>

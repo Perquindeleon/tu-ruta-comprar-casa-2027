@@ -321,7 +321,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               type="button"
               onClick={() => setLang(isEn ? 'es' : 'en')}
               aria-label={isEn ? 'Switch language to Spanish' : 'Cambiar idioma a inglés'}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-[#0C2339] text-white text-xs sm:text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+              className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-[#0C2339] text-white text-xs sm:text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
               <Globe className="w-4 h-4 text-[#F4AB24] shrink-0" aria-hidden="true" />
               <span>{isEn ? 'Español' : 'English'}</span>
@@ -630,7 +630,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                                   if (realtorError) setRealtorError(null);
                                 }}
                                 placeholder={isEn ? 'Name' : 'Nombre'}
-                                className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                                className="min-h-[44px] px-2.5 py-2 rounded-lg border border-[#0C2339]/20 bg-white text-xs sm:text-sm text-[#0C2339] flex-1"
                               />
                               <input
                                 type="text"
@@ -642,12 +642,12 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                                   if (realtorError) setRealtorError(null);
                                 }}
                                 placeholder={isEn ? 'Email or phone' : 'Correo o teléfono'}
-                                className="min-h-[40px] px-2.5 py-1.5 rounded-lg border border-[#0C2339]/20 bg-white text-xs text-[#0C2339] flex-1"
+                                className="min-h-[44px] px-2.5 py-2 rounded-lg border border-[#0C2339]/20 bg-white text-xs sm:text-sm text-[#0C2339] flex-1"
                               />
                               <button
                                 type="submit"
                                 disabled={realtorSubmitting}
-                                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#006A64] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
+                                className="min-h-[44px] px-3 py-2 rounded-lg bg-[#006A64] text-white text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
                               >
                                 {realtorSubmitting
                                   ? isEn ? 'Saving…' : 'Enviando…'

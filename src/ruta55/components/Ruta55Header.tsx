@@ -114,9 +114,9 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
       )}
 
       {/* Single compact, editorial navigation bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Left: Full unclipped Ruta 55+ Logo (1st place) + secondary signature + ← Inicio */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-1 sm:gap-3">
+        {/* Left: Full unclipped Ruta 55+ Logo (1st place) + secondary signature + ← Volver a Perquin */}
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
           <button
             type="button"
             onClick={() => handleNavClick(RUTA55_CONFIG.routes.home)}
@@ -124,7 +124,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
             aria-label={isEn ? 'Your Path 55+ home' : 'Inicio de Tu Ruta 55+'}
           >
             <Ruta55Logo
-              className="h-8 sm:h-10 lg:h-11 w-auto"
+              className="h-6 sm:h-10 lg:h-11 w-auto"
               alt={t.brand.name}
             />
             <span className="hidden sm:block text-[11px] font-semibold text-[#486375] leading-none mt-0.5 whitespace-nowrap">
@@ -135,7 +135,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
           <a
             href="/"
             aria-label={isEn ? 'Back to Perquin — perquindeleon.com' : 'Volver a Perquin — perquindeleon.com'}
-            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2.5 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-xs sm:text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-[11px] sm:text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{isEn ? 'Back to Perquin' : 'Volver a Perquin'}</span>
@@ -201,7 +201,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
             aria-label={isEn ? 'Menu' : 'Menú'}
-            className="lg:hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="lg:hidden inline-flex items-center justify-center gap-1 min-h-[44px] px-2 sm:px-3 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
             <span>{isEn ? 'Menu' : 'Menú'}</span>
