@@ -266,7 +266,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 
           <nav
             aria-label={isEn ? 'Primary navigation' : 'Navegación principal'}
-            className="hidden md:flex items-center gap-2"
+            className="hidden lg:flex items-center gap-2"
           >
             <a
               href="/tu-ruta-55"
@@ -333,7 +333,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               aria-expanded={mobileMenuOpen}
               aria-controls="perquin-mobile-menu"
               aria-label={isEn ? 'Open navigation menu' : 'Abrir menú de navegación'}
-              className="md:hidden min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+              className="lg:hidden min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -350,7 +350,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           <nav
             id="perquin-mobile-menu"
             aria-label={isEn ? 'Mobile navigation' : 'Navegación móvil'}
-            className="md:hidden border-t border-[#0C2339]/15 bg-white px-4 py-3 space-y-1.5 shadow-md"
+            className="lg:hidden border-t border-[#0C2339]/15 bg-white px-4 py-3 space-y-1.5 shadow-md"
           >
             {[
               { path: '/' as const, label: isEn ? 'Home' : 'Inicio', highlight: false },

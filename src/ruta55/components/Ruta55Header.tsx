@@ -142,8 +142,8 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
           </a>
         </div>
 
-        {/* Desktop Nav (single line at 1280px+) */}
-        <nav aria-label="Tu Ruta 55+" className="hidden lg:flex items-center gap-1 shrink-0 whitespace-nowrap">
+        {/* Desktop Nav (single line at 1280px+, mobile/tablet drawer up to 1024px) */}
+        <nav aria-label="Tu Ruta 55+" className="hidden xl:flex items-center gap-1 shrink-0 whitespace-nowrap">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.view;
@@ -181,7 +181,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
             onClick={() => setA11yOpen((v) => !v)}
             aria-expanded={a11yOpen}
             aria-label={t.nav.textSizeLabel}
-            className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#0C2339]/25 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#0C2339]/25 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <Sliders className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
             <span>{isEn ? 'Text' : 'Letra'}</span>
@@ -190,7 +190,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleLanguage}
-            className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 bg-[#0C2339] hover:bg-[#006A64] text-white px-3 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 bg-[#0C2339] hover:bg-[#006A64] text-white px-3 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
             <span>{t.nav.languageToggle}</span>
@@ -201,7 +201,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
             aria-label={isEn ? 'Menu' : 'Menú'}
-            className="lg:hidden inline-flex items-center justify-center gap-1 min-h-[44px] px-2 sm:px-3 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="xl:hidden inline-flex items-center justify-center gap-1 min-h-[44px] px-2 sm:px-3 rounded-xl border border-[#0C2339]/25 bg-white text-[#0C2339] text-xs sm:text-sm font-extrabold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
             <span>{isEn ? 'Menu' : 'Menú'}</span>
@@ -267,7 +267,7 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
       {mobileMenuOpen && (
         <nav
           aria-label="Tu Ruta 55+ Mobile"
-          className="lg:hidden border-t border-[#0C2339]/10 bg-white px-4 py-3 space-y-2"
+          className="xl:hidden border-t border-[#0C2339]/10 bg-white px-4 py-3 space-y-2"
         >
           <div className="flex items-center justify-between pb-2 border-b border-[#0C2339]/10 text-xs font-semibold text-[#486375]">
             <span>{isEn ? 'By Perquin de León' : 'Por Perquin de León'}</span>

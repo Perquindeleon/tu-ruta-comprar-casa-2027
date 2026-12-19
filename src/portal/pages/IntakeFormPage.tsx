@@ -111,6 +111,9 @@ export const IntakeFormPage: React.FC = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (document.documentElement.lang === 'en') {
+      setIsEn(true);
+    }
     const handler = (e: Event) => {
       const detail = (e as CustomEvent<{ lang?: 'es' | 'en' }>).detail;
       if (detail?.lang) {
@@ -427,7 +430,11 @@ export const IntakeFormPage: React.FC = () => {
   return (
     <PortalLayout
       activeRoute="formulario"
-      badge="Piloto inmobiliario · Cuestionario inicial"
+      badge={
+        isEn
+          ? 'Real Estate Pilot · Initial Questionnaire'
+          : 'Piloto inmobiliario · Cuestionario inicial'
+      }
       title={
         isEn
           ? 'Questionnaire for your web & content proposal'
