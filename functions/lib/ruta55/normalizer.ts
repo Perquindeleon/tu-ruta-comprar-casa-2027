@@ -609,16 +609,81 @@ export function normalizeRuta55PayloadWithDiagnostics(
           return kept;
         })()
       : rawProgramLocations;
-    const eligibility = eligibilityByProgram.get(programId) ?? null;
-    const funding = fundingByProgram.get(programId) ?? [];
+    const isSnapFlOnly =
+      programId === 'SNAP' &&
+      Boolean(releaseRule) &&
+      releaseRule!.allowedJurisdictions.length === 1 &&
+      releaseRule!.allowedJurisdictions[0] === 'FL';
+
+    const stripPrPanSentence = (text: string): string =>
+      text
+        .replace(/\s*Puerto Rico aplica su reglamento PAN\.?/gi, '')
+        .replace(/\s*Puerto Rico uses its PAN regulation\.?/gi, '')
+        .replace(/\s*Puerto Rico usa PAN y su propia tabla\.?/gi, '')
+        .replace(/\s*Puerto Rico uses PAN and its own table\.?/gi, '')
+        .replace(/\s*;\s*ADSEF administra PAN territorial/gi, '')
+        .replace(/\s*\/\s*Puerto Rico ADSEF/gi, '')
+        .replace(/\s*\/\s*PR 311/gi, '')
+        .replace(/\s*;\s*PR 311/gi, '')
+        .trim();
+
+    const rawEligibilityItem = eligibilityByProgram.get(programId) ?? null;
+    const eligibility =
+      isSnapFlOnly && rawEligibilityItem
+        ? {
+            ...rawEligibilityItem,
+            criteriaEs: stripPrPanSentence(rawEligibilityItem.criteriaEs),
+            criteriaEn: stripPrPanSentence(rawEligibilityItem.criteriaEn),
+          }
+        : rawEligibilityItem;
+
+    const rawFundingList = fundingByProgram.get(programId) ?? [];
+    const funding = isSnapFlOnly
+      ? rawFundingList.map((f) => ({
+          ...f,
+          valueFrequencyEs: stripPrPanSentence(f.valueFrequencyEs),
+          valueFrequencyEn: stripPrPanSentence(f.valueFrequencyEn),
+          responsible: stripPrPanSentence(f.responsible),
+        }))
+      : rawFundingList;
+
     const homeowners = homeownersByProgram.get(programId) ?? [];
-    const organization = orgByProgram.get(programId) ?? null;
+
+    const rawOrg = orgByProgram.get(programId) ?? null;
+    const organization =
+      isSnapFlOnly && rawOrg
+        ? {
+            ...rawOrg,
+            contactPoint: stripPrPanSentence(rawOrg.contactPoint),
+            phoneOrRoute: stripPrPanSentence(rawOrg.phoneOrRoute),
+            spanishPhone: rawOrg.spanishPhone ? stripPrPanSentence(rawOrg.spanishPhone) : rawOrg.spanishPhone,
+            startUrl: locations[0]?.routeUrl || rawOrg.startUrl,
+          }
+        : rawOrg;
 
     const combinedSourceIds = new Set<string>(splitSourceIds(row.source_ids));
     const sources: ProgramSource[] = [];
     for (const sid of combinedSourceIds) {
       const src = sourceMap.get(sid);
-      if (src) sources.push(src);
+      if (!src) continue;
+      if (isSnapFlOnly) {
+        const sidLower = sid.toLowerCase();
+        const urlLower = (src.sourceUrl || '').toLowerCase();
+        const domainLower = (src.publisherDomain || '').toLowerCase();
+        if (
+          sidLower === 'pan' ||
+          sidLower === 'pan2' ||
+          sidLower === 'smi' ||
+          sidLower.includes('pan') ||
+          urlLower.includes('adsef.pr.gov') ||
+          domainLower.includes('adsef.pr.gov') ||
+          urlLower.includes('ncdhhs.gov') ||
+          domainLower.includes('ncdhhs.gov')
+        ) {
+          continue;
+        }
+      }
+      sources.push(src);
     }
 
     if (!eligibility || locations.length === 0 || funding.length === 0) {
