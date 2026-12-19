@@ -117,9 +117,9 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
       )}
 
       {/* Single compact, editorial navigation bar */}
-      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-1 sm:gap-3">
+      <div className="max-w-[1280px] mx-auto px-[12px] sm:px-[20px] lg:px-[24px] py-[8px] flex items-center justify-between gap-[6px] sm:gap-[10px]">
         {/* Left: Full unclipped Ruta 55+ Logo (1st place) + secondary signature + ← Volver a Perquin */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
+        <div className="flex items-center gap-[6px] sm:gap-[10px] shrink-0 min-w-0">
           <button
             type="button"
             onClick={() => handleNavClick(RUTA55_CONFIG.routes.home)}
@@ -127,10 +127,10 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
             aria-label={isEn ? 'Your Path 55+ home' : 'Inicio de Tu Ruta 55+'}
           >
             <Ruta55Logo
-              className="h-6 sm:h-10 lg:h-11 w-auto"
+              className="h-[26px] sm:h-[38px] lg:h-[42px] w-auto"
               alt={t.brand.name}
             />
-            <span className="hidden sm:block text-[11px] font-semibold text-[#486375] leading-none mt-0.5 whitespace-nowrap">
+            <span className="hidden sm:block text-[11px] font-semibold text-[#486375] leading-none mt-[2px] whitespace-nowrap">
               {isEn ? 'By Perquin de León' : 'Por Perquin de León'}
             </span>
           </button>
@@ -138,15 +138,15 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
           <a
             href="/"
             aria-label={isEn ? 'Back to Perquin — perquindeleon.com' : 'Volver a Perquin — perquindeleon.com'}
-            className="inline-flex items-center gap-1 rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-2 sm:px-3 py-1.5 min-h-[44px] shrink-0 text-[11px] sm:text-sm font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="inline-flex items-center gap-[4px] rounded-xl bg-white hover:bg-[#FFF9EC] border border-[#0C2339]/20 hover:border-[#F4AB24] px-[8px] sm:px-[10px] py-[6px] min-h-[44px] shrink-0 text-[12px] sm:text-[13px] font-extrabold text-[#006A64] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
-            <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <ArrowLeft className="w-[14px] h-[14px] shrink-0" aria-hidden="true" />
             <span>{isEn ? 'Back to Perquin' : 'Volver a Perquin'}</span>
           </a>
         </div>
 
         {/* Desktop Nav (single line at 1280px+, mobile/tablet drawer up to 1024px) */}
-        <nav aria-label="Tu Ruta 55+" className="hidden xl:flex items-center gap-1 shrink-0 whitespace-nowrap">
+        <nav aria-label="Tu Ruta 55+" className="hidden xl:flex items-center gap-[4px] shrink-0 whitespace-nowrap">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.view;
@@ -156,19 +156,19 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
                 type="button"
                 onClick={() => handleNavClick(item.path)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-sm xl:text-base font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`relative inline-flex items-center gap-[6px] px-[10px] py-[8px] rounded-xl text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#0C2339] bg-white shadow-xs border-b-2 border-[#F4AB24]'
                     : 'text-[#486375] hover:text-[#0C2339] hover:bg-white/70'
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#006A64]' : ''}`}
+                  className={`w-[16px] h-[16px] shrink-0 ${isActive ? 'text-[#006A64]' : ''}`}
                   aria-hidden="true"
                 />
                 <span>{item.label}</span>
                 {typeof item.badge === 'number' && item.badge > 0 && (
-                  <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-[#F4AB24] text-[#0C2339]">
+                  <span className="px-[7px] py-[2px] rounded-full text-[11px] font-extrabold bg-[#F4AB24] text-[#0C2339]">
                     {item.badge}
                   </span>
                 )}
@@ -178,24 +178,24 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
         </nav>
 
         {/* Right: Desktop Accessibility & Language Controls + Mobile Menu Button */}
-        <div className="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
+        <div className="flex items-center gap-[6px] sm:gap-[8px] relative shrink-0">
           <button
             type="button"
             onClick={() => setA11yOpen((v) => !v)}
             aria-expanded={a11yOpen}
             aria-label={t.nav.textSizeLabel}
-            className="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#0C2339]/25 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="hidden xl:inline-flex min-h-[44px] items-center gap-[6px] px-[10px] py-[6px] rounded-xl border border-[#0C2339]/25 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-[13px] font-bold cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
-            <Sliders className="w-4 h-4 text-[#006A64]" aria-hidden="true" />
+            <Sliders className="w-[16px] h-[16px] text-[#006A64] shrink-0" aria-hidden="true" />
             <span>{isEn ? 'Text' : 'Letra'}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleLanguage}
-            className="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 bg-[#0C2339] hover:bg-[#006A64] text-white px-3 py-1.5 rounded-xl text-sm font-bold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="hidden xl:inline-flex min-h-[44px] items-center gap-[6px] bg-[#0C2339] hover:bg-[#006A64] text-white px-[10px] py-[6px] rounded-xl text-[13px] font-bold cursor-pointer whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
-            <Globe className="w-4 h-4 text-[#F4AB24]" aria-hidden="true" />
+            <Globe className="w-[16px] h-[16px] text-[#F4AB24] shrink-0" aria-hidden="true" />
             <span>{t.nav.languageToggle}</span>
           </button>
 

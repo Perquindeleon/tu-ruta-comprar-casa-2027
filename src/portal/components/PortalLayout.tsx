@@ -40,10 +40,11 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
     const nextEn = !isEn;
     setIsEn(nextEn);
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = nextEn ? 'en' : 'es';
+      const nextCode = nextEn ? 'en' : 'es';
+      document.documentElement.lang = nextCode;
       try {
         window.dispatchEvent(
-          new CustomEvent('portal-lang-change', { detail: { lang: nextEn ? 'en' : 'es' } })
+          new CustomEvent('portal-lang-change', { detail: { lang: nextCode } })
         );
       } catch {
         // Ignore in SSR

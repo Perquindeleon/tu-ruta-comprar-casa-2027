@@ -584,7 +584,7 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
 };
 
 const AppRouter: React.FC = () => {
-  const { setLang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
@@ -625,15 +625,10 @@ const AppRouter: React.FC = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (
-      typeof document !== 'undefined' &&
-      route !== 'buyer' &&
-      route !== 'plan50' &&
-      route !== 'ruta55'
-    ) {
-      document.documentElement.lang = 'es';
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
     }
-  }, [route]);
+  }, [route, lang]);
 
   const navigateToPortalPath = (
     targetPath:
