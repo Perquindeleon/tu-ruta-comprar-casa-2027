@@ -225,17 +225,17 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
 
       {/* Navigation Controls: Anterior / Dots / Siguiente + Main CTA Buscar ayudas */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex items-center justify-between sm:justify-start gap-2">
+        <div className="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-start gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={handlePrev}
-            className="min-h-[44px] inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="min-h-[44px] inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{isEn ? 'Previous' : 'Anterior'}</span>
           </button>
 
-          <div className="flex items-center gap-1.5" role="tablist" aria-label={isEn ? 'Demo steps' : 'Pasos de demostración'}>
+          <div className="flex items-center gap-1 sm:gap-1.5" role="tablist" aria-label={isEn ? 'Demo steps' : 'Pasos de demostración'}>
             {[0, 1, 2].map((idx) => {
               const active = step === idx;
               return (
@@ -249,11 +249,11 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
                     setSavedInDemo(false);
                     setStep(idx as 0 | 1 | 2);
                   }}
-                  className="p-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] rounded-full"
+                  className="p-1 sm:p-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] rounded-full"
                 >
                   <span
                     className={`block rounded-full transition-all ${
-                      active ? 'w-7 h-2 bg-[#F4AB24]' : 'w-2.5 h-2 bg-white/40 hover:bg-white/70'
+                      active ? 'w-5 sm:w-7 h-2 bg-[#F4AB24]' : 'w-2 sm:w-2.5 h-2 bg-white/40 hover:bg-white/70'
                     }`}
                   />
                 </button>
@@ -264,10 +264,10 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
           <button
             type="button"
             onClick={handleNext}
-            className="min-h-[44px] inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="min-h-[44px] inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <span>{isEn ? 'Next' : 'Siguiente'}</span>
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
         </div>
 
@@ -277,7 +277,7 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
             e.preventDefault();
             onOpenRuta55();
           }}
-          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-sm sm:text-base font-extrabold shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+          className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-sm sm:text-base font-extrabold shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
           <span>{isEn ? 'Find benefits' : 'Buscar ayudas'}</span>
