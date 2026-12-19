@@ -194,79 +194,55 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
   const tools = [
     {
       id: 'ruta55',
-      badge: isEn ? 'FEATURED · FREE DIRECTORY' : 'DESTACADO · DIRECTORIO GRATUITO',
       problemTitle: isEn ? 'Find assistance' : 'Buscar ayudas',
-      toolName: isEn ? 'Tu Ruta 55+ · Benefits and assistance programs' : 'Tu Ruta 55+',
+      toolName: 'Tu Ruta 55+',
       path: '/tu-ruta-55' as const,
       available: true,
-      provisional: false,
-      shortNote: isEn ? 'Free directory. No sign-up.' : 'Directorio gratuito, sin registro',
-      desc: isEn
-        ? 'Discover free assistance programs for food, utilities, healthcare, medications, home repairs, and retirement for adults 55+.'
-        : 'Descubre programas gratuitos para alimentos, electricidad, salud, medicamentos, reparaciones y retiro para personas de 55 años o más.',
+      desc: isEn ? 'Find benefits in your state.' : 'Encuentra ayudas en tu estado.',
       cta: isEn ? 'Find assistance →' : 'Buscar ayudas →',
-      logo: <Ruta55Logo className="h-9 w-auto" alt="Tu Ruta 55+" />,
-      featured: true,
+      logo: <Ruta55Logo className="h-11 sm:h-12 w-auto max-w-full object-contain" alt="Tu Ruta 55+" />,
     },
     {
       id: 'comprar-casa',
-      badge: isEn ? 'HOMEBUYING' : 'COMPRA DE VIVIENDA',
       problemTitle: isEn ? 'Calculate my payment' : 'Calcular mi pago',
       toolName: 'Tu Ruta a Casa',
       path: '/comprar-casa' as const,
       available: true,
-      provisional: false,
-      shortNote: isEn ? 'Free calculator' : 'Calculadora gratuita',
-      desc: isEn
-        ? 'Interactive mortgage calculator, down payment assistance programs in Florida, and builder incentives.'
-        : 'Calculadora hipotecaria interactiva, programas de ayuda para el pago inicial en Florida e incentivos de constructoras.',
+      desc: isEn ? 'Estimate your monthly payment.' : 'Estima tu pago mensual.',
       cta: isEn ? 'Calculate my payment →' : 'Calcular mi pago →',
-      logo: <TuRutaACasaLogo variant="horizontal" className="h-9 sm:h-10 w-auto" />,
-      featured: false,
+      logo: <TuRutaACasaLogo variant="horizontal" className="h-11 sm:h-12 w-auto max-w-full" />,
     },
     {
       id: 'retiro',
-      badge: isEn ? 'COMING SOON' : 'PRÓXIMAMENTE',
-      problemTitle: isEn ? 'Plan my retirement' : 'Planificar mi retiro',
+      problemTitle: isEn ? 'Prepare for retirement' : 'Prepárate para tu retiro',
       toolName: 'Tu Ruta al Retiro',
       path: null,
       available: false,
-      provisional: true,
-      shortNote: '',
-      desc: isEn
-        ? 'Social Security, pension, and retirement age, explained step by step.'
-        : 'Seguro Social, pensión y edad de retiro, explicado paso a paso.',
-      cta: isEn
-        ? 'We will announce it here when it opens.'
-        : 'Te avisaremos aquí cuando abra.',
+      desc: isEn ? 'Prepare for your retirement.' : 'Prepárate para tu retiro.',
+      cta: isEn ? 'Coming soon' : 'Próximamente',
       logo: (
-        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
-          <ShieldCheck className="w-4 h-4 text-[#008F91]" aria-hidden="true" />
-          <span>Tu Ruta al Retiro</span>
-        </span>
+        <img
+          src="/tu-ruta-al-retiro.svg"
+          alt="Tu Ruta al Retiro"
+          className="h-11 sm:h-12 w-auto max-w-full object-contain"
+        />
       ),
-      featured: false,
     },
     {
       id: 'plan50',
-      badge: isEn ? 'SAVINGS AND DEBT' : 'AHORROS Y DEUDAS',
       problemTitle: isEn ? 'Review my savings' : 'Revisar mis ahorros',
       toolName: 'Tu Ruta Financiera',
       path: '/plan-financiero-50' as const,
       available: true,
-      provisional: false,
-      shortNote: isEn ? 'Free review' : 'Revisión gratuita',
-      desc: isEn
-        ? 'Savings, debt, and budget after age 50. Practical review and action plan to protect your cash flow.'
-        : 'Ahorro, deudas y presupuesto después de los 50. Revisión práctica para proteger tu flujo de efectivo.',
+      desc: isEn ? 'Review your savings and debt.' : 'Revisa tus ahorros y deudas.',
       cta: isEn ? 'Review my savings →' : 'Revisar mis ahorros →',
       logo: (
-        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
-          <TrendingUp className="w-4 h-4 text-[#008F91]" aria-hidden="true" />
-          <span>Tu Ruta Financiera</span>
-        </span>
+        <img
+          src="/tu-ruta-financiera.svg"
+          alt="Tu Ruta Financiera"
+          className="h-11 sm:h-12 w-auto max-w-full object-contain"
+        />
       ),
-      featured: false,
     },
   ];
 
@@ -494,24 +470,24 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       </header>
 
       <main className="flex-1">
-        {/* V3 Fase 02: Personal Brand Hero (#071B33, Playfair Display, Original B&W Portrait) */}
+        {/* V3 Fase 03 v06: Personal Brand Hero (#071B33, Playfair Display, Integrated Original B&W Portrait) */}
         <section
           aria-label={isEn ? 'Personal presentation — Perquin De León' : 'Presentación personal — Perquin De León'}
-          className="bg-[#071B33] text-white border-b border-[#FFBC32]/30"
+          className="relative overflow-hidden bg-gradient-to-r from-[#071B33] via-[#09213E] to-[#041224] text-white border-b border-[#FFBC32]/30"
         >
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-9 lg:py-11 grid grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center">
-            <div className="col-span-7 sm:col-span-7 lg:col-span-7 space-y-2.5 sm:space-y-4 lg:space-y-5 text-left min-w-0">
-              <h1 className="font-perquin-editorial text-[24px] sm:text-4xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.1]">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-0 sm:py-8 lg:py-0 grid grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center">
+            <div className="col-span-7 sm:col-span-7 lg:col-span-7 space-y-3 sm:space-y-4 lg:space-y-5 text-left min-w-0 pb-6 sm:pb-0 lg:py-14 z-10">
+              <h1 className="font-perquin-editorial text-[24px] sm:text-4xl lg:text-[58px] font-bold text-white tracking-tight leading-[1.08]">
                 {isEn ? "I'm Perquin De León." : 'Soy Perquin De León.'}
               </h1>
 
-              <p className="font-perquin-ui text-sm sm:text-lg lg:text-2xl text-slate-200 leading-snug sm:leading-relaxed max-w-xl">
+              <p className="font-perquin-ui text-sm sm:text-lg lg:text-[26px] text-slate-100 leading-snug sm:leading-relaxed max-w-xl">
                 {isEn
-                  ? "Let's talk about money, housing and retirement."
+                  ? 'Let’s talk about money, housing, and retirement.'
                   : 'Hablemos de dinero, vivienda y retiro.'}
               </p>
 
-              <div className="pt-1 sm:pt-2">
+              <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3 sm:gap-6">
                 <a
                   href="#herramientas-perquin"
                   onClick={(e) => {
@@ -520,110 +496,80 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                       .getElementById('herramientas-perquin')
                       ?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="min-h-[44px] sm:min-h-[48px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FFBC32] hover:bg-[#e5a620] text-[#071B33] text-xs sm:text-base font-extrabold shadow-sm transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+                  className="min-h-[44px] sm:min-h-[50px] inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FFBC32] hover:bg-[#e5a620] text-[#071B33] text-xs sm:text-base font-extrabold shadow-sm transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
                 >
-                  <span>{isEn ? 'Explore tools' : 'Explorar herramientas'}</span>
+                  <span>{isEn ? 'Explore my paths' : 'Explorar mis rutas'}</span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true" />
                 </a>
+
+                <span
+                  aria-disabled="true"
+                  title={isEn ? 'Story section coming soon' : 'Sección Mi historia próximamente'}
+                  className="text-xs sm:text-base font-semibold text-white/90 underline underline-offset-4 decoration-white/60 select-none"
+                >
+                  {isEn ? 'Read my story' : 'Conoce mi historia'}
+                </span>
               </div>
             </div>
 
-            <div className="col-span-5 sm:col-span-5 lg:col-span-5 flex justify-end">
-              <div className="w-full max-w-[125px] sm:max-w-[230px] lg:max-w-[360px] rounded-2xl overflow-hidden border border-white/15 bg-[#041224] shadow-xl">
+            <div className="col-span-5 sm:col-span-5 lg:col-span-5 flex justify-end self-end">
+              <div className="relative w-full max-w-[140px] sm:max-w-[260px] lg:max-w-[400px]">
                 <img
                   src="/perquin-portrait.webp"
                   alt="Perquin De León"
-                  className="w-full aspect-[4/4.3] object-cover object-top grayscale"
+                  className="w-full aspect-[4/4.2] object-cover object-top grayscale rounded-t-2xl lg:rounded-none"
+                  style={{
+                    maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%)',
+                    WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%)',
+                  }}
                 />
               </div>
             </div>
           </div>
         </section>
 
-        {/* V3 Fase 03: Four Approved Tools Grid (immediately below Hero) */}
+        {/* V3 Fase 03 v06: "¿Qué necesitas hoy?" — 4 Balanced Logo Cards (4 cols desktop, 2 tablet, 1 mobile) */}
         <section
           id="herramientas-perquin"
           aria-labelledby="perquin-tools-heading"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-10 space-y-6"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10 space-y-6 sm:space-y-8"
         >
-          <div className="space-y-1">
+          <div className="text-center">
             <h2
               id="perquin-tools-heading"
-              className="text-2xl sm:text-3xl font-extrabold text-[#071B33]"
+              className="font-perquin-editorial text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#071B33] tracking-tight"
             >
-              {isEn ? 'Four clear paths for your next step' : 'Cuatro rutas claras para tu próximo paso'}
+              {isEn ? 'What do you need today?' : '¿Qué necesitas hoy?'}
             </h2>
-            <p className="text-sm sm:text-base text-[#486375]">
-              {isEn
-                ? 'Choose your goal to open the right free tool.'
-                : 'Elige tu objetivo para abrir la herramienta gratuita adecuada.'}
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {tools.map((tool) => {
-              const cardClassName = `group rounded-3xl p-6 flex flex-col justify-between gap-5 border-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFBC32] ${
-                tool.featured
-                  ? 'bg-white border-[#FFBC32] shadow-md hover:shadow-lg'
-                  : tool.available
-                    ? 'bg-white border-[#071B33]/12 shadow-xs hover:border-[#008F91] hover:shadow-md'
-                    : 'bg-slate-50/90 border-[#071B33]/10 shadow-xs'
+              const cardClassName = `group rounded-2xl p-6 flex flex-col items-center justify-between text-center gap-4 border transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFBC32] ${
+                !tool.available
+                  ? 'bg-[#FAFBF8] border-[#071B33]/15 shadow-xs'
+                  : 'bg-white border-[#071B33]/15 shadow-xs hover:border-[#006A64] hover:shadow-md'
               }`;
 
               const cardContent = (
                 <>
-                  <div className="space-y-3.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`px-3 py-1 rounded-full text-xs font-extrabold ${
-                          tool.featured
-                            ? 'bg-[#FFBC32]/25 text-[#071B33]'
-                            : tool.provisional
-                              ? 'bg-slate-200/80 text-slate-700'
-                              : 'bg-[#E8F4F1] text-[#006A64]'
-                        }`}
-                      >
-                        {tool.badge}
-                      </span>
-                    </div>
-
-                    <div className="min-h-[42px] flex items-center">
-                      {tool.logo}
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#071B33] group-hover:text-[#006A64] transition-colors">
-                      {tool.problemTitle}
-                    </h3>
-                    {tool.id !== 'retiro' && (
-                      <p className="text-sm font-bold text-[#006A64]">
-                        {tool.toolName}
-                      </p>
-                    )}
-                    <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
-                      {tool.desc}
-                    </p>
+                  <div className="w-full min-h-[56px] flex items-center justify-center">
+                    {tool.logo}
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-[#071B33]/10">
+                  <p className="text-sm sm:text-base font-medium text-[#486375] leading-snug">
+                    {tool.desc}
+                  </p>
+
+                  <div className="pt-1">
                     {!tool.available ? (
-                      <p className="text-sm font-semibold text-[#486375]">
+                      <span className="text-sm sm:text-base font-semibold text-[#486375]">
                         {tool.cta}
-                      </p>
+                      </span>
                     ) : (
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="text-xs font-semibold text-[#486375]">
-                          {tool.shortNote}
-                        </span>
-                        <span
-                          className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors whitespace-nowrap ${
-                            tool.featured
-                              ? 'bg-[#006A64] group-hover:bg-[#071B33] text-white'
-                              : 'bg-[#071B33] group-hover:bg-[#006A64] text-white'
-                          }`}
-                        >
-                          {tool.cta}
-                        </span>
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-extrabold text-[#006A64] group-hover:text-[#071B33] transition-colors">
+                        <span>{tool.cta}</span>
+                      </span>
                     )}
                   </div>
                 </>
