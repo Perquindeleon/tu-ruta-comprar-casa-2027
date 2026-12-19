@@ -226,16 +226,16 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
     },
     {
       id: 'retiro',
-      badge: isEn ? 'IN PREPARATION · PROVISIONAL' : 'EN PREPARACIÓN · PROVISIONAL',
+      badge: isEn ? 'COMING SOON' : 'PRÓXIMAMENTE',
       problemTitle: isEn ? 'Plan my retirement' : 'Planificar mi retiro',
-      toolName: isEn ? 'Tu Ruta al Retiro (Provisional)' : 'Tu Ruta al Retiro (Provisional)',
+      toolName: 'Tu Ruta al Retiro',
       path: null,
       available: false,
       provisional: true,
-      shortNote: isEn ? 'Dedicated section in preparation' : 'Sección independiente en preparación',
+      shortNote: isEn ? 'Coming soon' : 'Próximamente',
       desc: isEn
-        ? 'Social Security, pension, and retirement age. Name, logo, and dedicated page are currently in review.'
-        : 'Seguro Social, pensión y edad de retiro. El nombre, logotipo y sección dedicada están en revisión.',
+        ? 'Social Security, pension, and retirement age, explained step by step.'
+        : 'Seguro Social, pensión y edad de retiro, explicado paso a paso.',
       cta: isEn ? 'Coming soon' : 'Próximamente',
       logo: (
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
@@ -247,16 +247,16 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
     },
     {
       id: 'plan50',
-      badge: isEn ? 'SAVINGS · IDENTITY IN REVIEW' : 'AHORROS · IDENTIDAD EN REVISIÓN',
+      badge: isEn ? 'SAVINGS AND DEBT' : 'AHORROS Y DEUDAS',
       problemTitle: isEn ? 'Review my savings' : 'Revisar mis ahorros',
-      toolName: isEn ? 'Tu Ruta Financiera (Provisional)' : 'Tu Ruta Financiera (Provisional)',
+      toolName: 'Tu Ruta Financiera',
       path: '/plan-financiero-50' as const,
       available: true,
-      provisional: true,
-      shortNote: isEn ? 'Free diagnosis' : 'Diagnóstico gratuito',
+      provisional: false,
+      shortNote: isEn ? 'Free review' : 'Revisión gratuita',
       desc: isEn
-        ? 'Savings, debt, and budget after age 50. Practical diagnosis and action plan to protect your cash flow.'
-        : 'Ahorro, deudas y presupuesto después de los 50. Diagnóstico práctico para proteger tu flujo de efectivo.',
+        ? 'Savings, debt, and budget after age 50. Practical review and action plan to protect your cash flow.'
+        : 'Ahorro, deudas y presupuesto después de los 50. Revisión práctica para proteger tu flujo de efectivo.',
       cta: isEn ? 'Review my savings →' : 'Revisar mis ahorros →',
       logo: (
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
@@ -651,7 +651,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
             <div className="space-y-2 max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#008F91] text-xs font-extrabold">
                 <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isEn ? 'SECONDARY SECTION · PROFESSIONALS' : 'SECCIÓN SECUNDARIA · PROFESIONALES'}</span>
+                <span>{isEn ? 'FOR REAL ESTATE AGENTS' : 'PARA AGENTES INMOBILIARIOS'}</span>
               </div>
               <h3 className="text-xl font-extrabold text-[#071B33]">
                 {isEn ? 'Realtor Services & Alerts' : 'Servicios y Alertas para Realtors'}
@@ -681,31 +681,47 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     : '✓ Solicitud recibida y pendiente de entrega. Te avisaremos al activar el canal de envío.'}
                 </p>
               ) : (
-                <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row flex-wrap gap-2">
-                  <input
-                    type="text"
-                    required
-                    aria-label={isEn ? 'Your name' : 'Tu nombre'}
-                    value={realtorName}
-                    onChange={(e) => {
-                      setRealtorName(e.target.value);
-                      if (realtorError) setRealtorError(null);
-                    }}
-                    placeholder={isEn ? 'Name' : 'Nombre'}
-                    className="min-h-[44px] min-w-0 px-3 py-2 rounded-lg border border-[#071B33]/20 bg-white text-xs sm:text-sm text-[#071B33] flex-1"
-                  />
-                  <input
-                    type="text"
-                    required
-                    aria-label={isEn ? 'Email or phone' : 'Correo o teléfono'}
-                    value={realtorContact}
-                    onChange={(e) => {
-                      setRealtorContact(e.target.value);
-                      if (realtorError) setRealtorError(null);
-                    }}
-                    placeholder={isEn ? 'Email or phone' : 'Correo o teléfono'}
-                    className="min-h-[44px] min-w-0 px-3 py-2 rounded-lg border border-[#071B33]/20 bg-white text-xs sm:text-sm text-[#071B33] flex-1"
-                  />
+                <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row sm:items-end flex-wrap gap-2">
+                  <div className="flex flex-col gap-1 flex-1 min-w-[160px]">
+                    <label
+                      htmlFor="realtor-name-input"
+                      className="text-xs font-bold text-[#071B33]"
+                    >
+                      {isEn ? 'Name' : 'Nombre'}
+                    </label>
+                    <input
+                      id="realtor-name-input"
+                      type="text"
+                      required
+                      value={realtorName}
+                      onChange={(e) => {
+                        setRealtorName(e.target.value);
+                        if (realtorError) setRealtorError(null);
+                      }}
+                      placeholder={isEn ? 'Your name' : 'Tu nombre'}
+                      className="min-h-[44px] min-w-0 px-3 py-2 rounded-lg border border-[#071B33]/20 bg-white text-xs sm:text-sm text-[#071B33] w-full"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1 flex-1 min-w-[180px]">
+                    <label
+                      htmlFor="realtor-contact-input"
+                      className="text-xs font-bold text-[#071B33]"
+                    >
+                      {isEn ? 'Email or phone' : 'Correo o teléfono'}
+                    </label>
+                    <input
+                      id="realtor-contact-input"
+                      type="text"
+                      required
+                      value={realtorContact}
+                      onChange={(e) => {
+                        setRealtorContact(e.target.value);
+                        if (realtorError) setRealtorError(null);
+                      }}
+                      placeholder={isEn ? 'email@domain.com or phone' : 'correo@dominio.com o teléfono'}
+                      className="min-h-[44px] min-w-0 px-3 py-2 rounded-lg border border-[#071B33]/20 bg-white text-xs sm:text-sm text-[#071B33] w-full"
+                    />
+                  </div>
                   <button
                     type="submit"
                     disabled={realtorSubmitting}
