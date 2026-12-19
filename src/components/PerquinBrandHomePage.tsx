@@ -200,7 +200,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       available: true,
       desc: isEn ? 'Find benefits in your state.' : 'Encuentra ayudas en tu estado.',
       cta: isEn ? 'Find assistance →' : 'Buscar ayudas →',
-      logo: <Ruta55Logo className="h-11 sm:h-12 w-auto max-w-full object-contain" alt="Tu Ruta 55+" />,
+      logo: <Ruta55Logo className="h-14 sm:h-16 lg:h-[68px] w-auto max-w-full object-contain" alt="Tu Ruta 55+" />,
     },
     {
       id: 'comprar-casa',
@@ -210,7 +210,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       available: true,
       desc: isEn ? 'Estimate your monthly payment.' : 'Estima tu pago mensual.',
       cta: isEn ? 'Calculate my payment →' : 'Calcular mi pago →',
-      logo: <TuRutaACasaLogo variant="horizontal" className="h-11 sm:h-12 w-auto max-w-full" />,
+      logo: <TuRutaACasaLogo variant="horizontal" className="h-12 sm:h-14 lg:h-[60px] w-auto max-w-full" />,
     },
     {
       id: 'retiro',
@@ -224,7 +224,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
         <img
           src="/tu-ruta-al-retiro.svg"
           alt="Tu Ruta al Retiro"
-          className="h-11 sm:h-12 w-auto max-w-full object-contain"
+          className="h-12 sm:h-14 lg:h-[60px] w-auto max-w-full object-contain"
         />
       ),
     },
@@ -240,7 +240,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
         <img
           src="/tu-ruta-financiera.svg"
           alt="Tu Ruta Financiera"
-          className="h-11 sm:h-12 w-auto max-w-full object-contain"
+          className="h-12 sm:h-14 lg:h-[60px] w-auto max-w-full object-contain"
         />
       ),
     },
@@ -487,6 +487,12 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                   : 'Hablemos de dinero, vivienda y retiro.'}
               </p>
 
+              <p className="text-xs sm:text-base text-slate-200/95 leading-snug max-w-xl">
+                {isEn
+                  ? 'Free, bilingual tools for your money, your home, and your future.'
+                  : 'Herramientas gratuitas y bilingües para tu dinero, tu hogar y tu futuro.'}
+              </p>
+
               <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3 sm:gap-6">
                 <a
                   href="#herramientas-perquin"
@@ -501,14 +507,6 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                   <span>{isEn ? 'Explore my paths' : 'Explorar mis rutas'}</span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true" />
                 </a>
-
-                <span
-                  aria-disabled="true"
-                  title={isEn ? 'Story section coming soon' : 'Sección Mi historia próximamente'}
-                  className="text-xs sm:text-base font-semibold text-white/90 underline underline-offset-4 decoration-white/60 select-none"
-                >
-                  {isEn ? 'Read my story' : 'Conoce mi historia'}
-                </span>
               </div>
             </div>
 
@@ -545,7 +543,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {tools.map((tool) => {
-              const cardClassName = `group rounded-2xl p-6 flex flex-col items-center justify-between text-center gap-4 border transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFBC32] ${
+              const cardClassName = `group rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-between text-center gap-3.5 border transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFBC32] ${
                 !tool.available
                   ? 'bg-[#FAFBF8] border-[#071B33]/15 shadow-xs'
                   : 'bg-white border-[#071B33]/15 shadow-xs hover:border-[#006A64] hover:shadow-md'
@@ -553,7 +551,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 
               const cardContent = (
                 <>
-                  <div className="w-full min-h-[56px] flex items-center justify-center">
+                  <div className="w-full min-h-[68px] flex items-center justify-center">
                     {tool.logo}
                   </div>
 
