@@ -196,16 +196,16 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       id: 'ruta55',
       badge: isEn ? 'FEATURED · FREE DIRECTORY' : 'DESTACADO · DIRECTORIO GRATUITO',
       problemTitle: isEn ? 'Find assistance' : 'Buscar ayudas',
-      toolName: isEn ? 'Your Path 55+' : 'Tu Ruta 55+',
+      toolName: isEn ? 'Tu Ruta 55+ · Benefits and assistance programs' : 'Tu Ruta 55+',
       path: '/tu-ruta-55' as const,
       available: true,
       provisional: false,
-      shortNote: isEn ? 'Shortcut: /55' : 'Acceso corto: /55',
+      shortNote: isEn ? 'Free directory. No sign-up.' : 'Directorio gratuito, sin registro',
       desc: isEn
         ? 'Discover free assistance programs for food, utilities, healthcare, medications, home repairs, and retirement for adults 55+.'
         : 'Descubre programas gratuitos para alimentos, electricidad, salud, medicamentos, reparaciones y retiro para personas de 55 años o más.',
       cta: isEn ? 'Find assistance →' : 'Buscar ayudas →',
-      logo: <Ruta55Logo className="h-9 w-auto" alt={isEn ? 'Your Path 55+' : 'Tu Ruta 55+'} />,
+      logo: <Ruta55Logo className="h-9 w-auto" alt="Tu Ruta 55+" />,
       featured: true,
     },
     {
@@ -216,7 +216,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       path: '/comprar-casa' as const,
       available: true,
       provisional: false,
-      shortNote: '/comprar-casa',
+      shortNote: isEn ? 'Free calculator' : 'Calculadora gratuita',
       desc: isEn
         ? 'Interactive mortgage calculator, down payment assistance programs in Florida, and builder incentives.'
         : 'Calculadora hipotecaria interactiva, programas de ayuda para el pago inicial en Florida e incentivos de constructoras.',
@@ -232,15 +232,15 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       path: null,
       available: false,
       provisional: true,
-      shortNote: isEn ? 'Dedicated section coming soon' : 'Sección independiente próximamente',
+      shortNote: isEn ? 'Dedicated section in preparation' : 'Sección independiente en preparación',
       desc: isEn
-        ? 'Upcoming Social Security & retirement planning guide. Name, logo, and dedicated page are currently in review.'
-        : 'Próxima guía de planificación de retiro y Seguro Social. El nombre, logotipo y sección dedicada están en revisión.',
+        ? 'Social Security, pension, and retirement age. Name, logo, and dedicated page are currently in review.'
+        : 'Seguro Social, pensión y edad de retiro. El nombre, logotipo y sección dedicada están en revisión.',
       cta: isEn ? 'Coming soon' : 'Próximamente',
       logo: (
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
           <ShieldCheck className="w-4 h-4 text-[#008F91]" aria-hidden="true" />
-          <span>{isEn ? 'Tu Ruta al Retiro' : 'Tu Ruta al Retiro'}</span>
+          <span>Tu Ruta al Retiro</span>
         </span>
       ),
       featured: false,
@@ -249,19 +249,19 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       id: 'plan50',
       badge: isEn ? 'SAVINGS · IDENTITY IN REVIEW' : 'AHORROS · IDENTIDAD EN REVISIÓN',
       problemTitle: isEn ? 'Review my savings' : 'Revisar mis ahorros',
-      toolName: isEn ? 'Tu Ruta Financiera (Plan 50+)' : 'Tu Ruta Financiera (Plan 50+)',
+      toolName: isEn ? 'Tu Ruta Financiera (Provisional)' : 'Tu Ruta Financiera (Provisional)',
       path: '/plan-financiero-50' as const,
       available: true,
       provisional: true,
-      shortNote: '/plan-financiero-50',
+      shortNote: isEn ? 'Free diagnosis' : 'Diagnóstico gratuito',
       desc: isEn
-        ? 'Practical diagnosis and action plan to protect your cash flow, housing, and savings after age 50.'
-        : 'Diagnóstico práctico y hoja de ruta para proteger tus finanzas, vivienda y ahorros después de los 50.',
+        ? 'Savings, debt, and budget after age 50. Practical diagnosis and action plan to protect your cash flow.'
+        : 'Ahorro, deudas y presupuesto después de los 50. Diagnóstico práctico para proteger tu flujo de efectivo.',
       cta: isEn ? 'Review my savings →' : 'Revisar mis ahorros →',
       logo: (
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
           <TrendingUp className="w-4 h-4 text-[#008F91]" aria-hidden="true" />
-          <span>{isEn ? 'Tu Ruta Financiera' : 'Tu Ruta Financiera'}</span>
+          <span>Tu Ruta Financiera</span>
         </span>
       ),
       featured: false,
@@ -312,7 +312,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               }}
               className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-xl hover:bg-[#071B33]/5 text-[#071B33] text-sm font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBC32]"
             >
-              {isEn ? 'Your Path 55+' : 'Tu Ruta 55+'}
+              Tu Ruta 55+
             </a>
             <a
               href="/comprar-casa"
@@ -323,7 +323,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               }}
               className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-xl hover:bg-[#071B33]/5 text-[#071B33] text-sm font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBC32]"
             >
-              {isEn ? 'Homebuying' : 'Comprar Casa'}
+              Tu Ruta a Casa
             </a>
             <a
               href="/plan-financiero-50"
@@ -334,7 +334,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               }}
               className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-xl hover:bg-[#071B33]/5 text-[#071B33] text-sm font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBC32]"
             >
-              {isEn ? 'Plan 50+' : 'Plan 50+'}
+              Tu Ruta Financiera
             </a>
 
             {/* More Dropdown */}
@@ -451,9 +451,9 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           >
             {[
               { path: '/' as const, label: isEn ? 'Home' : 'Inicio', active: true },
-              { path: '/tu-ruta-55' as const, label: isEn ? 'Your Path 55+' : 'Tu Ruta 55+', active: false },
-              { path: '/comprar-casa' as const, label: isEn ? 'Homebuying' : 'Comprar Casa', active: false },
-              { path: '/plan-financiero-50' as const, label: isEn ? 'Plan 50+' : 'Plan 50+', active: false },
+              { path: '/tu-ruta-55' as const, label: 'Tu Ruta 55+', active: false },
+              { path: '/comprar-casa' as const, label: 'Tu Ruta a Casa', active: false },
+              { path: '/plan-financiero-50' as const, label: 'Tu Ruta Financiera', active: false },
               { path: '/formulario' as const, label: isEn ? 'Realtor Services' : 'Servicios para Realtors', active: false },
               { path: '/incentivos-florida' as const, label: isEn ? 'Florida Incentives' : 'Incentivos de Florida', active: false },
               { path: '/privacidad' as const, label: isEn ? 'Privacy & Terms' : 'Privacidad y Términos', active: false },
@@ -538,144 +538,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           </div>
         </section>
 
-        {/* Secondary Location: Featured Tu Ruta 55+ + 3-Step Legible Demo */}
-        <section
-          aria-label={isEn ? 'Featured tools and Your Path 55+' : 'Herramientas destacadas y Tu Ruta 55+'}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-10"
-        >
-          <div className="bg-white rounded-3xl border-2 border-[#006A64]/25 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#006A64] text-xs font-extrabold uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                <span>
-                  {isEn
-                    ? 'Featured Free Resource · Perquin de León'
-                    : 'Recurso Gratuito Destacado · Perquin de León'}
-                </span>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0C2339] tracking-tight leading-[1.15]">
-                {isEn
-                  ? 'Clear tools to protect your home, finances, and benefits.'
-                  : 'Herramientas claras para proteger tu hogar, tus finanzas y tus ayudas.'}
-              </h2>
-
-              <p className="text-base sm:text-lg text-[#486375] leading-relaxed max-w-2xl">
-                {isEn
-                  ? 'Start with Your Path 55+ — our free, bilingual directory designed for adults 55+ and their families to find official assistance programs without registering.'
-                  : 'Comienza con Tu Ruta 55+ — nuestro directorio gratuito y bilingüe diseñado para que personas de 55 años o más y sus familias descubran ayudas oficiales sin registro.'}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="/tu-ruta-55"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/tu-ruta-55');
-                  }}
-                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-base font-extrabold shadow-xs focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0C2339]"
-                >
-                  <span>
-                    {isEn ? 'Explore Your Path 55+' : 'Explorar Tu Ruta 55+'}
-                  </span>
-                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
-                </a>
-                <a
-                  href="/comprar-casa"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/comprar-casa');
-                  }}
-                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-[#0C2339]/20 bg-white hover:bg-[#FAFBF8] text-[#0C2339] text-base font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24]"
-                >
-                  <span>
-                    {isEn ? 'Tu Ruta a Casa' : 'Tu Ruta a Casa'}
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 flex flex-col items-center lg:items-stretch gap-4">
-              <Ruta55ShowcaseCarousel
-                isEn={isEn}
-                onOpenRuta55={() => onNavigate('/tu-ruta-55')}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* P1-5: Guía gratis 55+ + Sígueme row */}
-        <section
-          aria-label={isEn ? 'Free 55+ guide and social links' : 'Guía gratis 55+ y redes sociales'}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8"
-        >
-          <div className="bg-[#FFF9EC] rounded-2xl border border-[#F4AB24]/50 p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1 max-w-xl">
-              <p className="text-base font-extrabold text-[#0C2339]">
-                {isEn ? 'Request the free 55+ guide by email' : 'Solicita la guía gratis 55+ por correo'}
-              </p>
-              <p className="text-xs sm:text-sm text-[#486375]">
-                {isEn
-                  ? 'You will receive an educational 55+ assistance guide by email or SMS/WhatsApp once the delivery channel is enabled (not personalized financial or legal advice). '
-                  : 'Recibirás una guía educativa con pasos para consultar ayudas 55+ por correo electrónico o mensaje/WhatsApp al habilitarse el canal de envío (no es asesoría financiera ni legal personalizada). '}
-                <a
-                  href="/privacidad"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/privacidad');
-                  }}
-                  className="font-bold text-[#006A64] underline"
-                >
-                  {isEn ? 'Privacy policy' : 'Política de privacidad'}
-                </a>
-                .
-              </p>
-            </div>
-            {guideSent ? (
-              <p role="status" className="text-sm font-extrabold text-[#006A64] max-w-md">
-                {isEn
-                  ? '✓ Request received and pending delivery. Automated dispatch will be enabled once the delivery channel is activated.'
-                  : '✓ Solicitud recibida y pendiente de entrega. El envío automático se habilitará al activar el canal de envío.'}
-              </p>
-            ) : (
-              <div className="space-y-2 w-full lg:w-auto">
-                <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-                  <label htmlFor="home-guide-contact-top" className="sr-only">
-                    {isEn ? 'Email or phone' : 'Correo electrónico o teléfono'}
-                  </label>
-                  <input
-                    id="home-guide-contact-top"
-                    type="text"
-                    required
-                    value={guideContact}
-                    onChange={(e) => {
-                      setGuideContact(e.target.value);
-                      if (guideError) setGuideError(null);
-                    }}
-                    placeholder={isEn ? 'Email or phone...' : 'Correo o teléfono...'}
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-sm text-[#0C2339] sm:w-64"
-                  />
-                  <button
-                    type="submit"
-                    disabled={guideSubmitting}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#006A64] hover:bg-[#0C2339] text-white text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
-                  >
-                    {guideSubmitting
-                      ? isEn ? 'Registering…' : 'Registrando…'
-                      : isEn ? 'Request free guide' : 'Solicitar guía gratis'}
-                  </button>
-                </form>
-                {guideError && (
-                  <p role="alert" className="text-xs font-bold text-rose-700 max-w-md">
-                    {guideError}
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* V3 Fase 03: Four Approved Tools Grid */}
+        {/* V3 Fase 03: Four Approved Tools Grid (immediately below Hero) */}
         <section
           id="herramientas-perquin"
           aria-labelledby="perquin-tools-heading"
@@ -875,6 +738,141 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           </article>
         </section>
 
+        {/* Secondary Location: Featured Tu Ruta 55+ + 3-Step Legible Demo */}
+        <section
+          aria-label={isEn ? 'Featured tools and Tu Ruta 55+' : 'Herramientas destacadas y Tu Ruta 55+'}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-10"
+        >
+          <div className="bg-white rounded-3xl border-2 border-[#006A64]/25 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#006A64] text-xs font-extrabold uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>
+                  {isEn
+                    ? 'Featured Free Resource · Perquin de León'
+                    : 'Recurso Gratuito Destacado · Perquin de León'}
+                </span>
+              </div>
+
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0C2339] tracking-tight leading-[1.15]">
+                {isEn
+                  ? 'Clear tools to protect your home, finances, and benefits.'
+                  : 'Herramientas claras para proteger tu hogar, tus finanzas y tus ayudas.'}
+              </h2>
+
+              <p className="text-base sm:text-lg text-[#486375] leading-relaxed max-w-2xl">
+                {isEn
+                  ? 'Start with Tu Ruta 55+ — our free, bilingual directory designed for adults 55+ and their families to find official assistance programs without registering.'
+                  : 'Comienza con Tu Ruta 55+ — nuestro directorio gratuito y bilingüe diseñado para que personas de 55 años o más y sus familias descubran ayudas oficiales sin registro.'}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="/tu-ruta-55"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/tu-ruta-55');
+                  }}
+                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-base font-extrabold shadow-xs focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0C2339]"
+                >
+                  <span>
+                    {isEn ? 'Explore Tu Ruta 55+' : 'Explorar Tu Ruta 55+'}
+                  </span>
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                </a>
+                <a
+                  href="/comprar-casa"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/comprar-casa');
+                  }}
+                  className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-[#0C2339]/20 bg-white hover:bg-[#FAFBF8] text-[#0C2339] text-base font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24]"
+                >
+                  <span>Tu Ruta a Casa</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col items-center lg:items-stretch gap-4">
+              <Ruta55ShowcaseCarousel
+                isEn={isEn}
+                onOpenRuta55={() => onNavigate('/tu-ruta-55')}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* P1-5: Guía gratis 55+ + Sígueme row (after tools) */}
+        <section
+          aria-label={isEn ? 'Free 55+ guide and social links' : 'Guía gratis 55+ y redes sociales'}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8"
+        >
+          <div className="bg-[#FFF9EC] rounded-2xl border border-[#F4AB24]/50 p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-xl">
+              <p className="text-base font-extrabold text-[#0C2339]">
+                {isEn ? 'Request the free 55+ guide by email' : 'Solicita la guía gratis 55+ por correo'}
+              </p>
+              <p className="text-xs sm:text-sm text-[#486375]">
+                {isEn
+                  ? 'You will receive an educational 55+ assistance guide by email or SMS/WhatsApp once the delivery channel is enabled (not personalized financial or legal advice). '
+                  : 'Recibirás una guía educativa con pasos para consultar ayudas 55+ por correo electrónico o mensaje/WhatsApp al habilitarse el canal de envío (no es asesoría financiera ni legal personalizada). '}
+                <a
+                  href="/privacidad"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/privacidad');
+                  }}
+                  className="font-bold text-[#006A64] underline"
+                >
+                  {isEn ? 'Privacy policy' : 'Política de privacidad'}
+                </a>
+                .
+              </p>
+            </div>
+            {guideSent ? (
+              <p role="status" className="text-sm font-extrabold text-[#006A64] max-w-md">
+                {isEn
+                  ? '✓ Request received and pending delivery. Automated dispatch will be enabled once the delivery channel is activated.'
+                  : '✓ Solicitud recibida y pendiente de entrega. El envío automático se habilitará al activar el canal de envío.'}
+              </p>
+            ) : (
+              <div className="space-y-2 w-full lg:w-auto">
+                <form onSubmit={handleGuideSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+                  <label htmlFor="home-guide-contact-top" className="sr-only">
+                    {isEn ? 'Email or phone' : 'Correo electrónico o teléfono'}
+                  </label>
+                  <input
+                    id="home-guide-contact-top"
+                    type="text"
+                    required
+                    value={guideContact}
+                    onChange={(e) => {
+                      setGuideContact(e.target.value);
+                      if (guideError) setGuideError(null);
+                    }}
+                    placeholder={isEn ? 'Email or phone...' : 'Correo o teléfono...'}
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0C2339]/25 bg-white text-sm text-[#0C2339] sm:w-64"
+                  />
+                  <button
+                    type="submit"
+                    disabled={guideSubmitting}
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#006A64] hover:bg-[#0C2339] text-white text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
+                  >
+                    {guideSubmitting
+                      ? isEn ? 'Registering…' : 'Registrando…'
+                      : isEn ? 'Request free guide' : 'Solicitar guía gratis'}
+                  </button>
+                </form>
+                {guideError && (
+                  <p role="alert" className="text-xs font-bold text-rose-700 max-w-md">
+                    {guideError}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+
         {/* Voluntary On-Click Launch Video Section (no rental claims) */}
         <section
           aria-labelledby="perquin-video-heading"
@@ -979,12 +977,15 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       </main>
 
       {/* Footer with info@perquindeleon.com & Legal Notice */}
-      <footer className="bg-[#0C2339] text-white py-10 px-4 sm:px-6 lg:px-8 border-t-4 border-[#F4AB24]">
+      <footer className="bg-[#071B33] text-white py-10 px-4 sm:px-6 lg:px-8 border-t-4 border-[#FFBC32]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-base font-extrabold text-[#F4AB24]">
-              Perquin de León · perquindeleon.com
-            </p>
+            <div className="flex flex-wrap items-center gap-4 pb-1">
+              <p className="text-base font-extrabold text-[#FFBC32]">
+                Perquin de León · perquindeleon.com
+              </p>
+              <TuRutaACasaLogo variant="dark" className="h-7 w-auto" />
+            </div>
             <p className="text-sm text-white/90 leading-relaxed">
               {isEn
                 ? 'Independent educational platform. Not affiliated with or endorsed by any government agency. Using our directories is 100% free — we never ask for Social Security numbers, bank accounts, or payments.'

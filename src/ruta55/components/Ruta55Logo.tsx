@@ -16,6 +16,7 @@ export const Ruta55Logo: React.FC<Ruta55LogoProps> = ({
     src="/ruta55-logo.png"
     alt={alt}
     className={`block object-contain select-none max-w-none shrink-0 ${className}`}
-    decoding="async"
+    loading="eager"
+    decoding="sync"
   />
 );
