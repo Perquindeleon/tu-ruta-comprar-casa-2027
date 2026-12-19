@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" role="img" aria-label="Tu Ruta al Retiro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 112" role="img" aria-label="Tu Ruta al Retiro">
+  <title>Tu Ruta al Retiro</title>
   <!-- Sunset and river emblem -->
-  <g transform="translate(2,4)">
+  <g transform="translate(8,10) scale(1.9)">
     <path d="M10 32 A18 18 0 0 1 46 32 Z" fill="#D96B08"/>
     <path d="M4 34 Q18 24 32 30 T52 34 L52 44 L4 44 Z" fill="#071B33"/>
     <path d="M6 42 Q20 33 28 36 T48 40 L48 45 L6 45 Z" fill="#2E7BB4"/>
     <path d="M16 44 Q24 35 30 31 Q33 34 26 44 Z" fill="#E8F4FA"/>
   </g>
-  <text x="64" y="37" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.02em">
-    <tspan fill="#071B33">Tu Ruta al </tspan>
-    <tspan fill="#135589">Retiro</tspan>
+  <text x="114" y="72" font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2">
+    <tspan fill="#071B33">Tu Ruta al </tspan><tspan fill="#135589">Retiro</tspan>
   </text>
 </svg>
