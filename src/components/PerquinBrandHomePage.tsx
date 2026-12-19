@@ -489,19 +489,19 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           aria-label={isEn ? 'Personal presentation — Perquin De León' : 'Presentación personal — Perquin De León'}
           className="bg-[#071B33] text-white border-b border-[#FFBC32]/30"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
-              <h1 className="font-perquin-editorial text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.1]">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-9 lg:py-11 grid grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center">
+            <div className="col-span-7 sm:col-span-7 lg:col-span-7 space-y-2.5 sm:space-y-4 lg:space-y-5 text-left min-w-0">
+              <h1 className="font-perquin-editorial text-[24px] sm:text-4xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.1]">
                 {isEn ? "I'm Perquin De León." : 'Soy Perquin De León.'}
               </h1>
 
-              <p className="font-perquin-ui text-lg sm:text-xl lg:text-2xl text-slate-200 leading-relaxed max-w-xl">
+              <p className="font-perquin-ui text-sm sm:text-lg lg:text-2xl text-slate-200 leading-snug sm:leading-relaxed max-w-xl">
                 {isEn
                   ? "Let's talk about money, housing and retirement."
                   : 'Hablemos de dinero, vivienda y retiro.'}
               </p>
 
-              <div className="pt-2">
+              <div className="pt-1 sm:pt-2">
                 <a
                   href="#herramientas-perquin"
                   onClick={(e) => {
@@ -510,20 +510,20 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                       .getElementById('herramientas-perquin')
                       ?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFBC32] hover:bg-[#e5a620] text-[#071B33] text-base font-extrabold shadow-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+                  className="min-h-[44px] sm:min-h-[48px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FFBC32] hover:bg-[#e5a620] text-[#071B33] text-xs sm:text-base font-extrabold shadow-sm transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
                 >
-                  <span>{isEn ? 'Discover my story' : 'Conoce mi historia'}</span>
-                  <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span>{isEn ? 'Explore tools' : 'Explorar herramientas'}</span>
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] rounded-2xl overflow-hidden border border-white/15 bg-[#041224] shadow-xl">
+            <div className="col-span-5 sm:col-span-5 lg:col-span-5 flex justify-end">
+              <div className="w-full max-w-[125px] sm:max-w-[230px] lg:max-w-[360px] rounded-2xl overflow-hidden border border-white/15 bg-[#041224] shadow-xl">
                 <img
                   src="/perquin-portrait.webp"
                   alt="Perquin De León"
-                  className="w-full aspect-[4/4.2] object-cover object-top grayscale"
+                  className="w-full aspect-[4/4.3] object-cover object-top grayscale"
                 />
               </div>
             </div>
