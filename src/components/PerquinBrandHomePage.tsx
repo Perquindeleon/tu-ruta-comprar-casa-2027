@@ -232,11 +232,13 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       path: null,
       available: false,
       provisional: true,
-      shortNote: isEn ? 'Coming soon' : 'Próximamente',
+      shortNote: '',
       desc: isEn
         ? 'Social Security, pension, and retirement age, explained step by step.'
         : 'Seguro Social, pensión y edad de retiro, explicado paso a paso.',
-      cta: isEn ? 'Coming soon' : 'Próximamente',
+      cta: isEn
+        ? 'We will announce it here when it opens.'
+        : 'Te avisaremos aquí cuando abra.',
       logo: (
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
           <ShieldCheck className="w-4 h-4 text-[#008F91]" aria-hidden="true" />
@@ -592,31 +594,37 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     <h3 className="text-xl sm:text-2xl font-extrabold text-[#071B33] group-hover:text-[#008F91] transition-colors">
                       {tool.problemTitle}
                     </h3>
-                    <p className="text-sm font-bold text-[#008F91]">
-                      {tool.toolName}
-                    </p>
+                    {tool.id !== 'retiro' && (
+                      <p className="text-sm font-bold text-[#008F91]">
+                        {tool.toolName}
+                      </p>
+                    )}
                     <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
                       {tool.desc}
                     </p>
                   </div>
 
                   <div className="space-y-3 pt-3 border-t border-[#071B33]/10">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-xs font-semibold text-[#486375]">
-                        {tool.shortNote}
-                      </span>
-                      <span
-                        className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors whitespace-nowrap ${
-                          !tool.available
-                            ? 'bg-slate-200 text-slate-700'
-                            : tool.featured
+                    {!tool.available ? (
+                      <p className="text-sm font-semibold text-[#486375]">
+                        {tool.cta}
+                      </p>
+                    ) : (
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span className="text-xs font-semibold text-[#486375]">
+                          {tool.shortNote}
+                        </span>
+                        <span
+                          className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors whitespace-nowrap ${
+                            tool.featured
                               ? 'bg-[#008F91] group-hover:bg-[#071B33] text-white'
                               : 'bg-[#071B33] group-hover:bg-[#008F91] text-white'
-                        }`}
-                      >
-                        {tool.cta}
-                      </span>
-                    </div>
+                          }`}
+                        >
+                          {tool.cta}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </>
               );
