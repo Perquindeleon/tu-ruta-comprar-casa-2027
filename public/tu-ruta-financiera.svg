@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 112" role="img" aria-label="Tu Ruta Financiera">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 112" role="img" aria-label="Tu Ruta Financiera">
   <title>Tu Ruta Financiera</title>
   <!-- Growth bars and golden path emblem -->
-  <g transform="translate(10,8) scale(1.9)">
+  <g transform="translate(4,8) scale(1.85)">
     <rect x="4" y="24" width="11" height="22" rx="2" fill="#006A64"/>
     <rect x="19" y="16" width="11" height="30" rx="2" fill="#071B33"/>
     <rect x="34" y="6" width="11" height="40" rx="2" fill="#006A64"/>
     <path d="M2 44 Q18 40 24 30 T46 18 L48 22 Q28 34 24 44 Z" fill="#FFBC32"/>
   </g>
-  <text x="112" y="72" font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2">
+  <text x="102" y="72" font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="800" letter-spacing="-1.4">
     <tspan fill="#071B33">Tu Ruta </tspan><tspan fill="#006A64">Financiera</tspan>
   </text>
 </svg>
