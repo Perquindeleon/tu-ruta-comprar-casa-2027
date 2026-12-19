@@ -16,6 +16,8 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { Ruta55ShowcaseCarousel } from './Ruta55ShowcaseCarousel';
 import { PerquinWordmark } from './PerquinWordmark';
+import { TuRutaACasaLogo } from './TuRutaACasaLogo';
+import { Ruta55Logo } from '../ruta55/components/Ruta55Logo';
 
 interface PerquinBrandHomePageProps {
   onNavigate: (
@@ -193,69 +195,75 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
     {
       id: 'ruta55',
       badge: isEn ? 'FEATURED · FREE DIRECTORY' : 'DESTACADO · DIRECTORIO GRATUITO',
-      problemTitle: isEn ? 'I want to find benefits' : 'Quiero encontrar ayudas',
+      problemTitle: isEn ? 'Find assistance' : 'Buscar ayudas',
       toolName: isEn ? 'Your Path 55+' : 'Tu Ruta 55+',
       path: '/tu-ruta-55' as const,
+      available: true,
+      provisional: false,
       shortNote: isEn ? 'Shortcut: /55' : 'Acceso corto: /55',
       desc: isEn
         ? 'Discover free assistance programs for food, utilities, healthcare, medications, home repairs, and retirement for adults 55+.'
         : 'Descubre programas gratuitos para alimentos, electricidad, salud, medicamentos, reparaciones y retiro para personas de 55 años o más.',
-      cta: isEn ? 'Find benefits →' : 'Buscar ayudas →',
-      icon: <Compass className="w-6 h-6 text-[#006A64]" aria-hidden="true" />,
+      cta: isEn ? 'Find assistance →' : 'Buscar ayudas →',
+      logo: <Ruta55Logo className="h-9 w-auto" alt={isEn ? 'Your Path 55+' : 'Tu Ruta 55+'} />,
       featured: true,
     },
     {
       id: 'comprar-casa',
-      badge: isEn ? 'YOUR PATH HOME' : 'COMPRA DE VIVIENDA',
-      problemTitle: isEn
-        ? 'I want to calculate my homebuying costs'
-        : 'Quiero calcular cuánto me costaría comprar casa',
-      toolName: isEn
-        ? 'Tu Ruta a Casa'
-        : 'Tu Ruta a Casa',
+      badge: isEn ? 'HOMEBUYING' : 'COMPRA DE VIVIENDA',
+      problemTitle: isEn ? 'Calculate my payment' : 'Calcular mi pago',
+      toolName: 'Tu Ruta a Casa',
       path: '/comprar-casa' as const,
+      available: true,
+      provisional: false,
       shortNote: '/comprar-casa',
       desc: isEn
         ? 'Interactive mortgage calculator, down payment assistance programs in Florida, and builder incentives.'
-        : 'Calculadora hipotecaria interactiva, programas de ayuda para el down payment en Florida e incentivos de constructoras.',
-      cta: isEn ? 'Open calculator →' : 'Abrir calculadora →',
-      icon: <Home className="w-6 h-6 text-[#0C2339]" aria-hidden="true" />,
+        : 'Calculadora hipotecaria interactiva, programas de ayuda para el pago inicial en Florida e incentivos de constructoras.',
+      cta: isEn ? 'Calculate my payment →' : 'Calcular mi pago →',
+      logo: <TuRutaACasaLogo variant="horizontal" className="h-9 sm:h-10 w-auto" />,
+      featured: false,
+    },
+    {
+      id: 'retiro',
+      badge: isEn ? 'IN PREPARATION · PROVISIONAL' : 'EN PREPARACIÓN · PROVISIONAL',
+      problemTitle: isEn ? 'Plan my retirement' : 'Planificar mi retiro',
+      toolName: isEn ? 'Tu Ruta al Retiro (Provisional)' : 'Tu Ruta al Retiro (Provisional)',
+      path: null,
+      available: false,
+      provisional: true,
+      shortNote: isEn ? 'Dedicated section coming soon' : 'Sección independiente próximamente',
+      desc: isEn
+        ? 'Upcoming Social Security & retirement planning guide. Name, logo, and dedicated page are currently in review.'
+        : 'Próxima guía de planificación de retiro y Seguro Social. El nombre, logotipo y sección dedicada están en revisión.',
+      cta: isEn ? 'Coming soon' : 'Próximamente',
+      logo: (
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
+          <ShieldCheck className="w-4 h-4 text-[#008F91]" aria-hidden="true" />
+          <span>{isEn ? 'Tu Ruta al Retiro' : 'Tu Ruta al Retiro'}</span>
+        </span>
+      ),
       featured: false,
     },
     {
       id: 'plan50',
-      badge: isEn ? 'FINANCIAL PLANNING' : 'PLANIFICACIÓN 50+',
-      problemTitle: isEn
-        ? 'I want to know how long my savings would last'
-        : 'Quiero saber cuánto durarían mis ahorros',
-      toolName: isEn
-        ? 'Financial Survival Plan 50+'
-        : 'Plan de Supervivencia Financiera 50+',
+      badge: isEn ? 'SAVINGS · IDENTITY IN REVIEW' : 'AHORROS · IDENTIDAD EN REVISIÓN',
+      problemTitle: isEn ? 'Review my savings' : 'Revisar mis ahorros',
+      toolName: isEn ? 'Tu Ruta Financiera (Plan 50+)' : 'Tu Ruta Financiera (Plan 50+)',
       path: '/plan-financiero-50' as const,
+      available: true,
+      provisional: true,
       shortNote: '/plan-financiero-50',
       desc: isEn
-        ? 'Practical diagnosis and action plan to protect your cash flow, housing, and retirement after age 50.'
-        : 'Diagnóstico práctico y hoja de ruta para proteger tus finanzas, vivienda y flujo de efectivo después de los 50.',
-      cta: isEn ? 'Open Plan 50+ →' : 'Abrir Plan 50+ →',
-      icon: <TrendingUp className="w-6 h-6 text-[#0C2339]" aria-hidden="true" />,
-      featured: false,
-    },
-    {
-      id: 'realtors',
-      badge: isEn ? 'PROFESSIONALS' : 'PROFESIONALES',
-      problemTitle: isEn
-        ? 'I’m a realtor and need a website'
-        : 'Soy realtor y necesito una web',
-      toolName: isEn
-        ? 'Web & Content for Realtors'
-        : 'Web y Contenido para Realtors',
-      path: '/formulario' as const,
-      shortNote: '/formulario',
-      desc: isEn
-        ? 'Professional portal for real estate agents with educational proposals and personalized digital content.'
-        : 'Portal profesional para agentes inmobiliarios con propuestas educativas y contenido personalizado.',
-      cta: isEn ? 'Go to Realtor Portal →' : 'Ir al Portal Realtors →',
-      icon: <Building2 className="w-6 h-6 text-[#0C2339]" aria-hidden="true" />,
+        ? 'Practical diagnosis and action plan to protect your cash flow, housing, and savings after age 50.'
+        : 'Diagnóstico práctico y hoja de ruta para proteger tus finanzas, vivienda y ahorros después de los 50.',
+      cta: isEn ? 'Review my savings →' : 'Revisar mis ahorros →',
+      logo: (
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071B33]/5 text-[#071B33] text-xs font-bold">
+          <TrendingUp className="w-4 h-4 text-[#008F91]" aria-hidden="true" />
+          <span>{isEn ? 'Tu Ruta Financiera' : 'Tu Ruta Financiera'}</span>
+        </span>
+      ),
       featured: false,
     },
   ];
@@ -532,9 +540,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 
         {/* Secondary Location: Featured Tu Ruta 55+ + 3-Step Legible Demo */}
         <section
-          id="herramientas-perquin"
           aria-label={isEn ? 'Featured tools and Your Path 55+' : 'Herramientas destacadas y Tu Ruta 55+'}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-10"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-10"
         >
           <div className="bg-white rounded-3xl border-2 border-[#006A64]/25 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-5">
@@ -668,52 +675,61 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           </div>
         </section>
 
-        {/* Problem-First Tool Cards: "¿Qué necesitas resolver hoy?" */}
+        {/* V3 Fase 03: Four Approved Tools Grid */}
         <section
+          id="herramientas-perquin"
           aria-labelledby="perquin-tools-heading"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-6"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-10 space-y-6"
         >
           <div className="space-y-1">
             <h2
               id="perquin-tools-heading"
-              className="text-2xl sm:text-3xl font-extrabold text-[#0C2339]"
+              className="text-2xl sm:text-3xl font-extrabold text-[#071B33]"
             >
-              {isEn ? 'What do you need to solve today?' : '¿Qué necesitas resolver hoy?'}
+              {isEn ? 'Four clear paths for your next step' : 'Cuatro rutas claras para tu próximo paso'}
             </h2>
             <p className="text-sm sm:text-base text-[#486375]">
               {isEn
-                ? 'Choose your goal to go directly to the right free tool.'
-                : 'Elige tu objetivo para ir directamente a la herramienta adecuada.'}
+                ? 'Choose your goal to open the right free tool.'
+                : 'Elige tu objetivo para abrir la herramienta gratuita adecuada.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {tools.map((tool) => {
-              const cardClassName = `group rounded-3xl p-6 flex flex-col justify-between gap-5 border-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24] ${
+              const cardClassName = `group rounded-3xl p-6 flex flex-col justify-between gap-5 border-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFBC32] ${
                 tool.featured
-                  ? 'bg-white border-[#F4AB24] shadow-md hover:shadow-lg'
-                  : 'bg-white border-[#0C2339]/12 shadow-xs hover:border-[#006A64] hover:shadow-md'
+                  ? 'bg-white border-[#FFBC32] shadow-md hover:shadow-lg'
+                  : tool.available
+                    ? 'bg-white border-[#071B33]/12 shadow-xs hover:border-[#008F91] hover:shadow-md'
+                    : 'bg-slate-50/90 border-[#071B33]/10 shadow-xs'
               }`;
 
               const cardContent = (
                 <>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-extrabold ${
                           tool.featured
-                            ? 'bg-[#F4AB24]/25 text-[#0C2339]'
-                            : 'bg-[#E8F4F1] text-[#006A64]'
+                            ? 'bg-[#FFBC32]/25 text-[#071B33]'
+                            : tool.provisional
+                              ? 'bg-slate-200/80 text-slate-700'
+                              : 'bg-[#E8F4F1] text-[#008F91]'
                         }`}
                       >
                         {tool.badge}
                       </span>
-                      {tool.icon}
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C2339] group-hover:text-[#006A64] transition-colors">
+
+                    <div className="min-h-[42px] flex items-center">
+                      {tool.logo}
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#071B33] group-hover:text-[#008F91] transition-colors">
                       {tool.problemTitle}
                     </h3>
-                    <p className="text-sm font-extrabold text-[#006A64]">
+                    <p className="text-sm font-bold text-[#008F91]">
                       {tool.toolName}
                     </p>
                     <p className="text-sm sm:text-base text-[#486375] leading-relaxed">
@@ -721,115 +737,28 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                     </p>
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-[#0C2339]/10">
-                    {tool.id === 'realtors' && (
-                      <div className="rounded-xl bg-[#FAFBF8] border border-[#0C2339]/15 p-3 space-y-2">
-                        <p className="text-xs font-extrabold text-[#0C2339]">
-                          {isEn ? 'Realtor updates & alerts (2 fields)' : 'Alertas para Realtors (2 campos)'}
-                        </p>
-                        <p className="text-[11px] text-[#486375]">
-                          {isEn
-                            ? 'Receive updates on Realtor web/content openings. '
-                            : 'Recibe avisos de disponibilidad para web y contenido. '}
-                          <a
-                            href="/privacidad"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              onNavigate('/privacidad');
-                            }}
-                            className="font-bold text-[#006A64] underline"
-                          >
-                            {isEn ? 'Privacy' : 'Privacidad'}
-                          </a>
-                        </p>
-                        {realtorAlertSent ? (
-                          <p role="status" className="text-xs font-bold text-[#006A64]">
-                            {isEn
-                              ? '✓ Alert request received and pending delivery. We will notify you once the dispatch channel is enabled.'
-                              : '✓ Solicitud recibida y pendiente de entrega. Te avisaremos al activar el canal de envío.'}
-                          </p>
-                        ) : (
-                          <>
-                            <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row gap-2">
-                              <input
-                                type="text"
-                                required
-                                aria-label={isEn ? 'Your name' : 'Tu nombre'}
-                                value={realtorName}
-                                onChange={(e) => {
-                                  setRealtorName(e.target.value);
-                                  if (realtorError) setRealtorError(null);
-                                }}
-                                placeholder={isEn ? 'Name' : 'Nombre'}
-                                className="min-h-[44px] px-2.5 py-2 rounded-lg border border-[#0C2339]/20 bg-white text-xs sm:text-sm text-[#0C2339] flex-1"
-                              />
-                              <input
-                                type="text"
-                                required
-                                aria-label={isEn ? 'Email or phone' : 'Correo o teléfono'}
-                                value={realtorContact}
-                                onChange={(e) => {
-                                  setRealtorContact(e.target.value);
-                                  if (realtorError) setRealtorError(null);
-                                }}
-                                placeholder={isEn ? 'Email or phone' : 'Correo o teléfono'}
-                                className="min-h-[44px] px-2.5 py-2 rounded-lg border border-[#0C2339]/20 bg-white text-xs sm:text-sm text-[#0C2339] flex-1"
-                              />
-                              <button
-                                type="submit"
-                                disabled={realtorSubmitting}
-                                className="min-h-[44px] px-3 py-2 rounded-lg bg-[#006A64] text-white text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
-                              >
-                                {realtorSubmitting
-                                  ? isEn ? 'Saving…' : 'Enviando…'
-                                  : isEn ? 'Request alerts' : 'Solicitar alertas'}
-                              </button>
-                            </form>
-                            {realtorError && (
-                              <p role="alert" className="text-[11px] font-bold text-rose-700">
-                                {realtorError}
-                              </p>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    )}
-                    <div className="flex items-center justify-between gap-3">
+                  <div className="space-y-3 pt-3 border-t border-[#071B33]/10">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                       <span className="text-xs font-semibold text-[#486375]">
-                        {tool.id === 'realtors'
-                          ? isEn
-                            ? 'Full questionnaire (qualified only)'
-                            : 'Cuestionario largo (solo calificados)'
-                          : tool.shortNote}
+                        {tool.shortNote}
                       </span>
-                      {tool.id === 'realtors' ? (
-                        <a
-                          href={tool.path}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onNavigate(tool.path);
-                          }}
-                          className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors bg-[#0C2339] hover:bg-[#006A64] text-white"
-                        >
-                          {tool.cta}
-                        </a>
-                      ) : (
-                        <span
-                          className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors ${
-                            tool.featured
-                              ? 'bg-[#006A64] group-hover:bg-[#0C2339] text-white'
-                              : 'bg-[#0C2339] group-hover:bg-[#006A64] text-white'
-                          }`}
-                        >
-                          {tool.cta}
-                        </span>
-                      )}
+                      <span
+                        className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold transition-colors whitespace-nowrap ${
+                          !tool.available
+                            ? 'bg-slate-200 text-slate-700'
+                            : tool.featured
+                              ? 'bg-[#008F91] group-hover:bg-[#071B33] text-white'
+                              : 'bg-[#071B33] group-hover:bg-[#008F91] text-white'
+                        }`}
+                      >
+                        {tool.cta}
+                      </span>
                     </div>
                   </div>
                 </>
               );
 
-              if (tool.id === 'realtors') {
+              if (!tool.available || !tool.path) {
                 return (
                   <article key={tool.id} className={cardClassName}>
                     {cardContent}
@@ -837,13 +766,14 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 );
               }
 
+              const targetPath = tool.path;
               return (
                 <a
                   key={tool.id}
-                  href={tool.path}
+                  href={targetPath}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(tool.path);
+                    onNavigate(targetPath);
                   }}
                   className={cardClassName}
                 >
@@ -852,6 +782,97 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               );
             })}
           </div>
+
+          {/* Secondary Professional Area: Servicios para Realtors (kept outside the 4 main tools) */}
+          <article className="rounded-3xl bg-white border-2 border-[#071B33]/12 p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#008F91] text-xs font-extrabold">
+                <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isEn ? 'SECONDARY SECTION · PROFESSIONALS' : 'SECCIÓN SECUNDARIA · PROFESIONALES'}</span>
+              </div>
+              <h3 className="text-xl font-extrabold text-[#071B33]">
+                {isEn ? 'Realtor Services & Alerts' : 'Servicios y Alertas para Realtors'}
+              </h3>
+              <p className="text-sm text-[#486375]">
+                {isEn
+                  ? 'Professional portal for real estate agents with educational proposals and digital content. '
+                  : 'Portal profesional para agentes inmobiliarios con propuestas educativas y contenido personalizado. '}
+                <a
+                  href="/privacidad"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/privacidad');
+                  }}
+                  className="font-bold text-[#008F91] underline"
+                >
+                  {isEn ? 'Privacy' : 'Privacidad'}
+                </a>
+              </p>
+            </div>
+
+            <div className="w-full lg:w-auto space-y-3">
+              {realtorAlertSent ? (
+                <p role="status" className="text-xs font-bold text-[#008F91]">
+                  {isEn
+                    ? '✓ Alert request received and pending delivery. We will notify you once the dispatch channel is enabled.'
+                    : '✓ Solicitud recibida y pendiente de entrega. Te avisaremos al activar el canal de envío.'}
+                </p>
+              ) : (
+                <form onSubmit={handleRealtorAlertSubmit} className="flex flex-col sm:flex-row flex-wrap gap-2">
+                  <input
+                    type="text"
+                    required
+                    aria-label={isEn ? 'Your name' : 'Tu nombre'}
+                    value={realtorName}
+                    onChange={(e) => {
+                      setRealtorName(e.target.value);
+                      if (realtorError) setRealtorError(null);
+                    }}
+                    placeholder={isEn ? 'Name' : 'Nombre'}
+                    className="min-h-[44px] min-w-0 px-3 py-2 rounded-lg border border-[#071B33]/20 bg-white text-xs sm:text-sm text-[#071B33] flex-1"
+                  />
+                  <input
+                    type="text"
+                    required
+                    aria-label={isEn ? 'Email or phone' : 'Correo o teléfono'}
+                    value={realtorContact}
+                    onChange={(e) => {
+                      setRealtorContact(e.target.value);
+                      if (realtorError) setRealtorError(null);
+                    }}
+                    placeholder={isEn ? 'Email or phone' : 'Correo o teléfono'}
+                    className="min-h-[44px] min-w-0 px-3 py-2 rounded-lg border border-[#071B33]/20 bg-white text-xs sm:text-sm text-[#071B33] flex-1"
+                  />
+                  <button
+                    type="submit"
+                    disabled={realtorSubmitting}
+                    className="min-h-[44px] px-4 py-2 rounded-lg bg-[#008F91] hover:bg-[#071B33] text-white text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap disabled:opacity-60"
+                  >
+                    {realtorSubmitting
+                      ? isEn ? 'Saving…' : 'Enviando…'
+                      : isEn ? 'Request alerts' : 'Solicitar alertas'}
+                  </button>
+                </form>
+              )}
+              {realtorError && (
+                <p role="alert" className="text-[11px] font-bold text-rose-700">
+                  {realtorError}
+                </p>
+              )}
+              <div className="flex justify-end">
+                <a
+                  href="/formulario"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/formulario');
+                  }}
+                  className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl text-sm font-extrabold bg-[#071B33] hover:bg-[#008F91] text-white"
+                >
+                  {isEn ? 'Go to Realtor Portal →' : 'Ir al Portal Realtors →'}
+                </a>
+              </div>
+            </div>
+          </article>
         </section>
 
         {/* Voluntary On-Click Launch Video Section (no rental claims) */}
