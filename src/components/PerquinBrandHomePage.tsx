@@ -484,8 +484,58 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
       </header>
 
       <main className="flex-1">
-        {/* Hero Featuring Tu Ruta 55+ + 3-Step Legible Demo */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10">
+        {/* V3 Fase 02: Personal Brand Hero (#071B33, Playfair Display, Original B&W Portrait) */}
+        <section
+          aria-label={isEn ? 'Personal presentation — Perquin De León' : 'Presentación personal — Perquin De León'}
+          className="bg-[#071B33] text-white border-b border-[#FFBC32]/30"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
+              <h1 className="font-perquin-editorial text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.1]">
+                {isEn ? "I'm Perquin De León." : 'Soy Perquin De León.'}
+              </h1>
+
+              <p className="font-perquin-ui text-lg sm:text-xl lg:text-2xl text-slate-200 leading-relaxed max-w-xl">
+                {isEn
+                  ? "Let's talk about money, housing and retirement."
+                  : 'Hablemos de dinero, vivienda y retiro.'}
+              </p>
+
+              <div className="pt-2">
+                <a
+                  href="#herramientas-perquin"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById('herramientas-perquin')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFBC32] hover:bg-[#e5a620] text-[#071B33] text-base font-extrabold shadow-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+                >
+                  <span>{isEn ? 'Discover my story' : 'Conoce mi historia'}</span>
+                  <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] rounded-2xl overflow-hidden border border-white/15 bg-[#041224] shadow-xl">
+                <img
+                  src="/perquin-portrait.webp"
+                  alt="Perquin De León"
+                  className="w-full aspect-[4/4.2] object-cover object-top grayscale"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Secondary Location: Featured Tu Ruta 55+ + 3-Step Legible Demo */}
+        <section
+          id="herramientas-perquin"
+          aria-label={isEn ? 'Featured tools and Your Path 55+' : 'Herramientas destacadas y Tu Ruta 55+'}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-10"
+        >
           <div className="bg-white rounded-3xl border-2 border-[#006A64]/25 p-5 sm:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4F1] text-[#006A64] text-xs font-extrabold uppercase tracking-wider">
@@ -497,11 +547,11 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0C2339] tracking-tight leading-[1.12]">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0C2339] tracking-tight leading-[1.15]">
                 {isEn
                   ? 'Clear tools to protect your home, finances, and benefits.'
                   : 'Herramientas claras para proteger tu hogar, tus finanzas y tus ayudas.'}
-              </h1>
+              </h2>
 
               <p className="text-base sm:text-lg text-[#486375] leading-relaxed max-w-2xl">
                 {isEn
