@@ -3,14 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --perquin-navy: #071B33;
+    --perquin-gold: #FFBC32;
+    --perquin-teal: #008F91;
+    --perquin-white: #FFFFFF;
+  }
+
   html {
     scroll-behavior: smooth;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
   body {
-    @apply bg-slate-50 text-slate-800 antialiased selection:bg-[#C7E7A4] selection:text-[#102C46];
+    @apply bg-slate-50 text-slate-800 antialiased selection:bg-[#C7E7A4] selection:text-[#071B33];
   }
+}
+
+.font-perquin-brand {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+.font-perquin-editorial {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.font-perquin-ui {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Custom scrollbar */

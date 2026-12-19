@@ -634,6 +634,7 @@ const AppRouter: React.FC = () => {
     targetPath:
       | '/'
       | '/comprar-casa'
+      | '/incentivos-florida'
       | '/formulario'
       | '/privacidad'
       | '/plan-financiero-50'
