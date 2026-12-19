@@ -444,4 +444,112 @@ describe('Florida Builders Data & Expiration Logic', () => {
     expect(resDup.status).toBe(200);
     expect(interests.size).toBe(1);
   });
+
+  it('strips PR/PAN/ADSEF and NC sources from SNAP in production/sim_prod mode while keeping FL clean', async () => {
+    const { normalizeRuta55PayloadWithDiagnostics } = await import('../../functions/lib/ruta55/normalizer');
+
+    const payload = {
+      Programs: [
+        {
+          program_id: 'SNAP',
+          category_es: 'Alimentación',
+          name_official: 'Supplemental Nutrition Assistance Program',
+          friendly_title_es: 'Ayuda para comprar alimentos',
+          friendly_title_en: 'Help buying groceries',
+          summary_es: 'En Florida, SNAP ayuda a comprar alimentos con EBT.',
+          summary_en: 'In Florida, SNAP helps buy food with EBT.',
+          first_step_es: 'Selecciona tu jurisdicción.',
+          first_step_en: 'Choose your jurisdiction.',
+          start_url: 'https://www.usa.gov/food-stamps',
+          contact: 'Florida DCF 850-300-4323 · Puerto Rico ADSEF 311',
+          source_ids: 'snapa flsnap fllaw pan pan2 mig6-pan-digital smi',
+          review_status: 'APROBADO_CON_OBSERVACIONES',
+          public_observation_es: 'Esta ficha es solo para Florida. Solicita en MyACCESS.',
+          public_observation_en: 'This listing is for Florida only. Apply through MyACCESS.',
+          checked_on: '2026-12-13',
+        },
+      ],
+      Locations: [
+        {
+          program_id: 'SNAP',
+          jurisdiction: 'FL',
+          area_or_agency: 'DCF Florida',
+          scope: 'REFERENCIA_LOCAL',
+          applications: 'SOLICITUD_CONTINUA',
+          guidance_es: 'Solicita ayuda alimentaria en MyACCESS.',
+          guidance_en: 'Apply for food assistance through MyACCESS.',
+          route_url: 'https://myaccess.myflfamilies.com/ApplyForBenefits/ABOVR',
+          contact: 'DCF 850-300-4323',
+          checked_on: '2026-12-14',
+        },
+        {
+          program_id: 'SNAP',
+          jurisdiction: 'PR',
+          area_or_agency: 'ADSEF',
+          scope: 'REFERENCIA_LOCAL',
+          applications: 'SOLICITUD_CONTINUA',
+          guidance_es: 'Solicita PAN en ADSEF Digital.',
+          guidance_en: 'Apply for NAP in ADSEF Digital.',
+          route_url: 'https://serviciosenlinea.adsef.pr.gov/',
+          contact: '311',
+          checked_on: '2026-12-14',
+        },
+      ],
+      Eligibility: [
+        {
+          program_id: 'SNAP',
+          age_guide: 'Sin edad mínima general',
+          criteria_es: 'Florida cuenta ingresos brutos/netos. Puerto Rico aplica su reglamento PAN.',
+          criteria_en: 'Florida applies gross/net standards. Puerto Rico uses its PAN regulation.',
+          prepare_es: 'Identidad e ingresos.',
+          prepare_en: 'Proof of identity and income.',
+        },
+      ],
+      Funding: [
+        {
+          program_id: 'SNAP',
+          benefit_type: 'Compra de alimentos con tarjeta EBT',
+          value_frequency_es: 'Se carga mensualmente. FY2027 máximo $306. Puerto Rico usa PAN y su propia tabla.',
+          value_frequency_en: 'Loaded monthly. FY2027 one-person maximum $306. Puerto Rico uses PAN and its own table.',
+          responsible: 'USDA; DCF en Florida; ADSEF administra PAN territorial',
+          applications: 'SOLICITUD_CONTINUA_FL',
+          funds_or_slots: 'NO_APLICA_CUPOS_FL',
+        },
+      ],
+      Organizations: [
+        {
+          program_id: 'SNAP',
+          responsible: 'USDA · FNS',
+          contact_point: 'Florida DCF / Puerto Rico ADSEF',
+          phone_or_route: 'FL 850-300-4323 / PR 311',
+          start_url: 'https://www.usa.gov/food-stamps',
+          spanish_phone: 'FL 850-300-4323 · pedir español; PR 311',
+        },
+      ],
+      Sources: [
+        { source_id: 'snapa', publisher_domain: 'usa.gov', source_url: 'https://www.usa.gov/food-stamps', title: 'USAGov' },
+        { source_id: 'flsnap', publisher_domain: 'myflfamilies.com', source_url: 'https://www.myflfamilies.com/snap', title: 'Florida DCF' },
+        { source_id: 'pan', publisher_domain: 'serviciosenlinea.adsef.pr.gov', source_url: 'https://serviciosenlinea.adsef.pr.gov/', title: 'ADSEF' },
+        { source_id: 'smi', publisher_domain: 'ncdhhs.gov', source_url: 'https://www.ncdhhs.gov/snap', title: 'NCDHHS' },
+      ],
+      Program_Guides: [],
+      Territorial_Release_Rules: [
+        {
+          program_id: 'SNAP',
+          public_release_enabled: 'true',
+          allowed_jurisdictions: 'FL',
+          allowed_guide_variants: 'SNAP_FL',
+          local_area_only: 'false',
+        },
+      ],
+    };
+
+    const res = normalizeRuta55PayloadWithDiagnostics(payload, 'production');
+    const snap = res.programs.find((p) => p.programId === 'SNAP');
+    expect(snap).toBeDefined();
+    const serialized = JSON.stringify(snap);
+    expect(serialized).not.toMatch(/\bPAN\b|\bADSEF\b|Puerto Rico|ncdhhs\.gov|adsef\.pr\.gov|PR 311/);
+    expect(snap!.locations.map((l) => l.jurisdiction)).toEqual(['FL']);
+    expect(snap!.sources.map((s) => s.sourceId)).toEqual(['snapa', 'flsnap']);
+  });
 });
