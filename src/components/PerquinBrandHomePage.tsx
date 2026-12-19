@@ -185,8 +185,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 
   React.useEffect(() => {
     document.title = isEn
-      ? 'Perquin de León | Your Path 55+, Homebuying 2027 & Financial Plan 50+'
-      : 'Perquin de León | Tu Ruta 55+, Comprar Casa y Plan Financiero 50+';
+      ? 'Perquin de León | Your Path 55+, Tu Ruta a Casa & Financial Plan 50+'
+      : 'Perquin de León | Tu Ruta 55+, Tu Ruta a Casa y Plan Financiero 50+';
   }, [isEn]);
 
   const tools = [
@@ -206,13 +206,13 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
     },
     {
       id: 'comprar-casa',
-      badge: isEn ? 'HOMEBUYING 2027' : 'COMPRA DE VIVIENDA',
+      badge: isEn ? 'YOUR PATH HOME' : 'COMPRA DE VIVIENDA',
       problemTitle: isEn
         ? 'I want to calculate my homebuying costs'
         : 'Quiero calcular cuánto me costaría comprar casa',
       toolName: isEn
-        ? 'Your Path to Buying a Home in 2027'
-        : 'Tu Ruta para Comprar Casa en 2027',
+        ? 'Tu Ruta a Casa'
+        : 'Tu Ruta a Casa',
       path: '/comprar-casa' as const,
       shortNote: '/comprar-casa',
       desc: isEn
@@ -285,12 +285,13 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
           >
             <a
               href="/"
+              aria-current="page"
               onClick={(e) => {
                 e.preventDefault();
                 setMoreMenuOpen(false);
                 onNavigate('/');
               }}
-              className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-xl hover:bg-[#071B33]/5 text-[#071B33] text-sm font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBC32]"
+              className="min-h-[44px] inline-flex items-center px-3 py-2 border-b-2 border-[#FFBC32] text-[#071B33] text-sm font-bold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBC32]"
             >
               {isEn ? 'Home' : 'Inicio'}
             </a>
@@ -301,7 +302,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 setMoreMenuOpen(false);
                 onNavigate('/tu-ruta-55');
               }}
-              className="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-xl bg-[#FFBC32] text-[#071B33] text-sm font-extrabold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#071B33]"
+              className="min-h-[44px] inline-flex items-center px-3 py-2 rounded-xl hover:bg-[#071B33]/5 text-[#071B33] text-sm font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBC32]"
             >
               {isEn ? 'Your Path 55+' : 'Tu Ruta 55+'}
             </a>
@@ -441,25 +442,26 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
             className="lg:hidden border-t border-[#071B33]/15 bg-white px-4 py-3 space-y-1.5 shadow-md"
           >
             {[
-              { path: '/' as const, label: isEn ? 'Home' : 'Inicio', highlight: false },
-              { path: '/tu-ruta-55' as const, label: isEn ? 'Your Path 55+' : 'Tu Ruta 55+', highlight: true },
-              { path: '/comprar-casa' as const, label: isEn ? 'Homebuying' : 'Comprar Casa', highlight: false },
-              { path: '/plan-financiero-50' as const, label: isEn ? 'Plan 50+' : 'Plan 50+', highlight: false },
-              { path: '/formulario' as const, label: isEn ? 'Realtor Services' : 'Servicios para Realtors', highlight: false },
-              { path: '/incentivos-florida' as const, label: isEn ? 'Florida Incentives' : 'Incentivos de Florida', highlight: false },
-              { path: '/privacidad' as const, label: isEn ? 'Privacy & Terms' : 'Privacidad y Términos', highlight: false },
+              { path: '/' as const, label: isEn ? 'Home' : 'Inicio', active: true },
+              { path: '/tu-ruta-55' as const, label: isEn ? 'Your Path 55+' : 'Tu Ruta 55+', active: false },
+              { path: '/comprar-casa' as const, label: isEn ? 'Homebuying' : 'Comprar Casa', active: false },
+              { path: '/plan-financiero-50' as const, label: isEn ? 'Plan 50+' : 'Plan 50+', active: false },
+              { path: '/formulario' as const, label: isEn ? 'Realtor Services' : 'Servicios para Realtors', active: false },
+              { path: '/incentivos-florida' as const, label: isEn ? 'Florida Incentives' : 'Incentivos de Florida', active: false },
+              { path: '/privacidad' as const, label: isEn ? 'Privacy & Terms' : 'Privacidad y Términos', active: false },
             ].map((item) => (
               <a
                 key={item.path}
                 href={item.path}
+                aria-current={item.active ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   setMobileMenuOpen(false);
                   onNavigate(item.path);
                 }}
                 className={`min-h-[44px] w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-base font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBC32] ${
-                  item.highlight
-                    ? 'bg-[#FFBC32]/25 text-[#071B33] border border-[#FFBC32]'
+                  item.active
+                    ? 'bg-[#071B33]/5 text-[#071B33] border-l-4 border-[#FFBC32]'
                     : 'text-[#071B33] hover:bg-[#071B33]/5'
                 }`}
               >
@@ -530,7 +532,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                   className="min-h-[52px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-[#0C2339]/20 bg-white hover:bg-[#FAFBF8] text-[#0C2339] text-base font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AB24]"
                 >
                   <span>
-                    {isEn ? 'Homebuying 2027' : 'Comprar Casa 2027'}
+                    {isEn ? 'Tu Ruta a Casa' : 'Tu Ruta a Casa'}
                   </span>
                 </a>
               </div>

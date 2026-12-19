@@ -224,7 +224,7 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
       </div>
 
       {/* Navigation Controls: Anterior / Dots / Siguiente + Main CTA Buscar ayudas */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex items-center justify-between sm:justify-start gap-2">
           <button
             type="button"
@@ -277,7 +277,7 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
             e.preventDefault();
             onOpenRuta55();
           }}
-          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-sm sm:text-base font-extrabold shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F4AB24] hover:bg-[#e59b12] text-[#0C2339] text-sm sm:text-base font-extrabold shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
           <span>{isEn ? 'Find benefits' : 'Buscar ayudas'}</span>

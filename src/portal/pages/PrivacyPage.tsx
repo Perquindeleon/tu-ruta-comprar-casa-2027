@@ -69,7 +69,7 @@ export const PrivacyPage: React.FC = () => {
               {isEn ? 'Your Path 55+' : 'Tu Ruta 55+'}
             </a>
             <a href="/comprar-casa" className="px-3 py-2 rounded-xl hover:bg-white text-[#0C2339]">
-              {isEn ? 'Homebuying 2027' : 'Comprar Casa'}
+              {isEn ? 'Homebuying' : 'Comprar Casa'}
             </a>
             <a href="/plan-financiero-50" className="px-3 py-2 rounded-xl hover:bg-white text-[#0C2339]">
               Plan 50+
@@ -103,8 +103,8 @@ export const PrivacyPage: React.FC = () => {
             </h1>
             <p className="text-sm sm:text-base text-white/90 leading-relaxed">
               {isEn
-                ? 'Clear explanation of data handling across the home page (/), Your Path 55+ (/tu-ruta-55, /55), Homebuying 2027 (/comprar-casa, /incentivos-florida), Financial Plan 50+ (/plan-financiero-50), and the Realtors Portal (/formulario).'
-                : 'Descripción clara del manejo de datos en la portada (/), Tu Ruta 55+ (/tu-ruta-55 y /55), Comprar Casa 2027 (/comprar-casa e /incentivos-florida), Plan 50+ (/plan-financiero-50) y el Portal para Realtors (/formulario).'}
+                ? 'Clear explanation of data handling across the home page (/), Your Path 55+ (/tu-ruta-55, /55), Tu Ruta a Casa (/comprar-casa, /incentivos-florida), Financial Plan 50+ (/plan-financiero-50), and the Realtors Portal (/formulario).'
+                : 'Descripción clara del manejo de datos en la portada (/), Tu Ruta 55+ (/tu-ruta-55 y /55), Tu Ruta a Casa (/comprar-casa e /incentivos-florida), Plan 50+ (/plan-financiero-50) y el Portal para Realtors (/formulario).'}
             </p>
           </div>
         </section>
@@ -121,11 +121,11 @@ export const PrivacyPage: React.FC = () => {
                 </strong>{' '}
                 {isEn ? (
                   <>
-                    <code>perquindeleon.com</code> is an independent educational platform (not affiliated with or endorsed by any government agency). Browsing <strong>Your Path 55+</strong>, <strong>Homebuying 2027</strong>, and <strong>Plan 50+</strong> is 100% free, requires no registration, and saves your calculations/favorites locally on your device. Only voluntary requests (the free 55+ guide or realtor alerts on <code>/</code>, and the professional questionnaire on <code>/formulario</code>) transmit the contact details you submit to our server.
+                    <code>perquindeleon.com</code> is an independent educational platform (not affiliated with or endorsed by any government agency). Browsing <strong>Your Path 55+</strong>, <strong>Tu Ruta a Casa</strong>, and <strong>Plan 50+</strong> is 100% free, requires no registration, and saves your calculations/favorites locally on your device. Only voluntary requests (the free 55+ guide or realtor alerts on <code>/</code>, and the professional questionnaire on <code>/formulario</code>) transmit the contact details you submit to our server.
                   </>
                 ) : (
                   <>
-                    <code>perquindeleon.com</code> es una plataforma educativa independiente (no afiliada ni respaldada por organismos gubernamentales). Consultar <strong>Tu Ruta 55+</strong>, <strong>Comprar Casa 2027</strong> y <strong>Plan 50+</strong> es gratuito, sin registro obligatorio y guarda tus cálculos o favoritos localmente en tu dispositivo. Únicamente las solicitudes voluntarias (guía 55+ o alertas para realtors en <code>/</code> cuando el canal está activo, y el cuestionario profesional en <code>/formulario</code>) transmiten al servidor los datos de contacto que envías.
+                    <code>perquindeleon.com</code> es una plataforma educativa independiente (no afiliada ni respaldada por organismos gubernamentales). Consultar <strong>Tu Ruta 55+</strong>, <strong>Tu Ruta a Casa</strong> y <strong>Plan 50+</strong> es gratuito, sin registro obligatorio y guarda tus cálculos o favoritos localmente en tu dispositivo. Únicamente las solicitudes voluntarias (guía 55+ o alertas para realtors en <code>/</code> cuando el canal está activo, y el cuestionario profesional en <code>/formulario</code>) transmiten al servidor los datos de contacto que envías.
                   </>
                 )}
               </p>
@@ -143,7 +143,7 @@ export const PrivacyPage: React.FC = () => {
                     : 'Directorio bilingüe para explorar ayudas de alimentos, electricidad, vivienda, salud, medicamentos y retiro. Tus filtros, listas de documentos y programas guardados en Mi Ruta permanecen únicamente en el localStorage de tu navegador.'}
                 </li>
                 <li>
-                  <strong>{isEn ? 'Homebuying 2027 (/comprar-casa & /incentivos-florida):' : 'Comprar Casa 2027 (/comprar-casa e /incentivos-florida):'}</strong>{' '}
+                  <strong>{isEn ? 'Tu Ruta a Casa (/comprar-casa & /incentivos-florida):' : 'Tu Ruta a Casa (/comprar-casa e /incentivos-florida):'}</strong>{' '}
                   {isEn
                     ? 'Mortgage calculator, readiness diagnostic, and Florida builder incentives guide. Simulations are saved locally and PDFs are generated in your browser.'
                     : 'Calculadora hipotecaria, diagnóstico y guía de incentivos en Florida. Tus simulaciones se guardan localmente y el PDF se genera en tu navegador.'}
