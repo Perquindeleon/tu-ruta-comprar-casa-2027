@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ClipboardList, Menu, ShieldCheck, X } from 'lucide-react';
 
 export interface PortalLayoutProps {
@@ -22,6 +22,19 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
     () => typeof document !== 'undefined' && document.documentElement.lang === 'en'
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setIsEn(document.documentElement.lang === 'en');
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ lang?: 'es' | 'en' }>).detail;
+      if (detail?.lang) {
+        setIsEn(detail.lang === 'en');
+      }
+    };
+    window.addEventListener('portal-lang-change', handler);
+    return () => window.removeEventListener('portal-lang-change', handler);
+  }, []);
 
   const handleTogglePortalLang = () => {
     const nextEn = !isEn;
@@ -200,9 +213,13 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               PL
             </div>
             <div>
-              <p className="font-bold text-white">Perquin — Web y Contenido</p>
+              <p className="font-bold text-white">
+                {isEn ? 'Perquin — Web & Content' : 'Perquin — Web y Contenido'}
+              </p>
               <p className="text-xs text-slate-300">
-                Propuestas digitales y producción de contenido para profesionales inmobiliarios
+                {isEn
+                  ? 'Digital proposals and content production for real estate professionals'
+                  : 'Propuestas digitales y producción de contenido para profesionales inmobiliarios'}
               </p>
             </div>
           </div>
@@ -212,19 +229,19 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               href="/formulario"
               className="inline-flex items-center min-h-[44px] px-2 text-slate-200 hover:text-[#C7E7A4] hover:underline"
             >
-              Cuestionario
+              {isEn ? 'Questionnaire' : 'Cuestionario'}
             </a>
             <a
               href="/privacidad"
               className="inline-flex items-center min-h-[44px] px-2 text-slate-200 hover:text-[#C7E7A4] hover:underline"
             >
-              Privacidad
+              {isEn ? 'Privacy' : 'Privacidad'}
             </a>
             <a
               href="/comprar-casa"
               className="inline-flex items-center min-h-[44px] px-2 text-[#C7E7A4] hover:text-white hover:underline"
             >
-              Ir a la guía de compradores
+              {isEn ? 'Go to buyer guide' : 'Ir a la guía de compradores'}
             </a>
           </div>
         </div>

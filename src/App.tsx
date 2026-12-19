@@ -584,9 +584,22 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
 };
 
 const AppRouter: React.FC = () => {
+  const { setLang } = useLanguage();
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ lang?: 'es' | 'en' }>).detail;
+      if (detail?.lang === 'es' || detail?.lang === 'en') {
+        setLang(detail.lang);
+      }
+    };
+    window.addEventListener('portal-lang-change', handler);
+    return () => window.removeEventListener('portal-lang-change', handler);
+  }, [setLang]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

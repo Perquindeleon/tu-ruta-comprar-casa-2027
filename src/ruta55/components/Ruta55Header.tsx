@@ -96,7 +96,10 @@ export const Ruta55Header: React.FC<Ruta55HeaderProps> = ({
   const isEn = t.nav.home === 'Home';
 
   return (
-    <header className="ruta55-no-print bg-[#FAFBF8] border-b border-[#0C2339]/15 sticky top-0 z-40">
+    <header
+      style={{ fontSize: '16px' }}
+      className="ruta55-no-print bg-[#FAFBF8] border-b border-[#0C2339]/15 sticky top-0 z-40 max-w-full overflow-x-clip"
+    >
       <a
         href="#ruta55-main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0C2339] focus:text-white focus:rounded-lg focus:font-bold"
