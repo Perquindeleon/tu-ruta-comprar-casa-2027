@@ -272,7 +272,7 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
 
     // Updated PrivacyPage describes the new homepage and all tools accurately
     const privacyHtml = renderToStaticMarkup(React.createElement(PrivacyPage));
-    expect(privacyHtml).toContain('Portada principal');
+    expect(privacyHtml).toContain('portada (/)');
     expect(privacyHtml).toContain('Tu Ruta 55+');
     expect(privacyHtml).toContain('/tu-ruta-55');
     expect(privacyHtml).toContain('/55');
