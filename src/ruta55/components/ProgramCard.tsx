@@ -29,7 +29,7 @@ import {
   humanizeFrequencyShort,
   humanizeInternalText,
 } from '../utils/humanizeCodes';
-import { getJurisdictionAdaptedProgram } from '../utils/programTitles';
+import { programForJurisdiction, getJurisdictionAdaptedProgram } from '../utils/programTitles';
 import { buildCleanProgramShareUrl } from '../utils/share';
 import { CategoryIcon } from './CategoryIcon';
 import { GlossaryText } from './GlossaryText';
@@ -61,7 +61,7 @@ const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
 };
 
 export const ProgramCard: React.FC<ProgramCardProps> = ({
-  program,
+  program: original,
   t,
   lang,
   selectedJurisdiction = '',
@@ -78,6 +78,7 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
 }) => {
   const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const program = original && programForJurisdiction(original, selectedJurisdiction);
   const isEn = lang === 'en';
 
   const categoryDef = RUTA55_CATEGORIES.find(
@@ -89,7 +90,7 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
       : categoryDef.labelEs
     : program.categoryEs;
 
-  const adapted = getJurisdictionAdaptedProgram(program, lang, selectedJurisdiction);
+  const adapted = getJurisdictionAdaptedProgram(original!, lang, selectedJurisdiction);
   const effectiveAvailability = getProgramAvailabilityForJurisdiction(
     program,
     selectedJurisdiction
@@ -170,7 +171,7 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
   const formattedDate = formatLocalizedDate(program.checkedOn, lang);
 
   const handleCopyShare = async () => {
-    const url = buildCleanProgramShareUrl(program.programId);
+    const url = buildCleanProgramShareUrl(program.programId, selectedJurisdiction);
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
         await navigator.clipboard.writeText(url);

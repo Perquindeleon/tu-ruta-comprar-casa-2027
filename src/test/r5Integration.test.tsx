@@ -71,7 +71,8 @@ describe('R5 buyer-site entry points in ES and EN', () => {
       resolve(process.cwd(), 'src/components/Navbar.tsx'),
       'utf8'
     );
-    expect(navbarSource).toContain('setMobileMenuOpen(false)');
+    expect(htmlEs).toContain('aria-controls="brand-panel"');
+    expect(htmlEs).toContain('id="brand-panel"');
     expect(navbarSource).toContain('onGoToRealtorPortal');
   });
 
@@ -310,10 +311,7 @@ describe('R5 isolation, package.json test:e2e, and architecture analysis doc', (
   });
 
   it('prevents desktop Navbar horizontal overflow at 1024px and 1280px by avoiding rigid non-wrapping rules', () => {
-    const navbarSource = readFileSync(
-      resolve(process.cwd(), 'src/components/Navbar.tsx'),
-      'utf8'
-    );
+    const styles = readFileSync(resolve(process.cwd(), 'src/brand.css'), 'utf8');
     const htmlEs = renderToStaticMarkup(
       <LanguageProvider initialLang="es">
         <Navbar
@@ -326,20 +324,13 @@ describe('R5 isolation, package.json test:e2e, and architecture analysis doc', (
       </LanguageProvider>
     );
 
-    expect(navbarSource).toContain('max-w-[1440px]');
-    expect(navbarSource).toContain('min-h-[4.5rem]');
-    expect(navbarSource).not.toContain('justify-between h-18');
-    expect(htmlEs).toContain('flex-wrap');
-    expect(htmlEs).toContain('hidden 2xl:inline');
-    // Multi-word nav item buttons must not enforce whitespace-nowrap
-    const navItemsMapBlock = navbarSource.slice(
-      navbarSource.indexOf('navItems.map'),
-      navbarSource.indexOf('onGoToFloridaIncentives')
-    );
-    expect(navItemsMapBlock).not.toContain('whitespace-nowrap');
+    expect(htmlEs).toContain('class="brand-links"');
+    expect(htmlEs).toContain('class="brand-compact"');
+    expect(styles).toMatch(/@media \(max-width: 78rem\)\s*\{\s*\.brand-links \{ display: none; \}\s*\.brand-compact \{ display: block;/);
+    expect(styles).toContain('white-space: normal');
   });
 
-  it('keeps a single mobile/tablet menu toggle visible across < 1024px (lg:hidden, not trapped in sm:hidden)', () => {
+  it('keeps one menu toggle available on mobile, tablet and desktop', () => {
     const htmlEs = renderToStaticMarkup(
       <LanguageProvider initialLang="es">
         <Navbar
@@ -359,7 +350,9 @@ describe('R5 isolation, package.json test:e2e, and architecture analysis doc', (
       /<button[^>]*aria-label="Abrir menú de navegación"[^>]*>/
     );
     expect(toggleTagMatch).not.toBeNull();
-    expect(toggleTagMatch![0]).toContain('lg:hidden');
+    expect(toggleTagMatch![0]).toContain('aria-controls="brand-panel"');
+    expect(toggleTagMatch![0]).toContain('aria-expanded="false"');
+    expect(toggleTagMatch![0]).not.toContain('hidden');
 
     // Ensure the menu toggle is NOT inside any sm:hidden wrapper
     const smHiddenMatch = htmlEs.match(

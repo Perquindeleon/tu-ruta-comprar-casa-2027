@@ -1,3 +1,5 @@
+import { US_JURISDICTIONS } from '../data/config';
+import { programMatchesJurisdiction } from '../utils/filterEngine';
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
@@ -51,7 +53,7 @@ import {
   humanizeInternalText,
 } from '../utils/humanizeCodes';
 import { getOrganizedProgramGuide } from '../utils/programGuide';
-import { getJurisdictionAdaptedProgram } from '../utils/programTitles';
+import { SNAP_DIRECTORY, programForJurisdiction, getJurisdictionAdaptedProgram } from '../utils/programTitles';
 import { recordAnonymousMetric } from '../services/searchTelemetry';
 import { downloadMiRutaPdf } from '../utils/ruta55Pdf';
 import {
@@ -83,7 +85,7 @@ function splitDocumentItems(raw: string): string[] {
 }
 
 export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
-  program,
+  program: original,
   isLoading = false,
   t,
   lang,
@@ -96,6 +98,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
   onReportIncorrect,
 }) => {
   const [copied, setCopied] = useState(false);
+  const program = original && programForJurisdiction(original, selectedJurisdiction);
   const isEn = lang === 'en';
   const speech = useSpeechReader(lang);
 
@@ -177,7 +180,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
   // Prioritize verified territorial link & contact when jurisdiction matches
   const effectiveStartUrl =
     (activeJurisdiction && primaryLocation?.routeUrl) || program.startUrl;
-  const adapted = getJurisdictionAdaptedProgram(program, lang, activeJurisdiction);
+  const adapted = getJurisdictionAdaptedProgram(original!, lang, activeJurisdiction);
   const guide = getOrganizedProgramGuide(program, lang, activeJurisdiction);
   const effectiveContact =
     adapted.contact ||
@@ -268,7 +271,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
   const docChecklistItems = splitDocumentItems(prepareRaw);
 
   const handleCopy = async () => {
-    const url = buildCleanProgramShareUrl(program.programId);
+    const url = buildCleanProgramShareUrl(program.programId, activeJurisdiction);
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
         await navigator.clipboard.writeText(url);
@@ -531,9 +534,9 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
     });
   }
 
-  const availableJurisdictions = Array.from(
-    new Set(program.locations.map((l) => l.jurisdiction.toUpperCase()))
-  );
+  const availableJurisdictions = original!.locations.length
+    ? US_JURISDICTIONS.filter(j => programMatchesJurisdiction(original!, j.code))
+    : [];
 
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
@@ -548,8 +551,8 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           <span>{t.detail.backToResults}</span>
         </button>
 
-        {onSelectJurisdiction && availableJurisdictions.length > 1 && (
-          <div className="flex items-center gap-2">
+        {onSelectJurisdiction && availableJurisdictions.length > 0 && (
+          <div className="flex max-w-full items-center gap-2">
             <label
               htmlFor="detail-jurisdiction-select"
               className="text-xs font-bold uppercase tracking-wider text-[#486375]"
@@ -560,12 +563,12 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
               id="detail-jurisdiction-select"
               value={activeJurisdiction}
               onChange={(e) => onSelectJurisdiction(e.target.value)}
-              className="min-h-[40px] rounded-xl border border-[#0C2339]/20 bg-white px-3 py-1.5 text-sm font-bold text-[#0C2339]"
+              className="min-w-0 min-h-[40px] rounded-xl border border-[#0C2339]/20 bg-white px-3 py-1.5 text-sm font-bold text-[#0C2339]"
             >
               <option value="">{isEn ? 'General / All' : 'General / Todos'}</option>
               {availableJurisdictions.map((jur) => (
-                <option key={jur} value={jur}>
-                  {humanizeInternalText(jur, lang)}
+                <option key={jur.code} value={jur.code}>
+                  {isEn ? jur.labelEn : jur.labelEs}
                 </option>
               ))}
             </select>
@@ -631,7 +634,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           )}
           {showSecondaryOfficialName && (
             <p className="mt-1 text-sm font-semibold text-[#486375]">
-              {program.nameOfficial} ({program.programId})
+              {program.nameOfficial}{!isPrPan && program.nameOfficial !== program.programId && ` (${program.programId})`}
             </p>
           )}
           <p className="mt-3 text-base sm:text-lg text-[#0C2339]/90 leading-relaxed">
@@ -868,7 +871,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           </div>
         ) : (
           <p className="text-sm sm:text-base text-[#486375]">
-            {activeJurisdiction
+            {program.startUrl === SNAP_DIRECTORY ? firstStep : activeJurisdiction
               ? isEn
                 ? `This program lists documented information for ${activeJurisdiction}. Confirm your household income and requirements directly with the responsible agency.`
                 : `Este programa cuenta con información documentada para ${activeJurisdiction}. Confirma tus ingresos del hogar y requisitos directamente con la entidad responsable.`
@@ -943,8 +946,8 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           {guide.jurisdictionUsed === 'PR' && (
             <p className="rounded-xl bg-[#E8F4F1] border border-[#006A64]/25 px-4 py-2.5 text-sm font-semibold text-[#0C2339]">
               {isEn
-                ? 'Puerto Rico territorial view (PAN / ADSEF). Florida rules and amounts are excluded from this guide.'
-                : 'Vista territorial independiente de Puerto Rico (PAN / ADSEF). No se mezclan reglas ni montos exclusivos de Florida.'}
+                ? 'Puerto Rico territorial view (PAN / ADSEF).'
+                : 'Vista territorial independiente de Puerto Rico (PAN / ADSEF).'}
             </p>
           )}
 
@@ -1180,7 +1183,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
         </p>
         <div className="flex flex-wrap gap-2">
           <a
-            href={buildWhatsAppShareUrl(friendlyTitle, program.programId, lang)}
+            href={buildWhatsAppShareUrl(friendlyTitle, program.programId, lang, activeJurisdiction)}
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#0C2339]/20 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold"
@@ -1190,7 +1193,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           </a>
 
           <a
-            href={buildFacebookShareUrl(program.programId)}
+            href={buildFacebookShareUrl(program.programId, activeJurisdiction)}
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#0C2339]/20 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold"
@@ -1200,7 +1203,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
           </a>
 
           <a
-            href={`sms:?body=${encodeURIComponent(`${friendlyTitle} — ${buildCleanProgramShareUrl(program.programId)}`)}`}
+            href={`sms:?body=${encodeURIComponent(`${friendlyTitle} — ${buildCleanProgramShareUrl(program.programId, activeJurisdiction)}`)}`}
             className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#0C2339]/20 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold"
           >
             <MessageSquare className="w-4 h-4" aria-hidden="true" />
@@ -1220,7 +1223,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
             type="button"
             onClick={() => {
               recordAnonymousMetric({ type: 'pdf_download' });
-              downloadMiRutaPdf([program], lang, undefined, activeJurisdiction);
+              downloadMiRutaPdf([original!], lang, undefined, activeJurisdiction);
             }}
             className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#0C2339]/20 bg-white hover:bg-[#E8F4F1] text-[#0C2339] text-sm font-bold cursor-pointer"
           >

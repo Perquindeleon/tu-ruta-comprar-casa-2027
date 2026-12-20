@@ -154,7 +154,10 @@ describe('FASE 20 — Preparación Definitiva Modalidad A (13+1, 19 SNAP_FL, Reg
     const html = renderToStaticMarkup(React.createElement(PerquinBrandHomePage, { onNavigate: () => {} }));
     expect(html).toContain('info@perquindeleon.com');
     expect(html).toContain('/tu-ruta-55');
-    expect(html).toContain('Encuentra ayudas en tu estado.');
+    expect(html).toContain('Descubre ayudas y beneficios que podrías estar dejando pasar.');
+    expect(html).toContain('href="/mi-historia"');
+    expect(resolveAppRoute('/mi-historia')).toBe('story');
+    expect(html.indexOf('alt="Tu Ruta Financiera"')).toBeLessThan(html.indexOf('alt="Tu Ruta al Retiro"'));
     expect(html).toContain('/comprar-casa');
     expect(html).toContain('/plan-financiero-50');
     expect(html).toContain('/formulario');

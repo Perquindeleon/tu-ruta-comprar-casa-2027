@@ -139,9 +139,7 @@ export const ChecklistModule: React.FC<ChecklistModuleProps> = ({
                   const itemText = isEn && item.textEn ? item.textEn : item.text;
 
                   return (
-                    <div
-                      key={item.id}
-                      onClick={() => onToggleItem(item.id)}
+                    <label key={item.id}
                       className={`flex items-start space-x-3.5 py-3.5 px-3 rounded-xl cursor-pointer transition-colors ${
                         isChecked 
                           ? 'bg-[#F1F9EC]/50 text-slate-800' 
@@ -151,18 +149,18 @@ export const ChecklistModule: React.FC<ChecklistModuleProps> = ({
                       <input
                         type="checkbox"
                         checked={isChecked}
-                        onChange={() => {}} // Controlled via parent div onClick
+                        onChange={() => onToggleItem(item.id)}
                         className="mt-1 h-5 w-5 rounded border-slate-300 text-[#2B7A55] focus:ring-[#2B7A55] cursor-pointer shrink-0"
                       />
-                      <div className="flex-1 text-sm select-none">
+                      <span className="flex-1 text-sm select-none">
                         <span className={isChecked ? 'line-through text-slate-600 font-medium' : 'font-semibold text-slate-900'}>
                           {itemText}
                         </span>
-                      </div>
+                      </span>
                       {isChecked && (
                         <CheckCircle2 className="w-4 h-4 text-[#2B7A55] shrink-0 mt-0.5" />
                       )}
-                    </div>
+                    </label>
                   );
                 })}
               </div>

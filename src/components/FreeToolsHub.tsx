@@ -34,11 +34,11 @@ export const FreeToolsHub: React.FC<FreeToolsHubProps> = ({
       id: 'casa-2027',
       icon: Home,
       badge: isEn ? 'Homebuyers • US' : 'Compradores • EE. UU.',
-      title: isEn ? 'Buy Your Home in 2027' : 'Tu Ruta para Comprar Casa en 2027',
+      title: isEn ? 'Tu Ruta a Casa' : 'Tu Ruta a Casa',
       description: isEn
         ? 'Readiness assessment, true PITI + HOA mortgage calculator, Florida builder incentives, and instant PDF plan.'
         : 'Diagnóstico de preparación, calculadora real PITI + HOA, incentivos en Florida y plan en PDF al instante.',
-      cta: isEn ? 'Explore 2027 Roadmap' : 'Ir a Comprar Casa 2027',
+      cta: isEn ? 'Explore homebuying' : 'Ir a Tu Ruta a Casa',
       onClick: onSelectCasa2027,
       accent: 'border-[#2B7A55]/40 hover:border-[#2B7A55]',
       iconBg: 'bg-[#F1F9EC] text-[#2B7A55]',
@@ -61,10 +61,10 @@ export const FreeToolsHub: React.FC<FreeToolsHubProps> = ({
     {
       id: 'plan-50',
       icon: ShieldCheck,
-      badge: isEn ? 'New • 50+ Protection' : 'Nuevo • Plan 50+',
+      badge: isEn ? 'New • 50+ Protection' : 'Protección 50+',
       title: isEn
-        ? 'Financial Survival Plan After 50'
-        : 'Plan de Supervivencia Financiera después de los 50',
+        ? 'Tu Ruta Financiera'
+        : 'Tu Ruta Financiera',
       description: isEn
         ? 'Calculate how long your family could live without your salary and download your personalized protection PDF.'
         : 'Calcula cuánto tiempo vivirías sin tu salario, detecta vulnerabilidades y descarga tu plan personalizado en PDF.',
@@ -114,8 +114,8 @@ export const FreeToolsHub: React.FC<FreeToolsHubProps> = ({
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
             {isEn
-              ? 'Four specialized paths: 2027 homebuying, custom web & content for realtors, financial survival planning after 50, and 55+ assistance directory.'
-              : 'Cuatro rutas especializadas: compra de vivienda 2027, web y contenido para realtors, supervivencia financiera después de los 50 y directorio de ayudas 55+.'}
+              ? 'Four specialized paths: homebuying, custom web & content for realtors, financial survival planning after 50, and 55+ assistance directory.'
+              : 'Cuatro rutas especializadas: compra de vivienda, web y contenido para realtors, supervivencia financiera después de los 50 y directorio de ayudas 55+.'}
           </p>
         </div>
 

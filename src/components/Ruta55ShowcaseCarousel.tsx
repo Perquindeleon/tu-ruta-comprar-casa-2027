@@ -55,11 +55,13 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
   }, [paused]);
 
   const handlePrev = () => {
+    setPaused(true);
     setSavedInDemo(false);
     setStep((prev) => ((prev + 2) % 3) as 0 | 1 | 2);
   };
 
   const handleNext = () => {
+    setPaused(true);
     setSavedInDemo(false);
     setStep((prev) => ((prev + 1) % 3) as 0 | 1 | 2);
   };
@@ -83,6 +85,15 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
 
   return (
     <section
+      onPointerDownCapture={e => {
+        if (!(e.target as Element).closest('[data-rotation]')) setPaused(true);
+      }}
+      onFocusCapture={e => {
+        if (!e.target.closest('[data-rotation]') || e.target.matches(':focus-visible')) setPaused(true);
+      }}
+      onKeyDownCapture={e => {
+        if (!(e.target as Element).closest('[data-rotation]')) setPaused(true);
+      }}
       aria-label={isEn ? 'Your Path 55+ interactive demonstration' : 'Demostración interactiva de Tu Ruta 55+'}
       className="w-full rounded-3xl overflow-hidden border-2 border-[#0C2339]/15 shadow-lg bg-[#0C2339] text-white p-5 sm:p-6 space-y-4"
     >
@@ -106,6 +117,7 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
 
         <button
           type="button"
+          data-rotation
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
           className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-extrabold text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
@@ -247,6 +259,7 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
                   aria-label={isEn ? `Step ${idx + 1}` : `Paso ${idx + 1}`}
                   onClick={() => {
                     setSavedInDemo(false);
+                    setPaused(true);
                     setStep(idx as 0 | 1 | 2);
                   }}
                   className="p-1 sm:p-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24] rounded-full"

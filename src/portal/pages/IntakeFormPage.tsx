@@ -264,7 +264,8 @@ export const IntakeFormPage: React.FC<IntakeFormPageProps> = ({ initialLang }) =
         return;
       }
 
-      if (!data || !('project' in data)) {
+      if (!data || !('project' in data) || !data.project?.requestCode?.trim() ||
+          ('stored' in data && data.stored === false) || ('ok' in data && data.ok === false)) {
         setFormError(
           'El servidor devolvió una respuesta inesperada. Por favor intenta de nuevo.'
         );

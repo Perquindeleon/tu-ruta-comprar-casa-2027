@@ -3,7 +3,7 @@ import autoTable from 'jspdf-autotable';
 import { MI_RUTA_TASK_KEYS } from '../services/miRutaService';
 import type { MiRutaProgressMap, MiRutaTaskKey, ProgramRecord, Ruta55Language } from '../types';
 import { getOrganizedProgramGuide } from './programGuide';
-import { getJurisdictionAdaptedProgram } from './programTitles';
+import { programForJurisdiction, getJurisdictionAdaptedProgram } from './programTitles';
 
 const TASK_SHORT_LABELS: Record<MiRutaTaskKey, { es: string; en: string }> = {
   review_requirements: { es: 'Revisar requisitos', en: 'Review requirements' },
@@ -73,7 +73,8 @@ export function downloadMiRutaPdf(
 
   const uniqueDocuments = new Set<string>();
 
-  const rows = programs.map((p) => {
+  const rows = programs.map((original) => {
+    const p = programForJurisdiction(original, jur);
     const reqs =
       (isEn
         ? p.eligibility?.criteriaEn || p.eligibility?.criteriaEs
@@ -89,7 +90,7 @@ export function downloadMiRutaPdf(
       uniqueDocuments.add(part);
     }
 
-    const adapted = getJurisdictionAdaptedProgram(p, lang, jur);
+    const adapted = getJurisdictionAdaptedProgram(original, lang, jur);
     const guide = getOrganizedProgramGuide(p, lang, jur);
     const step = guide?.applicationItems[0]?.body || adapted.firstStep || '-';
     const effectiveContact = adapted.contact || '-';

@@ -26,9 +26,9 @@ describe('Survival 50+ FASE 2: Routing, Hub, and Bilingual UI', () => {
     );
 
     expect(htmlEs).toContain('Herramientas Financieras Gratuitas');
-    expect(htmlEs).toContain('Tu Ruta para Comprar Casa en 2027');
+    expect(htmlEs).toContain('Tu Ruta a Casa');
     expect(htmlEs).toContain('Web y Contenido para Realtors');
-    expect(htmlEs).toContain('Plan de Supervivencia Financiera después de los 50');
+    expect(htmlEs).toContain('Tu Ruta Financiera');
 
     const htmlEn = renderToStaticMarkup(
       <LanguageProvider initialLang="en">
@@ -41,9 +41,9 @@ describe('Survival 50+ FASE 2: Routing, Hub, and Bilingual UI', () => {
     );
 
     expect(htmlEn).toContain('Free Financial Tools');
-    expect(htmlEn).toContain('Buy Your Home in 2027');
+    expect(htmlEn).toContain('Tu Ruta a Casa');
     expect(htmlEn).toContain('Realtor Web &amp; Content Portal');
-    expect(htmlEn).toContain('Financial Survival Plan After 50');
+    expect(htmlEn).toContain('Tu Ruta Financiera');
   });
 
   it('renders SurvivalPage landing in ES and EN with exact headline, CTA, and privacy notice', () => {
@@ -56,6 +56,7 @@ describe('Survival 50+ FASE 2: Routing, Hub, and Bilingual UI', () => {
 
     expect(htmlEs).toContain(copyEs.landing.headline);
     expect(htmlEs).toContain(copyEs.landing.ctaPrimary);
+    expect(htmlEs.indexOf(copyEs.landing.ctaPrimary)).toBeLessThan(htmlEs.indexOf(copyEs.landing.benefitsTitle));
     expect(htmlEs).toContain('Seguro Social (SSN)');
     expect(htmlEs).toContain(copyEs.landing.disclaimer);
 

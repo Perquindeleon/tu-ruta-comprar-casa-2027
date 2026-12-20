@@ -10,7 +10,7 @@ export const RUTA55_CONFIG = {
     (typeof import.meta !== 'undefined' &&
       (import.meta as unknown as { env?: Record<string, string | undefined> }).env
         ?.VITE_RUTA55_PUBLIC_ORIGIN) ||
-    'https://tu-ruta-comprar-casa-2027.pages.dev'
+    'https://perquindeleon.com'
   ).replace(/\/+$/, ''),
   basePath: '/tu-ruta-55',
   routes: {

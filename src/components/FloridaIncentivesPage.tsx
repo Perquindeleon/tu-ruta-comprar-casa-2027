@@ -335,10 +335,10 @@ export const FloridaIncentivesPage: React.FC<FloridaIncentivesPageProps> = ({ on
               type="button"
               onClick={onBackToMain}
               className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#C7E7A4] transition-colors flex items-center gap-1.5 text-xs font-bold cursor-pointer"
-              title={isEn ? 'Return to 2027 Roadmap' : 'Volver a Tu Ruta 2027'}
+              title={isEn ? 'Back to Tu Ruta a Casa' : 'Volver a Tu Ruta a Casa'}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{isEn ? 'Tu Ruta 2027' : 'Volver'}</span>
+              <span>{isEn ? 'Back' : 'Volver'}</span>
             </button>
 
             <div className="h-5 w-px bg-slate-700 hidden sm:block" />
