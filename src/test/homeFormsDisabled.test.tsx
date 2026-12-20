@@ -1,5 +1,4 @@
-import React from 'react';
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LanguageProvider } from '../context/LanguageContext';
 import { PerquinBrandHomePage } from '../components/PerquinBrandHomePage';
@@ -16,7 +15,7 @@ describe('home lead capture disabled (RUTA55 forms off)', () => {
       expect(html).not.toContain('realtor-name-input');
       expect(html).not.toContain('realtor-contact-input');
       expect(html).toContain('data-testid="guide-coming-soon"');
-      expect(html).toContain(lang === 'en' ? 'Coming soon' : 'Próximamente');
+      expect(html).toContain(lang === 'en' ? 'Coming soon' : 'PrÃ³ximamente');
       expect(html).toContain('href="/formulario"');
     });
   }
