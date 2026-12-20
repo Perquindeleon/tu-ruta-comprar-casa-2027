@@ -14,8 +14,10 @@ describe('home lead capture disabled (RUTA55 forms off)', () => {
       expect(html).not.toContain('home-guide-contact-top');
       expect(html).not.toContain('realtor-name-input');
       expect(html).not.toContain('realtor-contact-input');
+      expect(html).not.toContain('<form');
+      expect(html).not.toMatch(/Déjanos tu correo|Leave your email/);
       expect(html).toContain('data-testid="guide-coming-soon"');
-      expect(html).toContain(lang === 'en' ? 'Coming soon' : 'PrÃ³ximamente');
+      expect(html).toContain(lang === 'en' ? 'Coming soon' : 'Pr\u00f3ximamente');
       expect(html).toContain('href="/formulario"');
     });
   }

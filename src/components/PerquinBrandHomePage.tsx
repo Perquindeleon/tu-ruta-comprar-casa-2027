@@ -343,9 +343,13 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 {isEn ? 'Free 55+ guide coming soon' : 'Guía gratuita 55+ en preparación'}
               </p>
               <p className="text-xs sm:text-sm text-[#486375]">
-                {isEn
-                  ? 'Leave your email or phone to request a notification (educational information, not personalized financial or legal advice). '
-                  : 'Déjanos tu correo o teléfono para solicitar un aviso (información educativa, no es asesoría financiera ni legal personalizada). '}
+                {formsOpen
+                  ? (isEn
+                    ? 'Leave your email or phone to request a notification (educational information, not personalized financial or legal advice). '
+                    : 'Déjanos tu correo o teléfono para solicitar un aviso (información educativa, no es asesoría financiera ni legal personalizada). ')
+                  : (isEn
+                    ? 'Educational information, not personalized financial or legal advice. '
+                    : 'Información educativa, no es asesoría financiera ni legal personalizada. ')}
                 <a
                   href="/privacidad"
                   onClick={(e) => {
