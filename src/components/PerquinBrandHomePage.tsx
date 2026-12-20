@@ -4,6 +4,7 @@ import { BrandHeader, BrandFooter, Logo, RouteLink } from './Brand';
 import { StoryIntro } from './Story';
 import { useLanguage } from '../context/LanguageContext';
 import { Ruta55ShowcaseCarousel } from './Ruta55ShowcaseCarousel';
+import { RUTA55_CONFIG } from '../ruta55/data/config';
 
 interface PerquinBrandHomePageProps {
   onNavigate: (
@@ -16,6 +17,7 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
 }) => {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
+  const formsOpen = RUTA55_CONFIG.formsPublicEnabled;
   const [videoOpen, setVideoOpen] = useState(false);
   const [guideContact, setGuideContact] = useState('');
   const [guideSent, setGuideSent] = useState(false);
@@ -357,7 +359,11 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
                 .
               </p>
             </div>
-            {guideSent ? (
+            {!formsOpen ? (
+              <p role="status" data-testid="guide-coming-soon" className="text-sm font-extrabold text-[#006A64] max-w-md">
+                {isEn ? 'Coming soon' : 'Próximamente'}
+              </p>
+            ) : guideSent ? (
               <p role="status" className="text-sm font-extrabold text-[#006A64] max-w-md">
                 {isEn
                   ? '✓ Request received. The guide is not ready yet.'
@@ -428,7 +434,11 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
             </div>
 
             <div className="w-full lg:w-auto space-y-3">
-              {realtorAlertSent ? (
+              {!formsOpen ? (
+                <p role="status" data-testid="realtor-alerts-coming-soon" className="text-xs font-bold text-[#006A64]">
+                  {isEn ? 'Realtor alerts: coming soon.' : 'Alertas para Realtors: próximamente.'}
+                </p>
+              ) : realtorAlertSent ? (
                 <p role="status" className="text-xs font-bold text-[#006A64]">
                   {isEn
                     ? '✓ Alert request received and pending delivery.'
