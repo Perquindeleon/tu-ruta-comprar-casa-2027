@@ -16,6 +16,7 @@ import { ProgramCard } from '../components/ProgramCard';
 interface FavoritesPageProps {
   t: Ruta55Translations;
   lang: Ruta55Language;
+  selectedJurisdiction?: string;
   favoritePrograms: ProgramRecord[];
   favoriteIds: string[];
   onToggleFavorite: (programId: string) => void;
@@ -28,6 +29,7 @@ interface FavoritesPageProps {
 export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   t,
   lang,
+  selectedJurisdiction,
   favoritePrograms,
   favoriteIds,
   onToggleFavorite,
@@ -108,7 +110,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
                     type="button"
                     onClick={() => {
                       recordAnonymousMetric({ type: 'pdf_download' });
-                      downloadMiRutaPdf(favoritePrograms, lang, progressMap);
+                      downloadMiRutaPdf(favoritePrograms, lang, progressMap, selectedJurisdiction);
                     }}
                     className="min-h-[48px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#006A64] hover:bg-[#0C2339] text-white text-sm font-extrabold cursor-pointer"
                   >
@@ -194,6 +196,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
               return (
                 <div key={program.programId} className="space-y-3">
                   <ProgramCard
+                    selectedJurisdiction={selectedJurisdiction}
                     program={program}
                     t={t}
                     lang={lang}

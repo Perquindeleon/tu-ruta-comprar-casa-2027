@@ -45,8 +45,8 @@ export const PdfExportModule: React.FC<PdfExportModuleProps> = ({
   const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   const pdfFilename = isEn
-    ? 'My_Homebuying_Plan_2027_Perquin_de_Leon.pdf'
-    : 'Mi_Plan_Comprar_Casa_2027_Perquin_de_Leon.pdf';
+    ? 'My_Homebuying_Plan_Perquin_de_Leon.pdf'
+    : 'Mi_Plan_Comprar_Casa_Perquin_de_Leon.pdf';
 
   const createPdfDoc = () => {
     return generatePlanPdf(
@@ -116,11 +116,11 @@ export const PdfExportModule: React.FC<PdfExportModuleProps> = ({
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           title: isEn
-            ? 'My Homebuying Plan 2027 — Perquin de León'
-            : 'Mi Plan para Comprar Casa en 2027 — Perquin de León',
+            ? 'My Homebuying Plan — Perquin de León'
+            : 'Mi Plan para Comprar Casa — Perquin de León',
           text: isEn
-            ? 'Here is my personalized 2027 homebuying plan.'
-            : 'Aquí está mi plan personalizado para comprar casa en 2027.',
+            ? 'Here is my personalized homebuying plan.'
+            : 'Aquí está mi plan personalizado para comprar casa.',
           files: [file],
         });
       } else {
@@ -165,8 +165,8 @@ export const PdfExportModule: React.FC<PdfExportModuleProps> = ({
 
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
               {isEn
-                ? 'My Plan to Buy a Home in 2027 — Perquin de León'
-                : 'Mi Plan para Comprar Casa en 2027 — Perquin de León'}
+                ? 'My Plan to Buy a Home — Perquin de León'
+                : 'Mi Plan para Comprar Casa — Perquin de León'}
             </h3>
 
             <p className="text-xs sm:text-sm text-slate-100 max-w-xl mx-auto leading-relaxed">

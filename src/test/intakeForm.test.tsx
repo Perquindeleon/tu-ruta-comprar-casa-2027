@@ -299,17 +299,15 @@ describe('Portal SSR markup and buyer storage isolation', () => {
   it('renders PrivacyPage with explicit /formulario vs local buyer guide distinction', () => {
     const html = renderToStaticMarkup(<PrivacyPage />);
 
-    expect(html).toContain('Perquin — Web y Contenido');
+    expect(html).toContain('Perquin de León');
+    expect(html).toContain('perquindeleon.com');
     expect(html).toContain('/formulario');
     expect(html).toContain('Cloudflare Pages / D1');
     expect(html).toContain('/propuesta/[token]');
-    expect(html).toContain('/panel');
+    expect(html).toContain('/api/ruta55/intake');
     expect(html).toContain('localStorage');
-    expect(html).toContain('/incentivos-florida');
-    expect(html).toContain('Contraseñas');
-    expect(html).toContain('Códigos de verificación');
-    expect(html).toContain('Documentos de identidad');
-    expect(html).toContain('Datos bancarios');
+    expect(html).toContain('Seguro Social (SSN)');
+    expect(html).toContain('info@perquindeleon.com');
     expect(html).not.toContain('tu_ruta_2027_data');
   });
 
@@ -390,5 +388,33 @@ describe('Portal SSR markup and buyer storage isolation', () => {
     expect(intakeSource).not.toContain('maxLength={2000}');
     expect(intakeSource).not.toContain('min-h-[36px]');
     expect(intakeSource).not.toContain('min-h-[40px]');
+  });
+
+  it('persists SPA language across all 4 Realtor wizard steps without mixing ES/EN', async () => {
+    const { getIntakeCopy } = await import('../portal/utils/intakeI18n.ts');
+
+    const enHtml = renderToStaticMarkup(<IntakeFormPage initialLang="en" />);
+    expect(enHtml).toContain('Step 1 of 4');
+    expect(enHtml).toContain('Step 1 — Contact &amp; Brand');
+    expect(enHtml).toContain('Full name');
+    expect(enHtml).toContain('Brand or professional name');
+    expect(enHtml).toContain('Security notice:');
+    expect(enHtml).not.toContain('Paso 1 de 4');
+    expect(enHtml).not.toContain('Marca o nombre profesional');
+
+    const esHtml = renderToStaticMarkup(<IntakeFormPage initialLang="es" />);
+    expect(esHtml).toContain('Paso 1 de 4');
+    expect(esHtml).toContain('Nombre completo');
+    expect(esHtml).toContain('Marca o nombre profesional');
+    expect(esHtml).not.toContain('Step 1 of 4');
+    expect(esHtml).not.toContain('Brand or professional name');
+
+    const copyEs = getIntakeCopy(false);
+    const copyEn = getIntakeCopy(true);
+    expect(copyEs.tbdValue).toBe('por definir');
+    expect(copyEn.tbdValue).toBe('TBD');
+    expect(copyEn.ofertaLabel).not.toBe(copyEs.ofertaLabel);
+    expect(copyEn.pruebaConfianzaLabel).not.toBe(copyEs.pruebaConfianzaLabel);
+    expect(copyEn.aprobadorLabel).not.toBe(copyEs.aprobadorLabel);
   });
 });

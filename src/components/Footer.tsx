@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
   const appConfig = getAppConfig(lang);
 
   return (
-    <footer className="bg-[#102C46] text-white pt-16 pb-12 border-t border-[#1C4368]">
+    <footer className="brand-footer bg-[#102C46] text-white pt-16 pb-12 border-t border-[#1C4368]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Row */}
@@ -171,8 +171,8 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <div>
               {isEn
-                ? 'Designed and optimized for homebuyers in the United States toward 2027.'
-                : 'Diseñado y optimizado para la comunidad hispana en Estados Unidos hacia el año 2027.'}
+                ? 'Designed and optimized for homebuyers in the United States.'
+                : 'Diseñado y optimizado para la comunidad hispana en Estados Unidos.'}
             </div>
           </div>
         </div>

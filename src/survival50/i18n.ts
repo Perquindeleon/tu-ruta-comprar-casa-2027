@@ -42,14 +42,14 @@ export const SURVIVAL50_COPY: Record<Language, Survival50Copy> = {
     },
     nav: {
       backToHub: 'Volver al Inicio',
-      badge: 'Plan 50+',
+      badge: 'Tu Ruta Financiera',
     },
     landing: {
       eyebrow: 'Herramienta Educativa Gratuita • Perquin de León',
       headline:
-        'Si mañana pierdes tu empleo, ¿cuánto tiempo podría sobrevivir tu familia sin tu salario?',
+        'Si mañana pierdes tu empleo, ¿cuánto tiempo podrías vivir sin tu salario?',
       subtitle:
-        'Descubre en pocos minutos qué tan preparado estás para enfrentar una emergencia laboral y obtén gratuitamente tu plan financiero personalizado.',
+        'Evalúa tus ahorros, gastos y deudas. Descubre tu nivel de preparación financiera y crea un plan de acción.',
       benefitsTitle: '¿Qué lograrás con tu diagnóstico gratuito?',
       benefits: [
         'Calcula cuántos meses puedes vivir sin tu salario.',
@@ -58,7 +58,7 @@ export const SURVIVAL50_COPY: Record<Language, Survival50Copy> = {
         'Construye un plan de protección.',
         'Descarga tus resultados en PDF.',
       ],
-      ctaPrimary: 'Crear mi plan gratuito',
+      ctaPrimary: 'Comenzar mi diagnóstico gratuito',
       ctaSecondary: 'Ver cómo funciona (6 pasos)',
       privacyNoteTitle: '100% Privado y Educativo — Sin cuentas ni datos bancarios',
       privacyNote:
@@ -114,14 +114,14 @@ export const SURVIVAL50_COPY: Record<Language, Survival50Copy> = {
     },
     nav: {
       backToHub: 'Back to Home',
-      badge: '50+ Plan',
+      badge: 'Tu Ruta Financiera',
     },
     landing: {
       eyebrow: 'Free Educational Tool • Perquin de León',
       headline:
-        'If you lose your job tomorrow, how long could your family survive without your paycheck?',
+        'If you lost your job tomorrow, how long could you live without your paycheck?',
       subtitle:
-        'Find out in just a few minutes how prepared you are to face a job emergency and get your personalized financial plan for free.',
+        'Assess your savings, expenses and debts. Find out how financially prepared you are and build an action plan.',
       benefitsTitle: 'What you will get from your free assessment:',
       benefits: [
         'Calculate how many months you can live without your paycheck.',
@@ -130,7 +130,7 @@ export const SURVIVAL50_COPY: Record<Language, Survival50Copy> = {
         'Build a practical protection action plan.',
         'Download your personalized results in PDF.',
       ],
-      ctaPrimary: 'Create my free plan',
+      ctaPrimary: 'Start my free assessment',
       ctaSecondary: 'See how it works (6 steps)',
       privacyNoteTitle: '100% Private & Educational — No Bank Accounts or SSN Required',
       privacyNote:

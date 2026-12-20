@@ -5,6 +5,7 @@ export type AppRoute =
   | 'propuesta'
   | 'plan50'
   | 'ruta55'
+  | 'story'
   | 'buyer'
   | 'not_found';
 
@@ -39,6 +40,7 @@ export function extractProposalToken(pathname: string): string | null {
 
 export function resolveAppRoute(pathname: string): AppRoute {
   const normalized = normalizePathname(pathname);
+  if (normalized === '/mi-historia') return 'story';
   if (normalized === '/formulario') return 'formulario';
   if (normalized === '/privacidad') return 'privacidad';
   if (normalized === '/panel') return 'panel';

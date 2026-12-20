@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, HelpCircle, Send } from 'lucide-react';
 import { RUTA55_CATEGORIES, US_JURISDICTIONS } from '../data/config';
 import type { Ruta55Language } from '../types';
@@ -20,6 +20,12 @@ export const MissingHelpRequestSection: React.FC<MissingHelpRequestSectionProps>
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setJurisdiction(defaultJurisdiction);
+    setSubmitted(false);
+    setErrorMsg(null);
+  }, [defaultJurisdiction]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,9 +53,9 @@ export const MissingHelpRequestSection: React.FC<MissingHelpRequestSectionProps>
           honeypot,
         }),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || json.ok === false) {
-        setErrorMsg(json.error || (isEn ? 'Could not submit request.' : 'No se pudo enviar la solicitud.'));
+      const json = (await res.json()) as { ok?: boolean; stored?: boolean; error?: string };
+      if (!res.ok || json.ok !== true || json.stored !== true) {
+        setErrorMsg((isEn ? 'Could not submit request.' : 'No se pudo enviar la solicitud.'));
       } else {
         setSubmitted(true);
       }

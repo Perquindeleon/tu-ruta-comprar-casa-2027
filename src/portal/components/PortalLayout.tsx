@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ClipboardList, Menu, ShieldCheck, X } from 'lucide-react';
 
 export interface PortalLayoutProps {
@@ -23,11 +23,32 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setIsEn(document.documentElement.lang === 'en');
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ lang?: 'es' | 'en' }>).detail;
+      if (detail?.lang) {
+        setIsEn(detail.lang === 'en');
+      }
+    };
+    window.addEventListener('portal-lang-change', handler);
+    return () => window.removeEventListener('portal-lang-change', handler);
+  }, []);
+
   const handleTogglePortalLang = () => {
     const nextEn = !isEn;
     setIsEn(nextEn);
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = nextEn ? 'en' : 'es';
+      const nextCode = nextEn ? 'en' : 'es';
+      document.documentElement.lang = nextCode;
+      try {
+        window.dispatchEvent(
+          new CustomEvent('portal-lang-change', { detail: { lang: nextCode } })
+        );
+      } catch {
+        // Ignore in SSR
+      }
     }
   };
 
@@ -54,11 +75,11 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
 
             <a
               href="/"
-              aria-label={isEn ? 'Home — perquindeleon.com' : 'Inicio — perquindeleon.com'}
+              aria-label={isEn ? 'Back to Perquin — perquindeleon.com' : 'Volver a Perquin — perquindeleon.com'}
               className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold text-[#F4AB24] bg-[#0B1E30] border border-[#F4AB24]/40 hover:bg-[#1C4368] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{isEn ? 'Home' : 'Inicio'}</span>
+              <span>{isEn ? 'Back to Perquin' : 'Volver a Perquin'}</span>
             </a>
           </div>
 
@@ -193,9 +214,13 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               PL
             </div>
             <div>
-              <p className="font-bold text-white">Perquin — Web y Contenido</p>
+              <p className="font-bold text-white">
+                {isEn ? 'Perquin — Web & Content' : 'Perquin — Web y Contenido'}
+              </p>
               <p className="text-xs text-slate-300">
-                Propuestas digitales y producción de contenido para profesionales inmobiliarios
+                {isEn
+                  ? 'Digital proposals and content production for real estate professionals'
+                  : 'Propuestas digitales y producción de contenido para profesionales inmobiliarios'}
               </p>
             </div>
           </div>
@@ -205,19 +230,19 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
               href="/formulario"
               className="inline-flex items-center min-h-[44px] px-2 text-slate-200 hover:text-[#C7E7A4] hover:underline"
             >
-              Cuestionario
+              {isEn ? 'Questionnaire' : 'Cuestionario'}
             </a>
             <a
               href="/privacidad"
               className="inline-flex items-center min-h-[44px] px-2 text-slate-200 hover:text-[#C7E7A4] hover:underline"
             >
-              Privacidad
+              {isEn ? 'Privacy' : 'Privacidad'}
             </a>
             <a
               href="/comprar-casa"
               className="inline-flex items-center min-h-[44px] px-2 text-[#C7E7A4] hover:text-white hover:underline"
             >
-              Ir a la guía de compradores
+              {isEn ? 'Go to buyer guide' : 'Ir a la guía de compradores'}
             </a>
           </div>
         </div>

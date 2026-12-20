@@ -1,7 +1,7 @@
 import { Language } from '../types';
 
 export const APP_CONFIG = {
-  appName: 'Tu Ruta para Comprar Casa en 2027',
+  appName: 'Tu Ruta a Casa',
   brandName: 'Perquin de León',
   slogan: 'No compres solamente porque el banco te apruebe. Compra porque los números tienen sentido para ti.',
   subSlogan: 'Aprende a ser financieramente libre.',
@@ -18,7 +18,7 @@ export const APP_CONFIG = {
 };
 
 export const APP_CONFIG_EN = {
-  appName: 'Your Roadmap to Buying a Home in 2027',
+  appName: 'Tu Ruta a Casa',
   brandName: 'Perquin de León',
   slogan: "Don't buy just because the bank approves you. Buy because the numbers make sense for you.",
   subSlogan: 'Learn to be financially free.',

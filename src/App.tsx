@@ -7,13 +7,16 @@ import { CalculatorModule } from './components/CalculatorModule';
 import { ChecklistModule } from './components/ChecklistModule';
 import { AssistanceModule } from './components/AssistanceModule';
 import { EducationModule } from './components/EducationModule';
-import { PdfExportModule } from './components/PdfExportModule';
+const PdfExportModule = lazy(() =>
+  import('./components/PdfExportModule').then((m) => ({ default: m.PdfExportModule }))
+);
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { ResetModal } from './components/ResetModal';
-import { AssistantChatbot } from './components/AssistantChatbot';
-import { FloridaIncentivesPage } from './components/FloridaIncentivesPage';
+const FloridaIncentivesPage = lazy(() =>
+  import('./components/FloridaIncentivesPage').then((m) => ({ default: m.FloridaIncentivesPage }))
+);
 import { CheckCircle2 } from 'lucide-react';
 
 import { DiagnosticAnswers, CalculatorInputs } from './types';
@@ -27,6 +30,7 @@ import {
   type AppRoute,
 } from './portal/utils/routing';
 
+const Story = lazy(() => import('./components/Story'));
 const IntakeFormPage = lazy(() => import('./portal/pages/IntakeFormPage'));
 const PrivacyPage = lazy(() => import('./portal/pages/PrivacyPage'));
 const AdminPanelPage = lazy(() => import('./portal/pages/AdminPanelPage'));
@@ -43,16 +47,21 @@ const PerquinBrandHomePage = lazy(() =>
   import('./components/PerquinBrandHomePage').then((m) => ({ default: m.PerquinBrandHomePage }))
 );
 
-const PortalLoadingFallback: React.FC = () => (
-  <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
-    <div className="text-center space-y-2">
-      <div className="w-10 h-10 mx-auto rounded-lg bg-[#102C46] border border-[#C7E7A4]/40 flex items-center justify-center font-bold text-[#C7E7A4]">
-        PL
+const PortalLoadingFallback: React.FC = () => {
+  const isEn = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
+      <div className="text-center space-y-2">
+        <div className="w-10 h-10 mx-auto rounded-lg bg-[#102C46] border border-[#C7E7A4]/40 flex items-center justify-center font-bold text-[#C7E7A4]">
+          PL
+        </div>
+        <p className="text-sm font-medium text-slate-600">
+          {isEn ? 'Loading portal...' : 'Cargando portal...'}
+        </p>
       </div>
-      <p className="text-sm font-medium text-slate-600">Cargando portal...</p>
     </div>
-  </div>
-);
+  );
+};
 
 const STORAGE_KEY = 'tu_ruta_2027_data';
 
@@ -206,8 +215,8 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
   React.useEffect(() => {
     if (currentRoute === 'florida') return;
     document.title = isEn
-      ? 'Your Path to Buying a Home in 2027 — Perquin de León'
-      : 'Tu Ruta para Comprar Casa en 2027 — Perquin de León';
+      ? 'Tu Ruta a Casa — Perquin de León'
+      : 'Tu Ruta a Casa — Perquin de León';
   }, [isEn, currentRoute]);
 
   // Listen to browser forward/backward navigation and hash change
@@ -246,7 +255,7 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
   const handleBackToMain = () => {
     setCurrentRoute('main');
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/');
+      window.history.pushState(null, '', '/comprar-casa');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -397,11 +406,31 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
     );
   };
 
+  const revealSection = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const group = target.closest('details');
+    if (group) group.open = true;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    if (currentRoute !== 'main') return;
+    const go = () => {
+      if (location.hash) revealSection(location.hash.slice(1));
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [currentRoute]);
+
   const scrollToSection = (id: string) => {
     if (currentRoute !== 'main') {
       setCurrentRoute('main');
       if (typeof window !== 'undefined') {
-        window.history.pushState(null, '', '/');
+        window.history.pushState(null, '', '/comprar-casa');
       }
 
       if (id === 'inicio') {
@@ -410,26 +439,12 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
       }
 
       // Allow the DOM to mount the main landing view before scrolling
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }, 70);
+      setTimeout(() => revealSection(id), 70);
       return;
     }
 
-    if (id === 'inicio') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (id === 'inicio') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else revealSection(id);
   };
 
   const diagnosticResult = evaluateDiagnostic(diagnosticAnswers, lang);
@@ -441,7 +456,7 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="buyer-page min-h-screen flex flex-col bg-[#F8FAFC]">
       {/* Top Navbar */}
       <Navbar
         onNavigate={scrollToSection}
@@ -460,20 +475,12 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
         <main id="inicio" className="flex-1">
           {/* Hero Section */}
           <Hero
+            onNavigate={scrollToSection}
             onStartDiagnostic={() => scrollToSection('diagnostico')}
             onGoToCalculator={() => scrollToSection('calculadora')}
             onGoToFloridaIncentives={handleGoToFloridaIncentives}
           />
 
-          {/* MÓDULO A: DIAGNÓSTICO */}
-          <DiagnosticModule
-            answers={diagnosticAnswers}
-            onUpdateAnswers={handleUpdateDiagnostic}
-            onReset={() => handleResetDiagnostic(true)}
-            onContinueToCalculator={() => scrollToSection('calculadora')}
-          />
-
-          {/* MÓDULO B: CALCULADORA DEL COSTO REAL */}
           <CalculatorModule
             inputs={calculatorInputs}
             onUpdateInputs={handleUpdateCalculator}
@@ -485,30 +492,37 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
             onContinueToChecklist={() => scrollToSection('checklist')}
           />
 
-          {/* MÓDULO C: CHECKLIST INTERACTIVO */}
-          <ChecklistModule
-            completedIds={completedChecklistIds}
-            onToggleItem={handleToggleChecklist}
-            onResetChecklist={handleResetChecklist}
-            onOpenPdf={() => scrollToSection('mi-pdf')}
+          <DiagnosticModule
+            answers={diagnosticAnswers}
+            onUpdateAnswers={handleUpdateDiagnostic}
+            onReset={() => handleResetDiagnostic(true)}
+            onContinueToCalculator={() => scrollToSection('calculadora')}
           />
 
-          {/* MÓDULO D: BUSCADOR DE PROGRAMAS DE ASISTENCIA */}
-          <AssistanceModule
-            selectedState={selectedState}
-            onSelectState={(st) => {
-              setSelectedState(st);
-              if (st !== diagnosticAnswers.state) {
-                setDiagnosticAnswers((prev) => ({ ...prev, state: st }));
-              }
-            }}
-            onGoToFloridaIncentives={handleGoToFloridaIncentives}
-          />
+          <details className="buyer-group">
+            <summary>{isEn ? 'Buying process and checklist' : 'Proceso de compra y checklist'}</summary>
+            <ChecklistModule
+              completedIds={completedChecklistIds}
+              onToggleItem={handleToggleChecklist}
+              onResetChecklist={handleResetChecklist}
+              onOpenPdf={() => scrollToSection('mi-pdf')}
+            />
+          </details>
 
-          {/* MÓDULO E: BIBLIOTECA EDUCATIVA */}
-          <EducationModule />
+          <details className="buyer-group">
+            <summary>{isEn ? 'Buyer assistance and incentives' : 'Ayudas para compradores e incentivos'}</summary>
+            <AssistanceModule
+              selectedState={selectedState}
+              onSelectState={(st) => {
+                setSelectedState(st);
+                if (st !== diagnosticAnswers.state) {
+                  setDiagnosticAnswers((prev) => ({ ...prev, state: st }));
+                }
+              }}
+              onGoToFloridaIncentives={handleGoToFloridaIncentives}
+            />
+          </details>
 
-          {/* GENERADOR DE PDF Y ENVÍO POR CORREO */}
           <PdfExportModule
             answers={diagnosticAnswers}
             diagnosticResult={diagnosticResult}
@@ -518,16 +532,25 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
             completedChecklistIds={completedChecklistIds}
           />
 
-          {/* SECCIÓN PREGUNTAS FRECUENTES (FAQ) */}
-          <FaqSection onGoToRealtorPortal={() => onNavigateToPortal('/formulario')} />
+          <details className="buyer-group">
+            <summary>{isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}</summary>
+            <FaqSection onGoToRealtorPortal={() => onNavigateToPortal('/formulario')} />
+          </details>
 
-          {/* Otras plataformas de Perquin de León al pie */}
-          <FreeToolsHub
-            onSelectCasa2027={() => scrollToSection('diagnostico')}
-            onSelectRealtors={() => onNavigateToPortal('/formulario')}
-            onSelectPlan50={() => onNavigateToPortal('/plan-financiero-50')}
-            onSelectRuta55={() => onNavigateToPortal('/tu-ruta-55')}
-          />
+          <details className="buyer-group">
+            <summary>{isEn ? 'Educational resources' : 'Recursos educativos'}</summary>
+            <EducationModule />
+          </details>
+
+          <details className="buyer-group">
+            <summary>{isEn ? 'More tools and services' : 'Más herramientas y servicios'}</summary>
+            <FreeToolsHub
+              onSelectCasa2027={() => scrollToSection('diagnostico')}
+              onSelectRealtors={() => onNavigateToPortal('/formulario')}
+              onSelectPlan50={() => onNavigateToPortal('/plan-financiero-50')}
+              onSelectRuta55={() => onNavigateToPortal('/tu-ruta-55')}
+            />
+          </details>
         </main>
       )}
 
@@ -568,16 +591,27 @@ const AppContent: React.FC<AppContentProps> = ({ onNavigateToPortal }) => {
         </div>
       )}
 
-      {/* Floating 2027 Virtual Assistant */}
-      <AssistantChatbot onNavigateToSection={scrollToSection} />
     </div>
   );
 };
 
 const AppRouter: React.FC = () => {
+  const { lang, setLang } = useLanguage();
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<{ lang?: 'es' | 'en' }>).detail;
+      if (detail?.lang === 'es' || detail?.lang === 'en') {
+        setLang(detail.lang);
+      }
+    };
+    window.addEventListener('portal-lang-change', handler);
+    return () => window.removeEventListener('portal-lang-change', handler);
+  }, [setLang]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -603,20 +637,16 @@ const AppRouter: React.FC = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (
-      typeof document !== 'undefined' &&
-      route !== 'buyer' &&
-      route !== 'plan50' &&
-      route !== 'ruta55'
-    ) {
-      document.documentElement.lang = 'es';
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
     }
-  }, [route]);
+  }, [route, lang]);
 
   const navigateToPortalPath = (
     targetPath:
       | '/'
       | '/comprar-casa'
+      | '/incentivos-florida'
       | '/formulario'
       | '/privacidad'
       | '/plan-financiero-50'
@@ -682,6 +712,10 @@ const AppRouter: React.FC = () => {
     );
   }
 
+  if (route === 'story') {
+    return <Suspense fallback={<PortalLoadingFallback />}><Story /></Suspense>;
+  }
+
   if (isBrandHome) {
     return (
       <Suspense fallback={<PortalLoadingFallback />}>
@@ -721,8 +755,8 @@ const AppRouter: React.FC = () => {
             </a>
           </div>
           <div className="pt-3 border-t border-[#0C2339]/10 flex flex-wrap justify-center gap-4 text-sm font-bold text-[#006A64]">
-            <a href="/comprar-casa" className="underline">{isEnNotFound ? 'Homebuying 2027' : 'Comprar Casa 2027'}</a>
-            <a href="/plan-financiero-50" className="underline">{isEnNotFound ? 'Plan 50+' : 'Plan 50+'}</a>
+            <a href="/comprar-casa" className="underline">Tu Ruta a Casa</a>
+            <a href="/plan-financiero-50" className="underline">Tu Ruta Financiera</a>
             <a href="/formulario" className="underline">Realtors</a>
           </div>
         </div>

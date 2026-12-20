@@ -131,6 +131,44 @@ export function humanizeInternalText(
   if (/beneficio sujeto a reglas del programa\s*\/\s*program rules apply/i.test(cleaned)) {
     return lang === 'en' ? 'Program rules apply' : 'Beneficio sujeto a reglas del programa';
   }
+  if (/beneficio sujeto a reglas del operador\s*\/\s*operator rules apply/i.test(cleaned)) {
+    return lang === 'en' ? 'Benefit subject to operator rules' : 'Beneficio sujeto a reglas del operador';
+  }
+
+  // Exact bilingual map for single-column benefitType and ageGuide values from Sheets
+  const exactBilingualPairs: Array<[RegExp, string, string]> = [
+    [/^Compra de alimentos con tarjeta EBT$/i, 'Compra de alimentos con tarjeta EBT', 'Food assistance via EBT card'],
+    [/^Servicio$/i, 'Servicio', 'Service'],
+    [/^Orientaci[oó]n$/i, 'Orientación', 'Counseling & guidance'],
+    [/^Seguro$/i, 'Seguro', 'Insurance / earned benefit'],
+    [/^Descuento$/i, 'Descuento', 'Discount'],
+    [/^Pase de pago$/i, 'Pase de pago', 'Discounted pass'],
+    [/^Seguro federal de salud,\s*no pago en efectivo$/i, 'Seguro federal de salud, no pago en efectivo', 'Federal health insurance (not cash)'],
+    [/^Ayuda de factura o reparaci[oó]n \(modalidades separadas\)$/i, 'Ayuda de factura o reparación (modalidades separadas)', 'Bill or repair assistance (separate tracks)'],
+    [/^Ayuda para factura atrasada,\s*no dep[oó]sito$/i, 'Ayuda para factura atrasada, no depósito', 'Past-due bill assistance (not deposit)'],
+    [/^Reemplazo de techo en especie,\s*no cheque$/i, 'Reemplazo de techo en especie, no cheque', 'In-kind roof replacement (not cash)'],
+    [/^Medicamento elegible sin costo,\s*no reembolso$/i, 'Medicamento elegible sin costo, no reembolso', 'Eligible medication at no cost (not reimbursement)'],
+    [/^Sin edad m[ií]nima general$/i, 'Sin edad mínima general', 'No general minimum age'],
+    [/^Seg[uú]n medicamento;\s*sin edad m[ií]nima general publicada$/i, 'Según medicamento; sin edad mínima general publicada', 'By medication; no general minimum age published'],
+    [/^62\+\s*o ceguera\/discapacidad$/i, '62+ o ceguera/discapacidad', '62+ or blindness/disability'],
+    [/^65\+;\s*viudez 50\+;\s*discapacidad 18\+$/i, '65+; viudez 50+; discapacidad 18+', '65+; surviving spouse 50+; disability 18+'],
+    [/^65\+\s*durante el a[nñ]o o discapacidad elegible 16\+$/i, '65+ durante el año o discapacidad elegible 16+', '65+ during the year or qualifying disability 16+'],
+    [/^65\+\s*o discapacidad total y permanente$/i, '65+ o discapacidad total y permanente', '65+ or total and permanent disability'],
+    [/^65\+\s*o discapacidad\s*\/\s*disability$/i, '65+ o discapacidad', '65+ or disability'],
+    [/^65\+\s*o 18[–-]64 con SSDI\s*\/\s*or 18[–-]64 with SSDI$/i, '65+ o 18–64 con SSDI', '65+ or 18–64 with SSDI'],
+    [/^Seg[uú]n PAAD o SSI\s*\/\s*PAAD or SSI rules$/i, 'Según PAAD o SSI', 'Per PAAD or SSI rules'],
+    [/^Sin m[ií]nimo general publicado\s*\/\s*no general minimum published$/i, 'Sin mínimo general publicado', 'No general minimum published'],
+    [/^66\+\s*o viudez elegible\s*\/\s*66\+\s*or eligible surviving spouse$/i, '66+ o viudez elegible', '66+ or eligible surviving spouse'],
+    [/^65\+\s*o discapacidad\/ceguera elegible\s*\/\s*65\+\s*or qualifying disability\/blindness$/i, '65+ o discapacidad/ceguera elegible', '65+ or qualifying disability/blindness'],
+    [/^Sin m[ií]nimo publicado\s*\/\s*No published minimum$/i, 'Sin mínimo publicado', 'No published minimum'],
+    [/^65\+\s*seg[uú]n a[nñ]o\s*\/\s*65\+\s*by applicable year$/i, '65+ según año', '65+ by applicable year'],
+    [/^2025:\s*65\+\s*o c[oó]nyuge sobreviviente 58\+\s*\/\s*65\+\s*or surviving spouse 58\+$/i, '2025: 65+ o cónyuge sobreviviente 58+', '2025: 65+ or surviving spouse 58+'],
+  ];
+  for (const [pattern, esText, enText] of exactBilingualPairs) {
+    if (pattern.test(cleaned)) {
+      return lang === 'en' ? enText : esText;
+    }
+  }
 
   // Translate common Spanish-only sheet phrases when viewing in English
   if (lang === 'en') {

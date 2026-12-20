@@ -18,7 +18,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onGoToRealtorPortal }) =
   };
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+    <section id="preguntas" className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="mb-14 rounded-3xl bg-gradient-to-br from-[#102C46] via-[#133654] to-[#1C4368] text-white p-6 sm:p-8 shadow-lg border border-[#C7E7A4]/30">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-2 max-w-2xl">

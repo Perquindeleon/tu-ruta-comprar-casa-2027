@@ -1,4 +1,4 @@
-import { RUTA55_CONFIG } from '../data/config';
+import { RUTA55_CONFIG, US_JURISDICTIONS } from '../data/config';
 import { Ruta55RouteMatch } from '../types';
 
 export function normalizeRuta55Path(pathname: string): string {
@@ -58,4 +58,18 @@ export function resolveRuta55Route(pathname: string): Ruta55RouteMatch {
 
 export function buildProgramDetailPath(programId: string): string {
   return `${RUTA55_CONFIG.routes.programDetail}/${encodeURIComponent(programId)}`;
+}
+
+export function readRuta55Territory(search: string): string {
+  const code = new URLSearchParams(search).get('territory')?.trim().toUpperCase();
+  return US_JURISDICTIONS.find(jurisdiction => jurisdiction.code === code)?.code ?? '';
+}
+
+export function setRuta55Territory(params: URLSearchParams, territory: string): void {
+  const code = territory.trim().toUpperCase();
+  if (US_JURISDICTIONS.some(jurisdiction => jurisdiction.code === code)) {
+    params.set('territory', code);
+  } else {
+    params.delete('territory');
+  }
 }

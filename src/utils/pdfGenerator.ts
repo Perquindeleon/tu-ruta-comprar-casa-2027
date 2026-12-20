@@ -67,8 +67,8 @@ export function generatePlanPdf(
     doc.setFontSize(10.5);
     doc.text(
       isEn
-        ? 'PERQUIN DE LEÓN  |  YOUR ROADMAP TO BUYING A HOME IN 2027'
-        : 'PERQUIN DE LEÓN  |  TU RUTA PARA COMPRAR CASA EN 2027',
+        ? 'PERQUIN DE LEÓN  |  TU RUTA A CASA'
+        : 'PERQUIN DE LEÓN  |  TU RUTA A CASA',
       margin + 12,
       currentY + 23
     );

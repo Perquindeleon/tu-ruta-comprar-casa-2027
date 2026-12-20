@@ -171,7 +171,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
                 <h4 className="font-bold text-[#102C46] text-base">1. Strictly Educational Purpose</h4>
                 <p>
-                  The tool "Your Roadmap to Buying a Home in 2027", developed for the personal brand of Perquin de León, is designed solely to provide general educational guidance for prospective homebuyers in the United States.
+                  The tool "Tu Ruta a Casa", developed for the personal brand of Perquin de León, is designed solely to provide general educational guidance for prospective homebuyers in the United States.
                 </p>
 
                 <h4 className="font-bold text-[#102C46] text-base">2. Illustrative Figures & Rates</h4>
@@ -209,7 +209,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
                 <h4 className="font-bold text-[#102C46] text-base">1. Finalidad Exclusivamente Educativa</h4>
                 <p>
-                  La herramienta "Tu Ruta para Comprar Casa en 2027", desarrollada para la marca personal de Perquin de León, tiene como único propósito brindar información orientativa y pedagógica en español para la comunidad hispanohablante en Estados Unidos.
+                  La herramienta "Tu Ruta a Casa", desarrollada para la marca personal de Perquin de León, tiene como único propósito brindar información orientativa y pedagógica en español para la comunidad hispanohablante en Estados Unidos.
                 </p>
 
                 <h4 className="font-bold text-[#102C46] text-base">2. Cifras y Tasas Ilustrativas</h4>

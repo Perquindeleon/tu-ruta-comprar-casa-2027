@@ -13,6 +13,7 @@ function escapeXml(value: string): string {
 export async function handleSitemapXml(request: Request, env: Ruta55Env): Promise<Response> {
   const origin = new URL(request.url).origin;
   const staticPaths = [
+    '/', '/mi-historia', '/comprar-casa', '/plan-financiero-50',
     '/tu-ruta-55',
     '/tu-ruta-55/buscar',
     '/tu-ruta-55/explorar',
@@ -36,7 +37,7 @@ export async function handleSitemapXml(request: Request, env: Ruta55Env): Promis
 ${allUrls
   .map(
     (p) => `  <url>
-    <loc>${escapeXml(`${origin}${p}`)}</loc>
+    <loc>${escapeXml(`https://perquindeleon.com${p}`)}</loc>
     <changefreq>weekly</changefreq>
   </url>`
   )

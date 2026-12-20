@@ -130,8 +130,8 @@ export const AssistantChatbot: React.FC<{ onNavigateToSection: (id: string) => v
       id: 'greeting',
       sender: 'bot',
       text: isEn
-        ? "Hello! I am your 2027 Virtual Assistant. I am here to help you understand mortgages, credit, overlooked costs, and the homebuying process in the US. What would you like to explore?"
-        : "¡Hola! Soy tu Asistente Virtual 2027. Estoy aquí para aclarar tus dudas sobre préstamos, crédito, costos ocultos y el proceso de compra de vivienda en EE.UU. ¿Sobre qué tema te gustaría consultar?",
+        ? "Hello! I am your Virtual Assistant. I am here to help you understand mortgages, credit, overlooked costs, and the homebuying process in the US. What would you like to explore?"
+        : "¡Hola! Soy tu Asistente Virtual. Estoy aquí para aclarar tus dudas sobre préstamos, crédito, costos ocultos y el proceso de compra de vivienda en EE.UU. ¿Sobre qué tema te gustaría consultar?",
     };
     setMessages([greeting]);
   }, [isEn]);
@@ -231,37 +231,14 @@ export const AssistantChatbot: React.FC<{ onNavigateToSection: (id: string) => v
 
   return (
     <>
-      {/* Floating Trigger Button */}
-      <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40">
-        {!isOpen ? (
-          <button
-            type="button"
-            onClick={() => setIsOpen(true)}
-            className="flex items-center space-x-2 bg-[#102C46] hover:bg-[#163B5E] text-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-full shadow-2xl border-2 border-[#C7E7A4] transition-all transform hover:scale-105 group focus:outline-none focus:ring-4 focus:ring-[#C7E7A4]/50"
-            aria-label={isEn ? 'Open Virtual Assistant' : 'Abrir Asistente Virtual'}
-          >
-            <div className="relative">
-              <div className="w-8 h-8 rounded-full bg-[#2B7A55] flex items-center justify-center text-[#C7E7A4] font-bold text-xs">
-                PL
-              </div>
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#102C46] rounded-full animate-pulse" />
-            </div>
-            <div className="text-left hidden sm:block">
-              <span className="text-[10px] text-[#C7E7A4] uppercase font-black block tracking-wider leading-none">
-                {isEn ? 'Ask Perquin AI' : 'Asistente 2027'}
-              </span>
-              <span className="text-xs font-bold text-white block leading-tight">
-                {isEn ? 'Got questions?' : '¿Tienes dudas?'}
-              </span>
-            </div>
-            <MessageCircle className="w-5 h-5 text-[#C7E7A4] sm:hidden" />
-          </button>
-        ) : null}
-      </div>
+      <button type="button" className="chat-trigger" onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen} aria-label={isEn ? 'Virtual assistant' : 'Asistente virtual'}>
+        <MessageCircle size={20}/><span className="hidden xl:inline">{isEn ? 'Help' : 'Asistente'}</span>
+      </button>
 
       {/* Floating Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-5 right-5 z-50 w-[92vw] sm:w-[410px] h-[580px] max-h-[85vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-4 right-[4vw] sm:right-5 z-50 w-[92vw] sm:w-[410px] h-[580px] max-h-[calc(100dvh-7rem)] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
           
           {/* Header */}
           <div className="bg-[#102C46] text-white p-4 flex items-center justify-between border-b border-[#1C4368] shadow-sm">
@@ -274,7 +251,7 @@ export const AssistantChatbot: React.FC<{ onNavigateToSection: (id: string) => v
               </div>
               <div>
                 <h4 className="text-sm font-bold text-white flex items-center space-x-1.5 leading-none">
-                  <span>{isEn ? '2027 Virtual Assistant' : 'Asistente Virtual 2027'}</span>
+                  <span>{isEn ? 'Virtual Assistant' : 'Asistente Virtual'}</span>
                   <Sparkles className="w-3.5 h-3.5 text-[#C7E7A4]" />
                 </h4>
                 <span className="text-[10px] text-[#C7E7A4] font-medium block mt-1">

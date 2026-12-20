@@ -1,3 +1,4 @@
+import { programForJurisdiction } from '../utils/programTitles';
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -37,9 +38,12 @@ import {
   getJurisdictionCoverageStatus,
   getProgramAvailabilityForJurisdiction,
   isDirectKeywordMatch,
+  programMatchesJurisdiction,
 } from '../utils/filterEngine';
 import { recordAnonymousMetric } from '../services/searchTelemetry';
-import { buildProgramDetailPath, resolveRuta55Route } from '../utils/routing';
+import {
+  buildProgramDetailPath, readRuta55Territory, resolveRuta55Route, setRuta55Territory,
+} from '../utils/routing';
 import { applyRuta55Seo } from '../utils/seo';
 import { CategoryGrid } from './CategoryGrid';
 import {
@@ -77,7 +81,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
   initialMode,
   initialPathname,
 }) => {
-  const { lang, toggleLang } = useLanguage();
+  const { lang } = useLanguage();
   const isEn = lang === 'en';
   const t = useMemo(() => getRuta55Copy(lang), [lang]);
 
@@ -116,7 +120,11 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
 
   useEffect(() => {
     if (typeof window === 'undefined' || initialPathname) return;
-    const onPopState = () => setPathname(window.location.pathname);
+    const onPopState = () => {
+      const jurisdiction = readRuta55Territory(window.location.search);
+      setFilters(prev => ({ ...prev, jurisdiction }));
+      setPathname(window.location.pathname);
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, [initialPathname]);
@@ -222,7 +230,12 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
   const [perquinPhotoError, setPerquinPhotoError] = useState(false);
   const [resultsView, setResultsView] = useState<ResultsViewMode>('cards');
   const [filters, setFilters] = useState<QuickSearchFilters>(
-    DEFAULT_QUICK_FILTERS
+    () => ({
+      ...DEFAULT_QUICK_FILTERS,
+      jurisdiction: typeof window === 'undefined' || initialPathname
+        ? ''
+        : readRuta55Territory(window.location.search),
+    })
   );
   const [selectedNeedIds, setSelectedNeedIds] = useState<string[]>([]);
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -268,10 +281,24 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
     [programs, mode]
   );
 
+  const territory = filters.jurisdiction || personalizedProfile.jurisdiction;
+  useEffect(() => {
+    if (typeof window === 'undefined' || initialPathname) return;
+    const url = new URL(window.location.href);
+    setRuta55Territory(url.searchParams, territory);
+    if (url.searchParams.get('territory') !== new URLSearchParams(window.location.search).get('territory')) {
+      window.history.replaceState(window.history.state, '', url);
+    }
+  }, [pathname, territory, initialPathname]);
+
   const selectedProgram = useMemo(() => {
     if (routeMatch.view !== 'detail' || !routeMatch.programId) return undefined;
-    return allAllowedPrograms.find((p) => p.programId === routeMatch.programId);
-  }, [allAllowedPrograms, routeMatch]);
+    const program = allAllowedPrograms.find(p => p.programId === routeMatch.programId);
+    if (program?.programId === 'SNAP' && territory && !programMatchesJurisdiction(program, territory)) {
+      return undefined;
+    }
+    return program;
+  }, [allAllowedPrograms, routeMatch, territory]);
 
   const quickPreviewProgram = useMemo(
     () =>
@@ -282,8 +309,8 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
   );
 
   const comparedPrograms = useMemo(
-    () => allAllowedPrograms.filter((p) => compareIds.includes(p.programId)),
-    [allAllowedPrograms, compareIds]
+    () => allAllowedPrograms.filter((p) => compareIds.includes(p.programId)).map(p => programForJurisdiction(p, territory)),
+    [allAllowedPrograms, compareIds, territory]
   );
 
   const favoritePrograms = useMemo(
@@ -295,10 +322,10 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
     applyRuta55Seo({
       lang,
       view: routeMatch.view,
-      program: selectedProgram,
+      program: selectedProgram && programForJurisdiction(selectedProgram, territory),
       isPreviewMode: mode === 'preview',
     });
-  }, [lang, routeMatch.view, selectedProgram, mode]);
+  }, [lang, routeMatch.view, selectedProgram, mode, territory]);
 
   const scrollToResults = () => {
     if (typeof window !== 'undefined') {
@@ -1139,7 +1166,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
 
   return (
     <div
-      className={`ruta55-root min-h-screen flex flex-col pb-28 md:pb-0 ${scaleClass} ${
+      className={`ruta55-root min-h-screen flex flex-col ${scaleClass} ${
         highContrast ? 'ruta55-high-contrast' : ''
       }`}
     >
@@ -1155,7 +1182,6 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
         onToggleHighContrast={toggleHighContrast}
         onIncreaseText={increaseScale}
         onDecreaseText={decreaseScale}
-        onToggleLanguage={toggleLang}
         onNavigate={navigate}
         onBackToMainHub={onBackToMainHub}
       />
@@ -1433,7 +1459,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
                 {(RUTA55_CONFIG.formsPublicEnabled || mode === 'preview') && (
                   <MissingHelpRequestSection
                     lang={lang}
-                    defaultJurisdiction={filters.jurisdiction}
+                    defaultJurisdiction={territory}
                   />
                 )}
               </>
@@ -1443,7 +1469,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
                 {(RUTA55_CONFIG.formsPublicEnabled || mode === 'preview') && (
                   <MissingHelpRequestSection
                     lang={lang}
-                    defaultJurisdiction={filters.jurisdiction}
+                    defaultJurisdiction={territory}
                   />
                 )}
               </>
@@ -1595,18 +1621,16 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
             isLoading={isLoading}
             t={t}
             lang={lang}
-            selectedJurisdiction={
-              filters.jurisdiction || personalizedProfile.jurisdiction
-            }
+            selectedJurisdiction={territory}
             onSelectJurisdiction={(jur) => {
               setFilters((prev) => ({ ...prev, jurisdiction: jur }));
+              if (!jur) setPersonalizedProfile(prev => ({ ...prev, jurisdiction: '' }));
             }}
             guidance={
               selectedProgram && (personalizedApplied || filters.jurisdiction)
                 ? evaluateProgramGuidance(selectedProgram, {
                     ...personalizedProfile,
-                    jurisdiction:
-                      personalizedProfile.jurisdiction || filters.jurisdiction,
+                    jurisdiction: territory,
                     age: personalizedProfile.age || filters.age,
                   })
                 : undefined
@@ -1625,6 +1649,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
             t={t}
             lang={lang}
             favoritePrograms={favoritePrograms}
+            selectedJurisdiction={territory}
             favoriteIds={favoriteIds}
             onToggleFavorite={handleToggleFavoriteWithFeedback}
             onClearAll={clearAllFavorites}
@@ -1643,7 +1668,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
       </main>
 
       <QuickDetailDrawer
-        program={quickPreviewProgram}
+        program={quickPreviewProgram && programForJurisdiction(quickPreviewProgram, territory)}
         t={t}
         lang={lang}
         onClose={() => setQuickPreviewId(null)}
@@ -1653,7 +1678,7 @@ export const Ruta55App: React.FC<Ruta55AppProps> = ({
         }}
       />
 
-      <footer className="ruta55-no-print bg-[#0C2339] text-white py-10 px-4 sm:px-6 lg:px-8 mt-12 border-t-4 border-[#F4AB24]">
+      <footer className="brand-footer ruta55-no-print bg-[#0C2339] text-white py-10 px-4 sm:px-6 lg:px-8 mt-12 border-t-4 border-[#F4AB24]">
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="rounded-2xl bg-[#006A64]/35 border border-[#F4AB24]/50 p-4 sm:p-5">
             <p className="text-sm sm:text-base font-extrabold text-white leading-relaxed">

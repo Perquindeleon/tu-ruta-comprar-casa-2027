@@ -1,3 +1,5 @@
+import { US_JURISDICTIONS } from '../data/config';
+import { programMatchesJurisdiction } from './filterEngine';
 import type { ProgramRecord, Ruta55Language } from '../types';
 
 const FRIENDLY_TITLES: Record<string, { es: string; en: string }> = {
@@ -94,71 +96,88 @@ export interface JurisdictionAdaptedProgram {
   firstStep: string;
 }
 
+export const SNAP_DIRECTORY = 'https://www.fns.usda.gov/snap/state-directory';
+
+// The shared SNAP record was authored for Florida. Only location-specific
+// records (never its base fields) can supply instructions outside Florida.
+export function programForJurisdiction(raw: ProgramRecord, jurisdiction = ''): ProgramRecord {
+  const code = jurisdiction.trim().toUpperCase();
+  const exact = raw.locations.filter(l => l.jurisdiction.trim().toUpperCase() === code);
+  const covered = programMatchesJurisdiction(raw, code);
+  const locations = !code ? raw.locations : !covered ? [] : exact.length ? exact :
+    raw.locations.filter(l => programMatchesJurisdiction({ ...raw, locations: [l] }, code));
+  if (raw.programId.toUpperCase() !== 'SNAP') {
+    return code && covered ? { ...raw, locations } : raw;
+  }
+  if ((code === 'FL' && exact.length) ||
+      (!code && locations.length && locations.every(l => l.jurisdiction === 'FL'))) {
+    const stripPanComparison = (copy?: string) => copy?.replace(
+      /\s*Puerto Rico (?:usa PAN y su propia tabla|uses PAN and its own table)\.?/gi,
+      ''
+    ).trim();
+    return {
+      ...raw,
+      locations,
+      funding: raw.funding.map(funding => ({
+        ...funding,
+        amountEs: stripPanComparison(funding.amountEs),
+        amountEn: stripPanComparison(funding.amountEn),
+        valueFrequencyEs: stripPanComparison(funding.valueFrequencyEs) ?? '',
+        valueFrequencyEn: stripPanComparison(funding.valueFrequencyEn) ?? '',
+      })),
+      sources: raw.sources.filter(s => !/adsef|\.pr\.gov/i.test(s.sourceUrl)),
+    };
+  }
+
+  // A federal coverage row is not a verified state application route.
+  const local = covered && code ? exact.find(l => l.routeUrl || l.guidanceEs || l.guidanceEn || l.contact) : undefined;
+  const pan = code === 'PR' && covered && exact.length > 0;
+  const state = US_JURISDICTIONS.find(j => j.code === code);
+  const startUrl = local?.routeUrl || (pan ? 'https://serviciosenlinea.adsef.pr.gov/adsefdigital/Security/Login.aspx' : SNAP_DIRECTORY);
+  const firstStepEs = pan ? 'Consulta los requisitos del PAN con ADSEF Digital o llama al 311.' :
+    local?.guidanceEs || `Busca ${state?.labelEs || 'tu estado'} en el directorio oficial del USDA para consultar los requisitos y solicitar SNAP.`;
+  const firstStepEn = pan ? 'Check PAN requirements with ADSEF Digital or call 311.' :
+    local?.guidanceEn || `Find ${state?.labelEn || 'your state'} in the official USDA directory to check requirements and apply for SNAP.`;
+  const contact = local?.contact || '';
+  return {
+    ...raw,
+    nameOfficial: pan ? 'PAN · ADSEF' : 'SNAP',
+    friendlyTitleEs: pan ? getFriendlyProgramTitle(raw, 'es', code) : FRIENDLY_TITLES.SNAP.es,
+    friendlyTitleEn: pan ? getFriendlyProgramTitle(raw, 'en', code) : FRIENDLY_TITLES.SNAP.en,
+    summaryEs: pan ? 'El PAN de Puerto Rico ayuda a comprar alimentos y tiene sus propias reglas de elegibilidad.' :
+      'SNAP ayuda a los hogares con ingresos limitados a comprar alimentos. Cada estado gestiona sus solicitudes.',
+    summaryEn: pan ? 'Puerto Rico’s Nutrition Assistance Program (PAN) helps households buy food and has its own eligibility rules.' :
+      'SNAP helps households with limited income buy food. Each state handles its own applications.',
+    firstStepEs, firstStepEn, startUrl, contact,
+    locations: (code ? locations : locations.filter(l => l.jurisdiction.length > 2)).map(l => ({
+      ...l, areaOrAgency: pan ? 'ADSEF · PAN' : local ? l.areaOrAgency : 'USDA',
+      guidanceEs: firstStepEs, guidanceEn: firstStepEn, routeUrl: startUrl, contact,
+    })),
+    guideSections: local ? raw.guideSections?.filter(g => g.jurisdiction === code) : [],
+    eligibility: null, funding: [], organization: null, homeowners: [],
+    sources: local ? raw.sources.filter(s => s.sourceUrl === startUrl || (pan && /\.pr\.gov\//i.test(s.sourceUrl))) : [],
+    publicObservationEs: undefined, publicObservationEn: undefined,
+    renewalEs: undefined, renewalEn: undefined, faqEs: undefined, faqEn: undefined,
+    ageExceptionNoteEs: undefined, ageExceptionNoteEn: undefined,
+  };
+}
+
 export function getJurisdictionAdaptedProgram(
-  program: ProgramRecord,
+  raw: ProgramRecord,
   lang: Ruta55Language,
   jurisdiction?: string
 ): JurisdictionAdaptedProgram {
+  const program = programForJurisdiction(raw, jurisdiction);
   const isEn = lang === 'en';
-  const jCode = (jurisdiction ?? '').trim().toUpperCase();
-  const title = getFriendlyProgramTitle(program, lang, jCode);
-
-  const exactLoc = jCode
-    ? program.locations.find((l) => l.jurisdiction.trim().toUpperCase() === jCode)
-    : undefined;
-  const fallbackLoc =
-    exactLoc ||
-    (jCode === 'PR'
-      ? program.locations.find((l) => {
-          const j = l.jurisdiction.trim().toUpperCase();
-          return j === 'ALL_INCLUDING_PR' || j === 'US_AND_PR';
-        })
-      : program.locations.find((l) => {
-          const j = l.jurisdiction.trim().toUpperCase();
-          return j === 'US-50+DC' || j === 'US_50_DC' || j === 'ALL_STATES' || j === 'FED';
-        })) ||
-    program.locations[0];
-
-  const agency = fallbackLoc?.areaOrAgency || program.organization?.responsible || '';
-  const guidance = fallbackLoc
-    ? isEn
-      ? fallbackLoc.guidanceEn || fallbackLoc.guidanceEs
-      : fallbackLoc.guidanceEs
-    : '';
-
-  const routeUrl = fallbackLoc?.routeUrl || program.startUrl || '';
-  const contact = fallbackLoc?.contact || program.contact || '';
-
-  let summary = isEn ? program.summaryEn || program.summaryEs : program.summaryEs;
-  let firstStep = isEn
-    ? program.firstStepEn || program.firstStepEs
-    : program.firstStepEs;
-
-  // When Puerto Rico is selected, prefer PR-specific guidance/firstStep and suppress FL-only copy
-  if (jCode === 'PR') {
-    if (program.programId.toUpperCase() === 'SNAP') {
-      summary = isEn
-        ? 'In Puerto Rico, federal SNAP operates as NAP / PAN administered by ADSEF with territory-specific income limits, amounts, and procedures.'
-        : 'En Puerto Rico aplica el Programa de Asistencia Nutricional (PAN / ADSEF), con límites, cuantías y trámites propios de la isla (distintos a los de Florida).';
-    }
-    if (guidance) {
-      firstStep = guidance;
-    } else if (/florida|access florida|dcf/i.test(firstStep)) {
-      firstStep = isEn
-        ? 'Contact the Puerto Rico territorial agency (ADSEF / 311 or local office) to confirm current requirements.'
-        : 'Comunícate con la agencia territorial de Puerto Rico (ADSEF / 311 u oficina local) para confirmar los requisitos vigentes.';
-    }
-  } else if (jCode === 'FL' && guidance) {
-    firstStep = guidance;
-  }
-
+  const location = jurisdiction || program.locations.length === 1 ? program.locations[0] : undefined;
+  const guidance = (isEn ? location?.guidanceEn : location?.guidanceEs) || '';
   return {
-    title,
-    agency,
+    title: getFriendlyProgramTitle(program, lang, jurisdiction),
+    agency: location?.areaOrAgency || program.organization?.responsible || '',
     guidance,
-    routeUrl,
-    contact,
-    summary,
-    firstStep,
+    routeUrl: location?.routeUrl || program.startUrl || '',
+    contact: location?.contact || program.contact || '',
+    summary: isEn ? program.summaryEn || program.summaryEs : program.summaryEs,
+    firstStep: guidance || (isEn ? program.firstStepEn || program.firstStepEs : program.firstStepEs),
   };
 }

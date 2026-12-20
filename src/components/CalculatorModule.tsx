@@ -884,7 +884,7 @@ export const CalculatorModule: React.FC<CalculatorModuleProps> = ({
           </div>
 
           {/* Closing Costs */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-5">
+          <div id="cierre" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-5">
             <h3 className="text-lg font-bold text-[#102C46] border-b border-slate-100 pb-3 flex items-center justify-between">
               <span>{isEn ? '3. Closing Costs (Escrow & Settlement)' : '3. Costos de Cierre (Closing Costs)'}</span>
             </h3>

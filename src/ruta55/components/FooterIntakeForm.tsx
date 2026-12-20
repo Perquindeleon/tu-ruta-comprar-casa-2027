@@ -48,10 +48,10 @@ export const FooterIntakeForm: React.FC<FooterIntakeFormProps> = ({
           honeypot,
         }),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || json.ok === false) {
+      const json = (await res.json()) as { ok?: boolean; stored?: boolean; error?: string };
+      if (!res.ok || json.ok !== true || json.stored !== true) {
         setErrorMsg(
-          json.error || (isEn ? 'Could not submit.' : 'No se pudo enviar el mensaje.')
+          (isEn ? 'Could not submit.' : 'No se pudo enviar el mensaje.')
         );
       } else {
         setDone(true);
