@@ -97,8 +97,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
         setGuideError(
           data.status === 'pending_privacy_approval'
             ? isEn
-              ? 'Delivery channel is not active yet in this environment. Your contact is preserved here; you can also write to info@perquindeleon.com.'
-              : 'El canal de registro aún no está activo en este entorno. Conservamos tu dato en pantalla; también puedes escribir a info@perquindeleon.com.'
+              ? 'We cannot save your request right now. Your contact is still here; you can also write to info@perquindeleon.com.'
+              : 'Ahora mismo no podemos guardar tu solicitud. Tu dato sigue en pantalla; también puedes escribir a info@perquindeleon.com.'
             : isEn
               ? 'Please enter a valid email or 10-digit phone number. Your input is still here so you can retry.'
               : 'Verifica tu correo o teléfono (10 dígitos). Conservamos tu dato en el campo para que reintentes.'
@@ -782,8 +782,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
               </p>
               <p className="text-xs sm:text-sm text-[#486375]">
                 {isEn
-                  ? 'You will receive an educational 55+ assistance guide by email or SMS/WhatsApp once the delivery channel is enabled (not personalized financial or legal advice). '
-                  : 'Recibirás una guía educativa con pasos para consultar ayudas 55+ por correo electrónico o mensaje/WhatsApp al habilitarse el canal de envío (no es asesoría financiera ni legal personalizada). '}
+                  ? 'We are preparing the guide. Leave your email or phone and we will let you know when it is ready (educational information, not personalized financial or legal advice). '
+                  : 'Estamos preparando la guía. Déjanos tu correo o teléfono y te avisaremos cuando esté lista (información educativa, no es asesoría financiera ni legal personalizada). '}
                 <a
                   href="/privacidad"
                   onClick={(e) => {
@@ -800,8 +800,8 @@ export const PerquinBrandHomePage: React.FC<PerquinBrandHomePageProps> = ({
             {guideSent ? (
               <p role="status" className="text-sm font-extrabold text-[#006A64] max-w-md">
                 {isEn
-                  ? '✓ Request received and pending delivery. Automated dispatch will be enabled once the delivery channel is activated.'
-                  : '✓ Solicitud recibida y pendiente de entrega. El envío automático se habilitará al activar el canal de envío.'}
+                  ? '✓ Request received. The guide is not ready yet; we will let you know when it is available.'
+                  : '✓ Solicitud recibida. La guía todavía no está lista; te avisaremos cuando esté disponible.'}
               </p>
             ) : (
               <div className="space-y-2 w-full lg:w-auto">

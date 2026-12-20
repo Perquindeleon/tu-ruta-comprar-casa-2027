@@ -225,17 +225,17 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
 
       {/* Navigation Controls: Anterior / Dots / Siguiente + Main CTA Buscar ayudas */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-start gap-1.5 sm:gap-2">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center sm:justify-start gap-2">
           <button
             type="button"
             onClick={handlePrev}
-            className="min-h-[44px] inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="order-1 min-h-[44px] inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{isEn ? 'Previous' : 'Anterior'}</span>
           </button>
 
-          <div className="flex items-center gap-1 sm:gap-1.5" role="tablist" aria-label={isEn ? 'Demo steps' : 'Pasos de demostración'}>
+          <div className="order-3 sm:order-2 col-span-2 sm:col-span-1 flex items-center justify-center gap-1 sm:gap-1.5" role="tablist" aria-label={isEn ? 'Demo steps' : 'Pasos de demostración'}>
             {[0, 1, 2].map((idx) => {
               const active = step === idx;
               return (
@@ -264,7 +264,7 @@ export const Ruta55ShowcaseCarousel: React.FC<Ruta55ShowcaseCarouselProps> = ({
           <button
             type="button"
             onClick={handleNext}
-            className="min-h-[44px] inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
+            className="order-2 sm:order-3 min-h-[44px] inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AB24]"
           >
             <span>{isEn ? 'Next' : 'Siguiente'}</span>
             <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
